@@ -142,11 +142,7 @@ svg .only.on{display:inline!important}
 .hotpill.on{border-color:var(--accent);color:var(--accent)}
 [data-goto]{cursor:pointer}
 
-/* worked examples: a label column and one wide block per row */
-.exrow{position:absolute;left:0;width:1664px;display:flex;gap:28px;align-items:stretch}
-.exl{width:330px;flex:none;border-top:4px solid var(--ink);padding-top:12px}
-.exh{font:600 28px/1.2 var(--serif);color:var(--ink);margin-top:6px}
-.exc{flex:1;font-size:22px;line-height:33px}
+/* the tag that selects an example */
 .navtag{cursor:pointer}
 .navtag.on{background:var(--ink);color:#fff}
 /* motion */
@@ -242,42 +238,38 @@ svg .only.on{display:inline!important}
   <h2>Examples: how three methods learn from experience</h2>
   <div class="fig">
     <div class="only" data-at="0" style="left:0;top:0;width:1664px;height:744px">
-      <div class="shot cut abs" style="left:0;top:0;width:660px;height:178px"><img src="assets/paper-openclawrl.png" alt="arXiv: OpenClaw-RL: Train Any Agent Simply by Talking"></div>
-      <p class="abs" style="left:716px;top:8px;width:948px;font:600 34px/1.25 var(--serif);color:var(--ink)">OpenClaw-RL trains model weights with RL, using the user&rsquo;s next message as feedback.</p>
-      <div class="exrow" style="top:226px"><div class="exl" style="border-top-color:var(--ink)"><p class="lab" style="color:var(--muted)">Experience</p><p class="exh">One turn and the user&rsquo;s next message</p></div><div class="codeb exc">user    Can you help me with my homework? A team of 4 painters worked on a mansion for &hellip;
-agent   The team worked **3/8 of a day** each day &hellip; 1. **Convert weeks to days**: &hellip;
-user    <span class="k">That looks way too AI-written &hellip;</span></div></div>
-      <div class="exrow" style="top:379px"><div class="exl" style="border-top-color:var(--accent)"><p class="lab" style="color:var(--accent)">Learning method</p><p class="exh">LLM judge + RL</p></div><div class="codeb exc">judge   a process reward model reads the reply and the next message, and scores the reply: <span class="k">&minus;1</span>
-hint    it also writes a hindsight hint: how the reply should have been written
-train   RL on the scores, plus distillation toward the hint-conditioned reply; 16 turns per step</div></div>
-      <div class="exrow" style="top:532px"><div class="exl" style="border-top-color:var(--teal)"><p class="lab" style="color:var(--teal)">Target of evolution</p><p class="exh">Model weights</p></div><div class="codeb exc">weights      updated after each training step and served to the next session
-session 16   agent: Joelle has 5 orchids with 5 petals each (5 &times; 5 = 25 petals total) and &hellip;
-             user:  <span class="g">Great, that works, looks totally natural.</span></div></div>
+      <div class="shot flat abs" style="left:0;top:0;width:1040px;height:372px;padding:14px"><img src="assets/fig-openclawrl.png" alt="Method overview of OpenClaw-RL: a binary reward from the user's or environment's feedback, on-policy distillation with hints, and step-wise rewards for agentic RL" style="object-fit:contain;object-position:center"></div>
+      <p class="src abs" style="left:0;top:384px">Figure: Wang et al., &ldquo;OpenClaw-RL: Train Any Agent Simply by Talking&rdquo;, 2026</p>
+      <p class="abs" style="left:1096px;top:0;width:568px;font:600 34px/1.25 var(--serif);color:var(--ink)">OpenClaw-RL trains model weights with RL, using the user&rsquo;s next message as feedback.</p>
+      <div class="card abs" style="left:0;top:436px;width:520px;height:248px"><p class="lab" style="color:var(--muted)">Experience</p><h3 style="margin-top:8px;font-size:34px">User&rsquo;s next message</h3><div class="codeb" style="margin-top:16px">agent  **Step 1.** Find the&hellip;
+user   <span class="k">That looks AI-written.</span></div></div>
+      <div class="card ac abs" style="left:572px;top:436px;width:520px;height:248px"><p class="lab a">Learning method</p><h3 style="margin-top:8px;font-size:34px">LLM judge + RL</h3><div class="codeb" style="margin-top:16px">judge  reply 1  &rarr;  <span class="k">&minus;1</span>
+train  one step on the reply</div></div>
+      <div class="card te abs" style="left:1144px;top:436px;width:520px;height:248px"><p class="lab t">Target of evolution</p><h3 style="margin-top:8px;font-size:34px">Model weights</h3><div class="codeb" style="margin-top:16px">weights  v12  &rarr;  <span class="g">v13</span></div></div>
     </div>
     <div class="only" data-at="1" style="left:0;top:0;width:1664px;height:744px">
-      <div class="shot cut abs" style="left:0;top:0;width:660px;height:178px"><img src="assets/paper-sdpo.png" alt="arXiv: Reinforcement Learning via Self-Distillation"></div>
-      <p class="abs" style="left:716px;top:8px;width:948px;font:600 34px/1.25 var(--serif);color:var(--ink)">SDPO trains model weights by self-distillation: correct attempts serve as demonstrations for failed ones.</p>
-      <div class="exrow" style="top:226px"><div class="exl" style="border-top-color:var(--ink)"><p class="lab" style="color:var(--muted)">Experience</p><p class="exh">Multiple scored attempts per question</p></div><div class="codeb exc">question    one SciKnowEval Chemistry question, answered 8 times by the current model
-attempt 3   final answer B     score <span class="k">0</span>
-attempt 5   final answer D     score <span class="g">1</span></div></div>
-      <div class="exrow" style="top:379px"><div class="exl" style="border-top-color:var(--accent)"><p class="lab" style="color:var(--accent)">Learning method</p><p class="exh">Self-distillation</p></div><div class="codeb exc">teacher   the same model, given the question and attempt 5 (correct) as a demonstration
-student   the same model, given the question only
-loss      the student matches the teacher&rsquo;s next-token distribution on the tokens of attempt 3</div></div>
-      <div class="exrow" style="top:532px"><div class="exl" style="border-top-color:var(--teal)"><p class="lab" style="color:var(--teal)">Target of evolution</p><p class="exh">Model weights</p></div><div class="codeb exc">weights   one optimizer step per 32 questions &times; 8 attempts; the new weights serve the next step
-result    test avg@8 on SciKnowEval Chemistry: 41.2% &rarr; <span class="g">74.4%</span> after 75 steps (Qwen3-8B)</div></div>
+      <div class="shot flat abs" style="left:0;top:0;width:1040px;height:372px;padding:14px"><img src="assets/fig-sdpo.png" alt="Example of self-teaching in SDPO: a question, the model's answer, the feedback, and credit assignment by the self-teacher" style="object-fit:contain;object-position:center"></div>
+      <p class="src abs" style="left:0;top:384px">Figure: H&uuml;botter et al., &ldquo;Reinforcement Learning via Self-Distillation&rdquo;, 2026</p>
+      <p class="abs" style="left:1096px;top:0;width:568px;font:600 34px/1.25 var(--serif);color:var(--ink)">SDPO trains model weights by self-distillation, using the model conditioned on feedback as its own teacher.</p>
+      <div class="card abs" style="left:0;top:436px;width:520px;height:248px"><p class="lab" style="color:var(--muted)">Experience</p><h3 style="margin-top:8px;font-size:34px">Attempts with feedback</h3><div class="codeb" style="margin-top:16px">answer    range(1, n <span class="k">+ 1</span>)
+feedback  <span class="k">Don't include n.</span></div></div>
+      <div class="card ac abs" style="left:572px;top:436px;width:520px;height:248px"><p class="lab a">Learning method</p><h3 style="margin-top:8px;font-size:34px">Self-distillation</h3><div class="codeb" style="margin-top:16px">teacher  model + feedback
+student  model alone</div></div>
+      <div class="card te abs" style="left:1144px;top:436px;width:520px;height:248px"><p class="lab t">Target of evolution</p><h3 style="margin-top:8px;font-size:34px">Model weights</h3><div class="codeb" style="margin-top:16px">weights  v12  &rarr;  <span class="g">v13</span></div></div>
     </div>
     <div class="only" data-at="2" style="left:0;top:0;width:1664px;height:744px">
-      <div class="shot cut abs" style="left:0;top:0;width:660px;height:178px"><img src="assets/paper-rb.png" alt="arXiv: ReasoningBank: Scaling Agent Self-Evolving with Reasoning Memory"></div>
-      <p class="abs" style="left:716px;top:8px;width:948px;font:600 34px/1.25 var(--serif);color:var(--ink)">ReasoningBank distills past successful and failed runs into memory items. The model weights stay fixed.</p>
-      <div class="exrow" style="top:226px"><div class="exl" style="border-top-color:var(--ink)"><p class="lab" style="color:var(--muted)">Experience</p><p class="exh">Past runs</p></div><div class="codeb exc">task    "Fix the bug in parse_date and confirm that the fix works."
-run     the agent edits the function and replies "Fixed", <span class="k">without running the tests</span></div></div>
-      <div class="exrow" style="top:346px"><div class="exl" style="border-top-color:var(--accent)"><p class="lab" style="color:var(--accent)">Learning method</p><p class="exh">Strategy distillation</p></div><div class="codeb exc">judge     a judge model labels the run, without ground truth: <span class="k">failure</span>
-extract   an extractor model writes a memory item: a lesson (failure) or a strategy (success)</div></div>
-      <div class="exrow" style="top:466px"><div class="exl" style="border-top-color:var(--teal)"><p class="lab" style="color:var(--teal)">Target of evolution</p><p class="exh">Memory items</p></div><div class="codeb exc">skills/rb-run-the-tests-before-you-report/SKILL.md
-description: Use when a task asks you to fix code and say that the fix works.
-<span class="g">- Run the project&rsquo;s tests after the change.   - Report the fix only when the tests pass.</span></div></div>
+      <div class="shot flat abs" style="left:0;top:0;width:1040px;height:372px;padding:14px"><img src="assets/fig-reasoningbank.png" alt="Overview of ReasoningBank: experiences are judged, distilled into memory items with a title, description and content, and retrieved for new tasks" style="object-fit:contain;object-position:center"></div>
+      <p class="src abs" style="left:0;top:384px">Figure: Ouyang et al., &ldquo;ReasoningBank: Scaling Agent Self-Evolving with Reasoning Memory&rdquo;, 2025</p>
+      <p class="abs" style="left:1096px;top:0;width:568px;font:600 34px/1.25 var(--serif);color:var(--ink)">ReasoningBank distills past successful and failed trajectories into memory items.</p>
+      <div class="card abs" style="left:0;top:436px;width:520px;height:248px"><p class="lab" style="color:var(--muted)">Experience</p><h3 style="margin-top:8px;font-size:34px">Past trajectories</h3><div class="codeb" style="margin-top:16px">run 31   <span class="k">failed</span>
+run 32   <span class="g">passed</span></div></div>
+      <div class="card ac abs" style="left:572px;top:436px;width:520px;height:248px"><p class="lab a">Learning method</p><h3 style="margin-top:8px;font-size:34px">Strategy distillation</h3><div class="codeb" style="margin-top:16px">judge    success or failure
+extract  strategy or lesson</div></div>
+      <div class="card te abs" style="left:1144px;top:436px;width:520px;height:248px"><p class="lab t">Target of evolution</p><h3 style="margin-top:8px;font-size:34px">Memory</h3><div class="codeb" style="margin-top:16px"><span class="g">+ Prioritize user account
+  sections for personal data</span></div></div>
     </div>
-    <div class="tags" style="left:716px;top:140px"><span class="tag navtag" data-goto="0" data-at="0">OpenClaw-RL</span><span class="tag navtag" data-goto="1" data-at="1">SDPO</span><span class="tag navtag" data-goto="2" data-at="2">ReasoningBank</span></div>
+    <svg class="wire" viewBox="0 0 1664 744"><path d="M524 560H566" marker-end="url(#ah)"/><path d="M1096 560H1138" marker-end="url(#ah)"/></svg>
+    <div class="tags" style="left:1096px;top:300px"><span class="tag navtag" data-goto="0" data-at="0">OpenClaw-RL</span><span class="tag navtag" data-goto="1" data-at="1">SDPO</span><span class="tag navtag" data-goto="2" data-at="2">ReasoningBank</span></div>
   </div>
 </section>
 
@@ -288,7 +280,7 @@ description: Use when a task asks you to fix code and say that the fix works.
     <svg class="wire" viewBox="0 0 1664 744"><line x1="0" y1="58" x2="1664" y2="58"/><line class="sl" x1="0" y1="116" x2="1664" y2="116"/><line class="sl" x1="0" y1="174" x2="1664" y2="174"/><line class="sl" x1="0" y1="232" x2="1664" y2="232"/><line class="sl" x1="0" y1="290" x2="1664" y2="290"/><line class="sl" x1="0" y1="348" x2="1664" y2="348"/><line class="sl" x1="0" y1="406" x2="1664" y2="406"/><line class="sl" x1="0" y1="464" x2="1664" y2="464"/><line class="sl" x1="0" y1="522" x2="1664" y2="522"/><line class="sl" x1="0" y1="580" x2="1664" y2="580"/></svg>
     <p class="h" style="left:0;top:71px;font-size:27px">OpenClaw-RL</p><p class="txt" style="left:300px;top:71px;font-size:26px">user's next message</p><p class="txt" style="left:840px;top:71px;font-size:26px">LLM judge + RL</p><span class="tag " style="left:1340px;top:69px">weights</span>
     <p class="h" style="left:0;top:129px;font-size:27px">SAO</p><p class="txt" style="left:300px;top:129px;font-size:26px">single scored rollouts</p><p class="txt" style="left:840px;top:129px;font-size:26px">asynchronous RL with a critic</p><span class="tag " style="left:1340px;top:127px">weights</span>
-    <p class="h" style="left:0;top:187px;font-size:27px">SDPO</p><p class="txt" style="left:300px;top:187px;font-size:26px">multiple scored attempts per question</p><p class="txt" style="left:840px;top:187px;font-size:26px">self-distillation</p><span class="tag " style="left:1340px;top:185px">weights</span>
+    <p class="h" style="left:0;top:187px;font-size:27px">SDPO</p><p class="txt" style="left:300px;top:187px;font-size:26px">scored attempts with feedback</p><p class="txt" style="left:840px;top:187px;font-size:26px">self-distillation</p><span class="tag " style="left:1340px;top:185px">weights</span>
     <p class="h" style="left:0;top:245px;font-size:27px">SDFT</p><p class="txt" style="left:300px;top:245px;font-size:26px">demonstrations</p><p class="txt" style="left:840px;top:245px;font-size:26px">self-distillation</p><span class="tag " style="left:1340px;top:243px">weights</span>
     <p class="h" style="left:0;top:303px;font-size:27px">TTT-Discover</p><p class="txt" style="left:300px;top:303px;font-size:26px">attempts on one open problem</p><p class="txt" style="left:840px;top:303px;font-size:26px">test-time RL</p><span class="tag " style="left:1340px;top:301px">LoRA adapter</span>
     <p class="h" style="left:0;top:361px;font-size:27px">GEPA</p><p class="txt" style="left:300px;top:361px;font-size:26px">task trajectories and scores</p><p class="txt" style="left:840px;top:361px;font-size:26px">LLM reflection + prompt rewriting</p><span class="tag minus" style="left:1340px;top:359px">prompts, rules</span>
