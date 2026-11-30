@@ -142,14 +142,13 @@ svg .only.on{display:inline!important}
 .hotpill.on{border-color:var(--accent);color:var(--accent)}
 [data-goto]{cursor:pointer}
 
-/* the distribution slide: the use curve sits apart from training; a step moves one of the two bells */
-#shift .pc{transform:translate(330px,600px)}
-#shift[data-step="3"] .pc path.w2{stroke:#b4b9c2;stroke-dasharray:7 7}
-#shift .qc{transform:translate(760px,600px);transition:transform 1.1s cubic-bezier(.4,0,.2,1)}
-#shift[data-step="1"] .qc,#shift[data-step="3"] .qc{transform:translate(700px,600px)}
-#shift[data-step="2"] .qc{transform:translate(430px,600px)}
-#shift .mk{transform:translateX(290px);transition:transform 1.1s cubic-bezier(.4,0,.2,1)}
-#shift:not([data-step="0"]) .mk{transform:translateX(870px)}
+/* worked examples: a label column and one wide block per row */
+.exrow{position:absolute;left:0;width:1664px;display:flex;gap:28px;align-items:stretch}
+.exl{width:330px;flex:none;border-top:4px solid var(--ink);padding-top:12px}
+.exh{font:600 28px/1.2 var(--serif);color:var(--ink);margin-top:6px}
+.exc{flex:1;font-size:22px;line-height:33px}
+.navtag{cursor:pointer}
+.navtag.on{background:var(--ink);color:#fff}
 /* motion */
 @keyframes flow{from{offset-distance:0%}to{offset-distance:100%}}
 @keyframes draw{from{stroke-dashoffset:var(--len,2000)}to{stroke-dashoffset:0}}
@@ -166,6 +165,7 @@ svg .only.on{display:inline!important}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <marker id="ah" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M2 1.5L10 6L2 10.5" fill="none" stroke="#14171d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
 <marker id="ahA" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M2 1.5L10 6L2 10.5" fill="none" stroke="#a03729" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="ahT" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M2 1.5L10 6L2 10.5" fill="none" stroke="#0b7a6e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
 <marker id="ahM" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M2 1.5L10 6L2 10.5" fill="none" stroke="#b4b9c2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
 </defs></svg>
 
@@ -195,35 +195,32 @@ svg .only.on{display:inline!important}
   </div>
 </section>
 
-<section class="slide" id="shift" data-part="Motivation" data-steps="3">
-  <h2>Without adaptation, the gap between the training and deployment distributions cannot be closed</h2>
+<section class="slide" id="shift" data-part="Motivation">
+  <h2>Without updates, the distribution gap may grow; updates are needed to close it</h2>
   <div class="fig">
+    <p class="sh" style="left:0;top:0;font-size:34px">Without updates</p>
+    <p class="sh" style="left:884px;top:0;font-size:34px;color:var(--teal)">With updates</p>
+    <div class="vrule" style="left:832px;top:0;height:520px"></div>
     <svg class="wire" viewBox="0 0 1664 744">
-      <line class="sl w2" x1="0" y1="40" x2="1110" y2="40" marker-end="url(#ahM)"/>
-      <line class="sm" x1="0" y1="30" x2="0" y2="50"/><line class="sm" x1="290" y1="30" x2="290" y2="50"/><line class="sm" x1="580" y1="30" x2="580" y2="50"/><line class="sm" x1="870" y1="30" x2="870" y2="50"/>
-      <text x="0" y="86">release</text><text class="mid" x="290" y="86">1 task</text><text class="mid" x="580" y="86">100 tasks</text><text class="mid" x="870" y="86">10,000 tasks</text>
-      <circle class="fa mk" cx="0" cy="40" r="12"/>
-      <line x1="0" y1="600" x2="1120" y2="600"/>
-      <text x="0" y="640">model input: task, context, environment state</text>
-      <g class="pc"><path d="M-360 -0.8 L-350 -1.2 L-340 -1.6 L-330 -2.1 L-320 -2.9 L-310 -3.8 L-300 -5.1 L-290 -6.6 L-280 -8.6 L-270 -11.0 L-260 -14.0 L-250 -17.6 L-240 -22.0 L-230 -27.2 L-220 -33.4 L-210 -40.6 L-200 -48.9 L-190 -58.4 L-180 -69.0 L-170 -80.9 L-160 -94.0 L-150 -108.1 L-140 -123.3 L-130 -139.4 L-120 -156.1 L-110 -173.3 L-100 -190.6 L-90 -207.8 L-80 -224.4 L-70 -240.2 L-60 -254.8 L-50 -267.8 L-40 -279.0 L-30 -288.0 L-20 -294.6 L-10 -298.6 L0 -300.0 L10 -298.6 L20 -294.6 L30 -288.0 L40 -279.0 L50 -267.8 L60 -254.8 L70 -240.2 L80 -224.4 L90 -207.8 L100 -190.6 L110 -173.3 L120 -156.1 L130 -139.4 L140 -123.3 L150 -108.1 L160 -94.0 L170 -80.9 L180 -69.0 L190 -58.4 L200 -48.9 L210 -40.6 L220 -33.4 L230 -27.2 L240 -22.0 L250 -17.6 L260 -14.0 L270 -11.0 L280 -8.6 L290 -6.6 L300 -5.1 L310 -3.8 L320 -2.9 L330 -2.1 L340 -1.6 L350 -1.2 L360 -0.8 L360 0 L-360 0 Z" style="fill:rgba(20,23,29,.05);stroke:none"/><path class="w2" d="M-360 -0.8 L-350 -1.2 L-340 -1.6 L-330 -2.1 L-320 -2.9 L-310 -3.8 L-300 -5.1 L-290 -6.6 L-280 -8.6 L-270 -11.0 L-260 -14.0 L-250 -17.6 L-240 -22.0 L-230 -27.2 L-220 -33.4 L-210 -40.6 L-200 -48.9 L-190 -58.4 L-180 -69.0 L-170 -80.9 L-160 -94.0 L-150 -108.1 L-140 -123.3 L-130 -139.4 L-120 -156.1 L-110 -173.3 L-100 -190.6 L-90 -207.8 L-80 -224.4 L-70 -240.2 L-60 -254.8 L-50 -267.8 L-40 -279.0 L-30 -288.0 L-20 -294.6 L-10 -298.6 L0 -300.0 L10 -298.6 L20 -294.6 L30 -288.0 L40 -279.0 L50 -267.8 L60 -254.8 L70 -240.2 L80 -224.4 L90 -207.8 L100 -190.6 L110 -173.3 L120 -156.1 L130 -139.4 L140 -123.3 L150 -108.1 L160 -94.0 L170 -80.9 L180 -69.0 L190 -58.4 L200 -48.9 L210 -40.6 L220 -33.4 L230 -27.2 L240 -22.0 L250 -17.6 L260 -14.0 L270 -11.0 L280 -8.6 L290 -6.6 L300 -5.1 L310 -3.8 L320 -2.9 L330 -2.1 L340 -1.6 L350 -1.2 L360 -0.8"/>
-        <text class="end ink" x="-14" y="-326" style="font:italic 400 40px var(--serif)">p<tspan dy="10" style="font-size:26px">&theta;</tspan></text><text class="end" x="-14" y="-378" style="font:400 24px var(--sans)">training distribution</text></g>
-      <g class="only" data-at="2"><path class="sa dash" d="M-360 -0.8 L-350 -1.2 L-340 -1.6 L-330 -2.1 L-320 -2.9 L-310 -3.8 L-300 -5.1 L-290 -6.6 L-280 -8.6 L-270 -11.0 L-260 -14.0 L-250 -17.6 L-240 -22.0 L-230 -27.2 L-220 -33.4 L-210 -40.6 L-200 -48.9 L-190 -58.4 L-180 -69.0 L-170 -80.9 L-160 -94.0 L-150 -108.1 L-140 -123.3 L-130 -139.4 L-120 -156.1 L-110 -173.3 L-100 -190.6 L-90 -207.8 L-80 -224.4 L-70 -240.2 L-60 -254.8 L-50 -267.8 L-40 -279.0 L-30 -288.0 L-20 -294.6 L-10 -298.6 L0 -300.0 L10 -298.6 L20 -294.6 L30 -288.0 L40 -279.0 L50 -267.8 L60 -254.8 L70 -240.2 L80 -224.4 L90 -207.8 L100 -190.6 L110 -173.3 L120 -156.1 L130 -139.4 L140 -123.3 L150 -108.1 L160 -94.0 L170 -80.9 L180 -69.0 L190 -58.4 L200 -48.9 L210 -40.6 L220 -33.4 L230 -27.2 L240 -22.0 L250 -17.6 L260 -14.0 L270 -11.0 L280 -8.6 L290 -6.6 L300 -5.1 L310 -3.8 L320 -2.9 L330 -2.1 L340 -1.6 L350 -1.2 L360 -0.8" transform="translate(700 600)"/></g>
-      <g class="only" data-at="3"><g transform="translate(676 600)"><path d="M-360 -0.8 L-350 -1.2 L-340 -1.6 L-330 -2.1 L-320 -2.9 L-310 -3.8 L-300 -5.1 L-290 -6.6 L-280 -8.6 L-270 -11.0 L-260 -14.0 L-250 -17.6 L-240 -22.0 L-230 -27.2 L-220 -33.4 L-210 -40.6 L-200 -48.9 L-190 -58.4 L-180 -69.0 L-170 -80.9 L-160 -94.0 L-150 -108.1 L-140 -123.3 L-130 -139.4 L-120 -156.1 L-110 -173.3 L-100 -190.6 L-90 -207.8 L-80 -224.4 L-70 -240.2 L-60 -254.8 L-50 -267.8 L-40 -279.0 L-30 -288.0 L-20 -294.6 L-10 -298.6 L0 -300.0 L10 -298.6 L20 -294.6 L30 -288.0 L40 -279.0 L50 -267.8 L60 -254.8 L70 -240.2 L80 -224.4 L90 -207.8 L100 -190.6 L110 -173.3 L120 -156.1 L130 -139.4 L140 -123.3 L150 -108.1 L160 -94.0 L170 -80.9 L180 -69.0 L190 -58.4 L200 -48.9 L210 -40.6 L220 -33.4 L230 -27.2 L240 -22.0 L250 -17.6 L260 -14.0 L270 -11.0 L280 -8.6 L290 -6.6 L300 -5.1 L310 -3.8 L320 -2.9 L330 -2.1 L340 -1.6 L350 -1.2 L360 -0.8 L360 0 L-360 0 Z" style="fill:rgba(11,122,110,.10);stroke:none"/><path class="st w2" d="M-360 -0.8 L-350 -1.2 L-340 -1.6 L-330 -2.1 L-320 -2.9 L-310 -3.8 L-300 -5.1 L-290 -6.6 L-280 -8.6 L-270 -11.0 L-260 -14.0 L-250 -17.6 L-240 -22.0 L-230 -27.2 L-220 -33.4 L-210 -40.6 L-200 -48.9 L-190 -58.4 L-180 -69.0 L-170 -80.9 L-160 -94.0 L-150 -108.1 L-140 -123.3 L-130 -139.4 L-120 -156.1 L-110 -173.3 L-100 -190.6 L-90 -207.8 L-80 -224.4 L-70 -240.2 L-60 -254.8 L-50 -267.8 L-40 -279.0 L-30 -288.0 L-20 -294.6 L-10 -298.6 L0 -300.0 L10 -298.6 L20 -294.6 L30 -288.0 L40 -279.0 L50 -267.8 L60 -254.8 L70 -240.2 L80 -224.4 L90 -207.8 L100 -190.6 L110 -173.3 L120 -156.1 L130 -139.4 L140 -123.3 L150 -108.1 L160 -94.0 L170 -80.9 L180 -69.0 L190 -58.4 L200 -48.9 L210 -40.6 L220 -33.4 L230 -27.2 L240 -22.0 L250 -17.6 L260 -14.0 L270 -11.0 L280 -8.6 L290 -6.6 L300 -5.1 L310 -3.8 L320 -2.9 L330 -2.1 L340 -1.6 L350 -1.2 L360 -0.8"/>
-        <text class="end tea" x="-70" y="-250" style="font:italic 400 40px var(--serif)">p<tspan dy="10" style="font-size:26px">&theta;&prime;</tspan></text></g></g>
-      <g class="qc"><path d="M-360 -0.8 L-350 -1.2 L-340 -1.6 L-330 -2.1 L-320 -2.9 L-310 -3.8 L-300 -5.1 L-290 -6.6 L-280 -8.6 L-270 -11.0 L-260 -14.0 L-250 -17.6 L-240 -22.0 L-230 -27.2 L-220 -33.4 L-210 -40.6 L-200 -48.9 L-190 -58.4 L-180 -69.0 L-170 -80.9 L-160 -94.0 L-150 -108.1 L-140 -123.3 L-130 -139.4 L-120 -156.1 L-110 -173.3 L-100 -190.6 L-90 -207.8 L-80 -224.4 L-70 -240.2 L-60 -254.8 L-50 -267.8 L-40 -279.0 L-30 -288.0 L-20 -294.6 L-10 -298.6 L0 -300.0 L10 -298.6 L20 -294.6 L30 -288.0 L40 -279.0 L50 -267.8 L60 -254.8 L70 -240.2 L80 -224.4 L90 -207.8 L100 -190.6 L110 -173.3 L120 -156.1 L130 -139.4 L140 -123.3 L150 -108.1 L160 -94.0 L170 -80.9 L180 -69.0 L190 -58.4 L200 -48.9 L210 -40.6 L220 -33.4 L230 -27.2 L240 -22.0 L250 -17.6 L260 -14.0 L270 -11.0 L280 -8.6 L290 -6.6 L300 -5.1 L310 -3.8 L320 -2.9 L330 -2.1 L340 -1.6 L350 -1.2 L360 -0.8 L360 0 L-360 0 Z" style="fill:rgba(160,55,41,.09);stroke:none"/><path class="sa w2" d="M-360 -0.8 L-350 -1.2 L-340 -1.6 L-330 -2.1 L-320 -2.9 L-310 -3.8 L-300 -5.1 L-290 -6.6 L-280 -8.6 L-270 -11.0 L-260 -14.0 L-250 -17.6 L-240 -22.0 L-230 -27.2 L-220 -33.4 L-210 -40.6 L-200 -48.9 L-190 -58.4 L-180 -69.0 L-170 -80.9 L-160 -94.0 L-150 -108.1 L-140 -123.3 L-130 -139.4 L-120 -156.1 L-110 -173.3 L-100 -190.6 L-90 -207.8 L-80 -224.4 L-70 -240.2 L-60 -254.8 L-50 -267.8 L-40 -279.0 L-30 -288.0 L-20 -294.6 L-10 -298.6 L0 -300.0 L10 -298.6 L20 -294.6 L30 -288.0 L40 -279.0 L50 -267.8 L60 -254.8 L70 -240.2 L80 -224.4 L90 -207.8 L100 -190.6 L110 -173.3 L120 -156.1 L130 -139.4 L140 -123.3 L150 -108.1 L160 -94.0 L170 -80.9 L180 -69.0 L190 -58.4 L200 -48.9 L210 -40.6 L220 -33.4 L230 -27.2 L240 -22.0 L250 -17.6 L260 -14.0 L270 -11.0 L280 -8.6 L290 -6.6 L300 -5.1 L310 -3.8 L320 -2.9 L330 -2.1 L340 -1.6 L350 -1.2 L360 -0.8"/>
-        <text class="acc" x="14" y="-326" style="font:italic 400 40px var(--serif)">q<tspan dy="10" style="font-size:26px">t</tspan></text><text class="acc" x="14" y="-378" style="font:400 24px var(--sans)">deployment distribution</text></g>
-      <g class="only" data-at="0"><path class="sa" d="M340 380H750" marker-start="url(#ahA)" marker-end="url(#ahA)"/></g>
-      <g class="only" data-at="1"><path class="sa" d="M340 380H690" marker-start="url(#ahA)" marker-end="url(#ahA)"/></g>
-    </svg>
-    <p class="only cap" data-at="0" style="left:0;top:676px">The input distribution in deployment differs from the training distribution.</p>
-    <p class="only cap" data-at="1" style="left:0;top:676px">After 10,000 tasks the gap may grow or shrink, but a model with fixed weights and fixed context cannot close it.</p>
-    <p class="only cap" data-at="2,3" style="left:0;top:676px">Both updates are computed from inference-time data: trajectories and feedback.</p>
+      <line x1="0" y1="400" x2="780" y2="400"/><line x1="884" y1="400" x2="1664" y2="400"/>
+      <g transform="translate(230 400) scale(0.62)"><path d="M-360 -0.8 L-350 -1.2 L-340 -1.6 L-330 -2.1 L-320 -2.9 L-310 -3.8 L-300 -5.1 L-290 -6.6 L-280 -8.6 L-270 -11.0 L-260 -14.0 L-250 -17.6 L-240 -22.0 L-230 -27.2 L-220 -33.4 L-210 -40.6 L-200 -48.9 L-190 -58.4 L-180 -69.0 L-170 -80.9 L-160 -94.0 L-150 -108.1 L-140 -123.3 L-130 -139.4 L-120 -156.1 L-110 -173.3 L-100 -190.6 L-90 -207.8 L-80 -224.4 L-70 -240.2 L-60 -254.8 L-50 -267.8 L-40 -279.0 L-30 -288.0 L-20 -294.6 L-10 -298.6 L0 -300.0 L10 -298.6 L20 -294.6 L30 -288.0 L40 -279.0 L50 -267.8 L60 -254.8 L70 -240.2 L80 -224.4 L90 -207.8 L100 -190.6 L110 -173.3 L120 -156.1 L130 -139.4 L140 -123.3 L150 -108.1 L160 -94.0 L170 -80.9 L180 -69.0 L190 -58.4 L200 -48.9 L210 -40.6 L220 -33.4 L230 -27.2 L240 -22.0 L250 -17.6 L260 -14.0 L270 -11.0 L280 -8.6 L290 -6.6 L300 -5.1 L310 -3.8 L320 -2.9 L330 -2.1 L340 -1.6 L350 -1.2 L360 -0.8 L360 0 L-360 0 Z" style="fill:rgba(20,23,29,.05);stroke:none"/><path class="w2" d="M-360 -0.8 L-350 -1.2 L-340 -1.6 L-330 -2.1 L-320 -2.9 L-310 -3.8 L-300 -5.1 L-290 -6.6 L-280 -8.6 L-270 -11.0 L-260 -14.0 L-250 -17.6 L-240 -22.0 L-230 -27.2 L-220 -33.4 L-210 -40.6 L-200 -48.9 L-190 -58.4 L-180 -69.0 L-170 -80.9 L-160 -94.0 L-150 -108.1 L-140 -123.3 L-130 -139.4 L-120 -156.1 L-110 -173.3 L-100 -190.6 L-90 -207.8 L-80 -224.4 L-70 -240.2 L-60 -254.8 L-50 -267.8 L-40 -279.0 L-30 -288.0 L-20 -294.6 L-10 -298.6 L0 -300.0 L10 -298.6 L20 -294.6 L30 -288.0 L40 -279.0 L50 -267.8 L60 -254.8 L70 -240.2 L80 -224.4 L90 -207.8 L100 -190.6 L110 -173.3 L120 -156.1 L130 -139.4 L140 -123.3 L150 -108.1 L160 -94.0 L170 -80.9 L180 -69.0 L190 -58.4 L200 -48.9 L210 -40.6 L220 -33.4 L230 -27.2 L240 -22.0 L250 -17.6 L260 -14.0 L270 -11.0 L280 -8.6 L290 -6.6 L300 -5.1 L310 -3.8 L320 -2.9 L330 -2.1 L340 -1.6 L350 -1.2 L360 -0.8" style="vector-effect:non-scaling-stroke"/></g>
+      <g transform="translate(340 400) scale(0.62)"><path class="sa dash" d="M-360 -0.8 L-350 -1.2 L-340 -1.6 L-330 -2.1 L-320 -2.9 L-310 -3.8 L-300 -5.1 L-290 -6.6 L-280 -8.6 L-270 -11.0 L-260 -14.0 L-250 -17.6 L-240 -22.0 L-230 -27.2 L-220 -33.4 L-210 -40.6 L-200 -48.9 L-190 -58.4 L-180 -69.0 L-170 -80.9 L-160 -94.0 L-150 -108.1 L-140 -123.3 L-130 -139.4 L-120 -156.1 L-110 -173.3 L-100 -190.6 L-90 -207.8 L-80 -224.4 L-70 -240.2 L-60 -254.8 L-50 -267.8 L-40 -279.0 L-30 -288.0 L-20 -294.6 L-10 -298.6 L0 -300.0 L10 -298.6 L20 -294.6 L30 -288.0 L40 -279.0 L50 -267.8 L60 -254.8 L70 -240.2 L80 -224.4 L90 -207.8 L100 -190.6 L110 -173.3 L120 -156.1 L130 -139.4 L140 -123.3 L150 -108.1 L160 -94.0 L170 -80.9 L180 -69.0 L190 -58.4 L200 -48.9 L210 -40.6 L220 -33.4 L230 -27.2 L240 -22.0 L250 -17.6 L260 -14.0 L270 -11.0 L280 -8.6 L290 -6.6 L300 -5.1 L310 -3.8 L320 -2.9 L330 -2.1 L340 -1.6 L350 -1.2 L360 -0.8" style="vector-effect:non-scaling-stroke"/></g>
+      <g transform="translate(445 400) scale(0.62)"><path class="sa dash" d="M-360 -0.8 L-350 -1.2 L-340 -1.6 L-330 -2.1 L-320 -2.9 L-310 -3.8 L-300 -5.1 L-290 -6.6 L-280 -8.6 L-270 -11.0 L-260 -14.0 L-250 -17.6 L-240 -22.0 L-230 -27.2 L-220 -33.4 L-210 -40.6 L-200 -48.9 L-190 -58.4 L-180 -69.0 L-170 -80.9 L-160 -94.0 L-150 -108.1 L-140 -123.3 L-130 -139.4 L-120 -156.1 L-110 -173.3 L-100 -190.6 L-90 -207.8 L-80 -224.4 L-70 -240.2 L-60 -254.8 L-50 -267.8 L-40 -279.0 L-30 -288.0 L-20 -294.6 L-10 -298.6 L0 -300.0 L10 -298.6 L20 -294.6 L30 -288.0 L40 -279.0 L50 -267.8 L60 -254.8 L70 -240.2 L80 -224.4 L90 -207.8 L100 -190.6 L110 -173.3 L120 -156.1 L130 -139.4 L140 -123.3 L150 -108.1 L160 -94.0 L170 -80.9 L180 -69.0 L190 -58.4 L200 -48.9 L210 -40.6 L220 -33.4 L230 -27.2 L240 -22.0 L250 -17.6 L260 -14.0 L270 -11.0 L280 -8.6 L290 -6.6 L300 -5.1 L310 -3.8 L320 -2.9 L330 -2.1 L340 -1.6 L350 -1.2 L360 -0.8" style="vector-effect:non-scaling-stroke"/></g>
+      <g transform="translate(550 400) scale(0.62)"><path d="M-360 -0.8 L-350 -1.2 L-340 -1.6 L-330 -2.1 L-320 -2.9 L-310 -3.8 L-300 -5.1 L-290 -6.6 L-280 -8.6 L-270 -11.0 L-260 -14.0 L-250 -17.6 L-240 -22.0 L-230 -27.2 L-220 -33.4 L-210 -40.6 L-200 -48.9 L-190 -58.4 L-180 -69.0 L-170 -80.9 L-160 -94.0 L-150 -108.1 L-140 -123.3 L-130 -139.4 L-120 -156.1 L-110 -173.3 L-100 -190.6 L-90 -207.8 L-80 -224.4 L-70 -240.2 L-60 -254.8 L-50 -267.8 L-40 -279.0 L-30 -288.0 L-20 -294.6 L-10 -298.6 L0 -300.0 L10 -298.6 L20 -294.6 L30 -288.0 L40 -279.0 L50 -267.8 L60 -254.8 L70 -240.2 L80 -224.4 L90 -207.8 L100 -190.6 L110 -173.3 L120 -156.1 L130 -139.4 L140 -123.3 L150 -108.1 L160 -94.0 L170 -80.9 L180 -69.0 L190 -58.4 L200 -48.9 L210 -40.6 L220 -33.4 L230 -27.2 L240 -22.0 L250 -17.6 L260 -14.0 L270 -11.0 L280 -8.6 L290 -6.6 L300 -5.1 L310 -3.8 L320 -2.9 L330 -2.1 L340 -1.6 L350 -1.2 L360 -0.8 L360 0 L-360 0 Z" style="fill:rgba(160,55,41,.09);stroke:none"/><path class="sa w2" d="M-360 -0.8 L-350 -1.2 L-340 -1.6 L-330 -2.1 L-320 -2.9 L-310 -3.8 L-300 -5.1 L-290 -6.6 L-280 -8.6 L-270 -11.0 L-260 -14.0 L-250 -17.6 L-240 -22.0 L-230 -27.2 L-220 -33.4 L-210 -40.6 L-200 -48.9 L-190 -58.4 L-180 -69.0 L-170 -80.9 L-160 -94.0 L-150 -108.1 L-140 -123.3 L-130 -139.4 L-120 -156.1 L-110 -173.3 L-100 -190.6 L-90 -207.8 L-80 -224.4 L-70 -240.2 L-60 -254.8 L-50 -267.8 L-40 -279.0 L-30 -288.0 L-20 -294.6 L-10 -298.6 L0 -300.0 L10 -298.6 L20 -294.6 L30 -288.0 L40 -279.0 L50 -267.8 L60 -254.8 L70 -240.2 L80 -224.4 L90 -207.8 L100 -190.6 L110 -173.3 L120 -156.1 L130 -139.4 L140 -123.3 L150 -108.1 L160 -94.0 L170 -80.9 L180 -69.0 L190 -58.4 L200 -48.9 L210 -40.6 L220 -33.4 L230 -27.2 L240 -22.0 L250 -17.6 L260 -14.0 L270 -11.0 L280 -8.6 L290 -6.6 L300 -5.1 L310 -3.8 L320 -2.9 L330 -2.1 L340 -1.6 L350 -1.2 L360 -0.8" style="vector-effect:non-scaling-stroke"/></g>
+      <text class="s ink mid" x="230" y="190">model</text><text class="s acc mid" x="550" y="190">deployment</text>
+      <path class="sa" d="M320 150H470" marker-end="url(#ahA)"/><text class="s acc" x="320" y="134">shifts with use</text>
+      <path d="M230 440H550" marker-start="url(#ah)" marker-end="url(#ah)"/><text class="s ink mid" x="390" y="482">gap</text>
 
-    <div class="focus" data-at="1" style="left:1190px;top:120px;width:474px"><p style="font:italic 400 46px/1.2 var(--serif);color:var(--accent)">D( q<sub style="font-size:28px">t</sub> &#8214; p<sub style="font-size:28px">&theta;</sub> )</p><p class="cap" style="margin-top:10px">distribution gap between deployment and training</p></div>
-    <div class="rule" style="left:1190px;top:286px;width:474px"></div>
-    <div class="focus" data-at="2" style="left:1190px;top:316px;width:474px"><p style="font:italic 400 46px/1.2 var(--serif);color:var(--ink)">q<sub style="font-size:28px">t</sub>(x) &rarr; q<sub style="font-size:28px">t</sub>(x | m)</p><p class="cap" style="margin-top:10px">Option 1: update memory, context or harness<br>(changes the model&rsquo;s input)</p></div>
-    <div class="rule" style="left:1190px;top:518px;width:474px"></div>
-    <div class="focus" data-at="3" style="left:1190px;top:548px;width:474px"><p style="font:italic 400 46px/1.2 var(--serif);color:var(--teal)">p<sub style="font-size:28px">&theta;</sub> &rarr; p<sub style="font-size:28px">&theta;&prime;</sub></p><p class="cap" style="margin-top:10px">Option 2: update model weights<br>(changes the model itself)</p></div>
+      <g transform="translate(1114 400) scale(0.62)"><path class="sm dash" d="M-360 -0.8 L-350 -1.2 L-340 -1.6 L-330 -2.1 L-320 -2.9 L-310 -3.8 L-300 -5.1 L-290 -6.6 L-280 -8.6 L-270 -11.0 L-260 -14.0 L-250 -17.6 L-240 -22.0 L-230 -27.2 L-220 -33.4 L-210 -40.6 L-200 -48.9 L-190 -58.4 L-180 -69.0 L-170 -80.9 L-160 -94.0 L-150 -108.1 L-140 -123.3 L-130 -139.4 L-120 -156.1 L-110 -173.3 L-100 -190.6 L-90 -207.8 L-80 -224.4 L-70 -240.2 L-60 -254.8 L-50 -267.8 L-40 -279.0 L-30 -288.0 L-20 -294.6 L-10 -298.6 L0 -300.0 L10 -298.6 L20 -294.6 L30 -288.0 L40 -279.0 L50 -267.8 L60 -254.8 L70 -240.2 L80 -224.4 L90 -207.8 L100 -190.6 L110 -173.3 L120 -156.1 L130 -139.4 L140 -123.3 L150 -108.1 L160 -94.0 L170 -80.9 L180 -69.0 L190 -58.4 L200 -48.9 L210 -40.6 L220 -33.4 L230 -27.2 L240 -22.0 L250 -17.6 L260 -14.0 L270 -11.0 L280 -8.6 L290 -6.6 L300 -5.1 L310 -3.8 L320 -2.9 L330 -2.1 L340 -1.6 L350 -1.2 L360 -0.8" style="vector-effect:non-scaling-stroke"/></g>
+      <g transform="translate(1434 400) scale(0.62)"><path d="M-360 -0.8 L-350 -1.2 L-340 -1.6 L-330 -2.1 L-320 -2.9 L-310 -3.8 L-300 -5.1 L-290 -6.6 L-280 -8.6 L-270 -11.0 L-260 -14.0 L-250 -17.6 L-240 -22.0 L-230 -27.2 L-220 -33.4 L-210 -40.6 L-200 -48.9 L-190 -58.4 L-180 -69.0 L-170 -80.9 L-160 -94.0 L-150 -108.1 L-140 -123.3 L-130 -139.4 L-120 -156.1 L-110 -173.3 L-100 -190.6 L-90 -207.8 L-80 -224.4 L-70 -240.2 L-60 -254.8 L-50 -267.8 L-40 -279.0 L-30 -288.0 L-20 -294.6 L-10 -298.6 L0 -300.0 L10 -298.6 L20 -294.6 L30 -288.0 L40 -279.0 L50 -267.8 L60 -254.8 L70 -240.2 L80 -224.4 L90 -207.8 L100 -190.6 L110 -173.3 L120 -156.1 L130 -139.4 L140 -123.3 L150 -108.1 L160 -94.0 L170 -80.9 L180 -69.0 L190 -58.4 L200 -48.9 L210 -40.6 L220 -33.4 L230 -27.2 L240 -22.0 L250 -17.6 L260 -14.0 L270 -11.0 L280 -8.6 L290 -6.6 L300 -5.1 L310 -3.8 L320 -2.9 L330 -2.1 L340 -1.6 L350 -1.2 L360 -0.8 L360 0 L-360 0 Z" style="fill:rgba(160,55,41,.09);stroke:none"/><path class="sa w2" d="M-360 -0.8 L-350 -1.2 L-340 -1.6 L-330 -2.1 L-320 -2.9 L-310 -3.8 L-300 -5.1 L-290 -6.6 L-280 -8.6 L-270 -11.0 L-260 -14.0 L-250 -17.6 L-240 -22.0 L-230 -27.2 L-220 -33.4 L-210 -40.6 L-200 -48.9 L-190 -58.4 L-180 -69.0 L-170 -80.9 L-160 -94.0 L-150 -108.1 L-140 -123.3 L-130 -139.4 L-120 -156.1 L-110 -173.3 L-100 -190.6 L-90 -207.8 L-80 -224.4 L-70 -240.2 L-60 -254.8 L-50 -267.8 L-40 -279.0 L-30 -288.0 L-20 -294.6 L-10 -298.6 L0 -300.0 L10 -298.6 L20 -294.6 L30 -288.0 L40 -279.0 L50 -267.8 L60 -254.8 L70 -240.2 L80 -224.4 L90 -207.8 L100 -190.6 L110 -173.3 L120 -156.1 L130 -139.4 L140 -123.3 L150 -108.1 L160 -94.0 L170 -80.9 L180 -69.0 L190 -58.4 L200 -48.9 L210 -40.6 L220 -33.4 L230 -27.2 L240 -22.0 L250 -17.6 L260 -14.0 L270 -11.0 L280 -8.6 L290 -6.6 L300 -5.1 L310 -3.8 L320 -2.9 L330 -2.1 L340 -1.6 L350 -1.2 L360 -0.8" style="vector-effect:non-scaling-stroke"/></g>
+      <g transform="translate(1414 400) scale(0.62)"><path d="M-360 -0.8 L-350 -1.2 L-340 -1.6 L-330 -2.1 L-320 -2.9 L-310 -3.8 L-300 -5.1 L-290 -6.6 L-280 -8.6 L-270 -11.0 L-260 -14.0 L-250 -17.6 L-240 -22.0 L-230 -27.2 L-220 -33.4 L-210 -40.6 L-200 -48.9 L-190 -58.4 L-180 -69.0 L-170 -80.9 L-160 -94.0 L-150 -108.1 L-140 -123.3 L-130 -139.4 L-120 -156.1 L-110 -173.3 L-100 -190.6 L-90 -207.8 L-80 -224.4 L-70 -240.2 L-60 -254.8 L-50 -267.8 L-40 -279.0 L-30 -288.0 L-20 -294.6 L-10 -298.6 L0 -300.0 L10 -298.6 L20 -294.6 L30 -288.0 L40 -279.0 L50 -267.8 L60 -254.8 L70 -240.2 L80 -224.4 L90 -207.8 L100 -190.6 L110 -173.3 L120 -156.1 L130 -139.4 L140 -123.3 L150 -108.1 L160 -94.0 L170 -80.9 L180 -69.0 L190 -58.4 L200 -48.9 L210 -40.6 L220 -33.4 L230 -27.2 L240 -22.0 L250 -17.6 L260 -14.0 L270 -11.0 L280 -8.6 L290 -6.6 L300 -5.1 L310 -3.8 L320 -2.9 L330 -2.1 L340 -1.6 L350 -1.2 L360 -0.8 L360 0 L-360 0 Z" style="fill:rgba(11,122,110,.10);stroke:none"/><path class="st w2" d="M-360 -0.8 L-350 -1.2 L-340 -1.6 L-330 -2.1 L-320 -2.9 L-310 -3.8 L-300 -5.1 L-290 -6.6 L-280 -8.6 L-270 -11.0 L-260 -14.0 L-250 -17.6 L-240 -22.0 L-230 -27.2 L-220 -33.4 L-210 -40.6 L-200 -48.9 L-190 -58.4 L-180 -69.0 L-170 -80.9 L-160 -94.0 L-150 -108.1 L-140 -123.3 L-130 -139.4 L-120 -156.1 L-110 -173.3 L-100 -190.6 L-90 -207.8 L-80 -224.4 L-70 -240.2 L-60 -254.8 L-50 -267.8 L-40 -279.0 L-30 -288.0 L-20 -294.6 L-10 -298.6 L0 -300.0 L10 -298.6 L20 -294.6 L30 -288.0 L40 -279.0 L50 -267.8 L60 -254.8 L70 -240.2 L80 -224.4 L90 -207.8 L100 -190.6 L110 -173.3 L120 -156.1 L130 -139.4 L140 -123.3 L150 -108.1 L160 -94.0 L170 -80.9 L180 -69.0 L190 -58.4 L200 -48.9 L210 -40.6 L220 -33.4 L230 -27.2 L240 -22.0 L250 -17.6 L260 -14.0 L270 -11.0 L280 -8.6 L290 -6.6 L300 -5.1 L310 -3.8 L320 -2.9 L330 -2.1 L340 -1.6 L350 -1.2 L360 -0.8" style="vector-effect:non-scaling-stroke"/></g>
+      <text class="s mid" x="1114" y="190">model before</text><text class="s tea mid" x="1380" y="190">updated model</text><text class="s acc" x="1486" y="190">deployment</text>
+      <path class="st" d="M1160 150H1340" marker-end="url(#ahT)"/><text class="s tea" x="1190" y="134">update</text>
+    </svg>
+    <p class="cap" style="left:0;top:510px;width:760px">The model stays fixed while its deployment distribution changes.</p>
+    <p class="cap" style="left:884px;top:510px;width:760px">Updates computed from inference-time experience close the gap.</p>
+    <div class="rule" style="left:0;top:596px;width:1664px"></div>
+    <div style="left:0;top:626px;width:1664px;display:flex;align-items:center;gap:24px"><p class="txt" style="font-size:30px">Two ways to update:</p><span class="tag" style="font-size:26px;padding:12px 18px">memory or context: changes the model&rsquo;s input</span><span class="tag plus" style="font-size:26px;padding:12px 18px">model weights: changes the model</span></div>
   </div>
 </section>
 
@@ -241,52 +238,46 @@ svg .only.on{display:inline!important}
   </div>
 </section>
 
-<section class="slide" id="examples" data-part="Motivation" data-steps="3">
-  <h2>Examples: how four methods learn from experience</h2>
+<section class="slide" id="examples" data-part="Motivation" data-steps="2">
+  <h2>Examples: how three methods learn from experience</h2>
   <div class="fig">
     <div class="only" data-at="0" style="left:0;top:0;width:1664px;height:744px">
-      <div class="shot cut abs" style="left:0;top:0;width:760px;height:204px"><img src="assets/paper-openclawrl.png" alt="arXiv: OpenClaw-RL: Train Any Agent Simply by Talking"></div>
-      <p class="abs" style="left:830px;top:22px;width:834px;font:600 38px/1.25 var(--serif);color:var(--ink)">OpenClaw-RL trains model weights with RL, using the user&rsquo;s next message as feedback.</p>
-      <div class="card abs" style="left:0;top:262px;width:520px;height:316px"><p class="lab" style="color:var(--muted)">Experience</p><h3 style="margin-top:10px">User&rsquo;s next message</h3><div class="codeb" style="margin-top:20px">agent  **Step 1.** Find the&hellip;
-user   <span class="k">That looks AI-written.</span></div></div>
-      <div class="card ac abs" style="left:572px;top:262px;width:520px;height:316px"><p class="lab a">Learning method</p><h3 style="margin-top:10px">LLM judge + RL</h3><div class="codeb" style="margin-top:20px">judge  reply 1  &rarr;  <span class="k">&minus;1</span>
-train  one step on the reply</div></div>
-      <div class="card te abs" style="left:1144px;top:262px;width:520px;height:316px"><p class="lab t">Target of evolution</p><h3 style="margin-top:10px">Model weights</h3><div class="codeb" style="margin-top:20px">weights  v12  &rarr;  <span class="g">v13</span></div></div>
+      <div class="shot cut abs" style="left:0;top:0;width:660px;height:178px"><img src="assets/paper-openclawrl.png" alt="arXiv: OpenClaw-RL: Train Any Agent Simply by Talking"></div>
+      <p class="abs" style="left:716px;top:8px;width:948px;font:600 34px/1.25 var(--serif);color:var(--ink)">OpenClaw-RL trains model weights with RL, using the user&rsquo;s next message as feedback.</p>
+      <div class="exrow" style="top:226px"><div class="exl" style="border-top-color:var(--ink)"><p class="lab" style="color:var(--muted)">Experience</p><p class="exh">One turn and the user&rsquo;s next message</p></div><div class="codeb exc">user    Can you help me with my homework? A team of 4 painters worked on a mansion for &hellip;
+agent   The team worked **3/8 of a day** each day &hellip; 1. **Convert weeks to days**: &hellip;
+user    <span class="k">That looks way too AI-written &hellip;</span></div></div>
+      <div class="exrow" style="top:379px"><div class="exl" style="border-top-color:var(--accent)"><p class="lab" style="color:var(--accent)">Learning method</p><p class="exh">LLM judge + RL</p></div><div class="codeb exc">judge   a process reward model reads the reply and the next message, and scores the reply: <span class="k">&minus;1</span>
+hint    it also writes a hindsight hint: how the reply should have been written
+train   RL on the scores, plus distillation toward the hint-conditioned reply; 16 turns per step</div></div>
+      <div class="exrow" style="top:532px"><div class="exl" style="border-top-color:var(--teal)"><p class="lab" style="color:var(--teal)">Target of evolution</p><p class="exh">Model weights</p></div><div class="codeb exc">weights      updated after each training step and served to the next session
+session 16   agent: Joelle has 5 orchids with 5 petals each (5 &times; 5 = 25 petals total) and &hellip;
+             user:  <span class="g">Great, that works, looks totally natural.</span></div></div>
     </div>
     <div class="only" data-at="1" style="left:0;top:0;width:1664px;height:744px">
-      <div class="shot cut abs" style="left:0;top:0;width:760px;height:204px"><img src="assets/paper-sdpo.png" alt="arXiv: Reinforcement Learning via Self-Distillation"></div>
-      <p class="abs" style="left:830px;top:22px;width:834px;font:600 38px/1.25 var(--serif);color:var(--ink)">SDPO trains model weights by self-distillation, using correct attempts as demonstrations for failed attempts.</p>
-      <div class="card abs" style="left:0;top:262px;width:520px;height:316px"><p class="lab" style="color:var(--muted)">Experience</p><h3 style="margin-top:10px">Multiple scored attempts</h3><div class="codeb" style="margin-top:20px">question 12
-attempt 3   score <span class="k">0</span>
-attempt 5   score <span class="g">1</span></div></div>
-      <div class="card ac abs" style="left:572px;top:262px;width:520px;height:316px"><p class="lab a">Learning method</p><h3 style="margin-top:10px">Self-distillation</h3><div class="codeb" style="margin-top:20px">teacher  model + attempt 5
-student  model alone</div></div>
-      <div class="card te abs" style="left:1144px;top:262px;width:520px;height:316px"><p class="lab t">Target of evolution</p><h3 style="margin-top:10px">Model weights</h3><div class="codeb" style="margin-top:20px">weights  v12  &rarr;  <span class="g">v13</span></div></div>
+      <div class="shot cut abs" style="left:0;top:0;width:660px;height:178px"><img src="assets/paper-sdpo.png" alt="arXiv: Reinforcement Learning via Self-Distillation"></div>
+      <p class="abs" style="left:716px;top:8px;width:948px;font:600 34px/1.25 var(--serif);color:var(--ink)">SDPO trains model weights by self-distillation: correct attempts serve as demonstrations for failed ones.</p>
+      <div class="exrow" style="top:226px"><div class="exl" style="border-top-color:var(--ink)"><p class="lab" style="color:var(--muted)">Experience</p><p class="exh">Multiple scored attempts per question</p></div><div class="codeb exc">question    one SciKnowEval Chemistry question, answered 8 times by the current model
+attempt 3   final answer B     score <span class="k">0</span>
+attempt 5   final answer D     score <span class="g">1</span></div></div>
+      <div class="exrow" style="top:379px"><div class="exl" style="border-top-color:var(--accent)"><p class="lab" style="color:var(--accent)">Learning method</p><p class="exh">Self-distillation</p></div><div class="codeb exc">teacher   the same model, given the question and attempt 5 (correct) as a demonstration
+student   the same model, given the question only
+loss      the student matches the teacher&rsquo;s next-token distribution on the tokens of attempt 3</div></div>
+      <div class="exrow" style="top:532px"><div class="exl" style="border-top-color:var(--teal)"><p class="lab" style="color:var(--teal)">Target of evolution</p><p class="exh">Model weights</p></div><div class="codeb exc">weights   one optimizer step per 32 questions &times; 8 attempts; the new weights serve the next step
+result    test avg@8 on SciKnowEval Chemistry: 41.2% &rarr; <span class="g">74.4%</span> after 75 steps (Qwen3-8B)</div></div>
     </div>
     <div class="only" data-at="2" style="left:0;top:0;width:1664px;height:744px">
-      <div class="shot cut abs" style="left:0;top:0;width:760px;height:204px"><img src="assets/paper-gepa.png" alt="arXiv: GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning"></div>
-      <p class="abs" style="left:830px;top:22px;width:834px;font:600 38px/1.25 var(--serif);color:var(--ink)">GEPA uses an LLM to reflect on task trajectories and scores, and then rewrites the prompts.</p>
-      <div class="card abs" style="left:0;top:262px;width:520px;height:316px"><p class="lab" style="color:var(--muted)">Experience</p><h3 style="margin-top:10px">Trajectories and scores</h3><div class="codeb" style="margin-top:20px">task 7   score <span class="k">0</span>
-trace    "&hellip;so the area is 12"</div></div>
-      <div class="card ac abs" style="left:572px;top:262px;width:520px;height:316px"><p class="lab a">Learning method</p><h3 style="margin-top:10px">Reflection + rewriting</h3><div class="codeb" style="margin-top:20px">reflect  "never checks units"
-keep     if the score rises</div></div>
-      <div class="card te abs" style="left:1144px;top:262px;width:520px;height:316px"><p class="lab t">Target of evolution</p><h3 style="margin-top:10px">Prompts and rules</h3><div class="codeb" style="margin-top:20px">rules.md
-<span class="g">+ Check the units first.</span></div></div>
+      <div class="shot cut abs" style="left:0;top:0;width:660px;height:178px"><img src="assets/paper-rb.png" alt="arXiv: ReasoningBank: Scaling Agent Self-Evolving with Reasoning Memory"></div>
+      <p class="abs" style="left:716px;top:8px;width:948px;font:600 34px/1.25 var(--serif);color:var(--ink)">ReasoningBank distills past successful and failed runs into memory items. The model weights stay fixed.</p>
+      <div class="exrow" style="top:226px"><div class="exl" style="border-top-color:var(--ink)"><p class="lab" style="color:var(--muted)">Experience</p><p class="exh">Past runs</p></div><div class="codeb exc">task    "Fix the bug in parse_date and confirm that the fix works."
+run     the agent edits the function and replies "Fixed", <span class="k">without running the tests</span></div></div>
+      <div class="exrow" style="top:346px"><div class="exl" style="border-top-color:var(--accent)"><p class="lab" style="color:var(--accent)">Learning method</p><p class="exh">Strategy distillation</p></div><div class="codeb exc">judge     a judge model labels the run, without ground truth: <span class="k">failure</span>
+extract   an extractor model writes a memory item: a lesson (failure) or a strategy (success)</div></div>
+      <div class="exrow" style="top:466px"><div class="exl" style="border-top-color:var(--teal)"><p class="lab" style="color:var(--teal)">Target of evolution</p><p class="exh">Memory items</p></div><div class="codeb exc">skills/rb-run-the-tests-before-you-report/SKILL.md
+description: Use when a task asks you to fix code and say that the fix works.
+<span class="g">- Run the project&rsquo;s tests after the change.   - Report the fix only when the tests pass.</span></div></div>
     </div>
-    <div class="only" data-at="3" style="left:0;top:0;width:1664px;height:744px">
-      <div class="shot cut abs" style="left:0;top:0;width:760px;height:204px"><img src="assets/paper-rb.png" alt="arXiv: ReasoningBank: Scaling Agent Self-Evolving with Reasoning Memory"></div>
-      <p class="abs" style="left:830px;top:22px;width:834px;font:600 38px/1.25 var(--serif);color:var(--ink)">ReasoningBank distills past successful and failed trajectories into memory items.</p>
-      <div class="card abs" style="left:0;top:262px;width:520px;height:316px"><p class="lab" style="color:var(--muted)">Experience</p><h3 style="margin-top:10px">Past trajectories</h3><div class="codeb" style="margin-top:20px">run 31   <span class="k">failed</span>
-run 32   <span class="g">passed</span></div></div>
-      <div class="card ac abs" style="left:572px;top:262px;width:520px;height:316px"><p class="lab a">Learning method</p><h3 style="margin-top:10px">Strategy distillation</h3><div class="codeb" style="margin-top:20px">compare the two runs
-write down what differed</div></div>
-      <div class="card te abs" style="left:1144px;top:262px;width:520px;height:316px"><p class="lab t">Target of evolution</p><h3 style="margin-top:10px">Memory</h3><div class="codeb" style="margin-top:20px">memory
-<span class="g">+ If a form hides fields,
-  read the page source.</span></div></div>
-    </div>
-    <svg class="wire" viewBox="0 0 1664 744"><path d="M524 420H566" marker-end="url(#ah)"/><path d="M1096 420H1138" marker-end="url(#ah)"/></svg>
-    <p class="src" style="left:0;top:612px">Code snippets are illustrative.</p>
-    <div class="tags" style="left:940px;top:604px"><span class="tag" data-goto="0">OpenClaw-RL</span><span class="tag" data-goto="1">SDPO</span><span class="tag" data-goto="2">GEPA</span><span class="tag" data-goto="3">ReasoningBank</span></div>
+    <div class="tags" style="left:716px;top:140px"><span class="tag navtag" data-goto="0" data-at="0">OpenClaw-RL</span><span class="tag navtag" data-goto="1" data-at="1">SDPO</span><span class="tag navtag" data-goto="2" data-at="2">ReasoningBank</span></div>
   </div>
 </section>
 
@@ -434,7 +425,7 @@ activation:
   <h2>HTTP API: provider-compatible inference routes and /reef/* management routes</h2>
   <div class="fig">
     <div class="shot" style="left:0;top:0;width:930px;height:624px"><img src="assets/docs-httpapi.png" alt="The HTTP API reference in the Reef documentation"></div>
-    <p class="src" style="left:0;top:646px">reefinfra.ai/docs &middot; HTTP API reference</p>
+    
     <div class="card" style="left:980px;top:0;width:684px">
       <h3>Commonly used routes</h3>
       <div class="codeb" style="margin-top:18px;font-size:21px;line-height:1.75">POST /v1/chat/completions
@@ -459,7 +450,7 @@ GET  /reef/harness</div>
       <div class="codeb" style="margin-top:16px">rules.md  skills/*/SKILL.md  tools/</div>
       <div class="tags" style="margin-top:16px"><span class="tag plus">requires only a model endpoint</span><span class="tag">Claude Code, pi, OpenCode, Codex</span></div></div>
     <div class="shot" style="left:0;top:384px;width:1664px;height:288px"><img src="assets/site-recipes.png" alt="Recipes on the Reef site. Model weights: SAO, OpenClaw-RL, TTT-Discover, Guidance-TTT. Agent harness: GEPA, Meta-Harness."></div>
-    <p class="src" style="left:0;top:694px">reefinfra.ai</p>
+    
   </div>
 </section>
 
@@ -697,7 +688,7 @@ POST /reef/scenarios/{scenario}/restore</div></div>
     <div class="shot cut pop" style="left:1010px;top:14px;width:640px;height:172px;--r:1.2deg;--d:.1s"><img src="assets/paper-sdpo.png" alt="arXiv: Reinforcement Learning via Self-Distillation"></div>
     <div class="shot cut pop" style="left:1030px;top:226px;width:640px;height:172px;--r:-1deg;--d:.25s"><img src="assets/paper-rb.png" alt="arXiv: ReasoningBank: Scaling Agent Self-Evolving with Reasoning Memory"></div>
     <div class="shot cut pop" style="left:1004px;top:438px;width:640px;height:172px;--r:.8deg;--d:.4s"><img src="assets/paper-tttd.png" alt="arXiv: Learning to Discover at Test Time"></div>
-    <p class="src" style="left:1010px;top:656px">Each recipe implements a published method.</p>
+    
   </div>
 </section>
 
