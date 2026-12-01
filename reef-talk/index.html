@@ -268,7 +268,7 @@ h2.ol.on i{background:var(--accent);border-color:var(--accent);color:#fff;font-w
     <h2 class="ol on"><i>1</i>Motivation: continual self-improving agents</h2>
     <p class="ol"><i>2</i>Reef: design and deployment</p>
     <p class="ol"><i>3</i>Recipes: how to write one and how to use it</p>
-    <p class="ol"><i>4</i>Results: recipes built on Reef</p>
+    <p class="ol"><i>4</i>Recipes built on Reef: Guidance-TTT and continual environment synthesis</p>
   </div>
 </section>
 
@@ -405,7 +405,7 @@ extract  strategy or lesson</div></div>
     <p class="ol"><i>1</i>Motivation: continual self-improving agents</p>
     <h2 class="ol on"><i>2</i>Reef: design and deployment</h2>
     <p class="ol"><i>3</i>Recipes: how to write one and how to use it</p>
-    <p class="ol"><i>4</i>Results: recipes built on Reef</p>
+    <p class="ol"><i>4</i>Recipes built on Reef: Guidance-TTT and continual environment synthesis</p>
   </div>
 </section>
 
@@ -628,7 +628,7 @@ result    state: finished, metrics</div>
     <p class="ol"><i>1</i>Motivation: continual self-improving agents</p>
     <p class="ol"><i>2</i>Reef: design and deployment</p>
     <h2 class="ol on"><i>3</i>Recipes: how to write one and how to use it</h2>
-    <p class="ol"><i>4</i>Results: recipes built on Reef</p>
+    <p class="ol"><i>4</i>Recipes built on Reef: Guidance-TTT and continual environment synthesis</p>
   </div>
 </section>
 
@@ -760,42 +760,7 @@ step 3: commit 8,  loss <span class="g">0.135</span></div>
     <p class="ol"><i>1</i>Motivation: continual self-improving agents</p>
     <p class="ol"><i>2</i>Reef: design and deployment</p>
     <p class="ol"><i>3</i>Recipes: how to write one and how to use it</p>
-    <h2 class="ol on"><i>4</i>Results: recipes built on Reef</h2>
-  </div>
-</section>
-
-<section class="slide" id="recipes" data-part="Results">
-  <h2>Published self-improving methods run on Reef as recipes</h2>
-  <div class="fig">
-    <div class="card " style="left:0px;top:0px;width:808px;height:220px"><h3 style="font-size:36px">Model weights</h3><div class="tags" style="margin-top:22px;gap:12px"><span class="tag" style="font-size:26px;padding:11px 16px">SFT</span><span class="tag" style="font-size:26px;padding:11px 16px">SAO</span><span class="tag" style="font-size:26px;padding:11px 16px">SDFT</span><span class="tag" style="font-size:26px;padding:11px 16px">SDPO</span><span class="tag" style="font-size:26px;padding:11px 16px">OPD</span></div></div>
-    <div class="card ac" style="left:856px;top:0px;width:808px;height:220px"><h3 style="font-size:36px">Agent harness and memory</h3><div class="tags" style="margin-top:22px;gap:12px"><span class="tag" style="font-size:26px;padding:11px 16px">GEPA</span><span class="tag" style="font-size:26px;padding:11px 16px">Meta-Harness</span><span class="tag" style="font-size:26px;padding:11px 16px">ACE</span><span class="tag" style="font-size:26px;padding:11px 16px">ReasoningBank</span></div></div>
-    <div class="card " style="left:0px;top:252px;width:808px;height:220px"><h3 style="font-size:36px">Personalized agents</h3><div class="tags" style="margin-top:22px;gap:12px"><span class="tag" style="font-size:26px;padding:11px 16px">OpenClaw-RL</span></div></div>
-    <div class="card te" style="left:856px;top:252px;width:808px;height:220px"><h3 style="font-size:36px">Discovery at test time</h3><div class="tags" style="margin-top:22px;gap:12px"><span class="tag" style="font-size:26px;padding:11px 16px">TTT-Discover</span><span class="tag" style="font-size:26px;padding:11px 16px">Guidance-TTT</span></div></div>
-    <div class="card " style="left:0px;top:504px;width:1664px;height:220px"><h3 style="font-size:36px">Generated tasks and environments (beta)</h3><div class="tags" style="margin-top:22px;gap:12px"><span class="tag" style="font-size:26px;padding:11px 16px">SPADE</span><span class="tag" style="font-size:26px;padding:11px 16px">AutoEnvScaling</span><span class="tag" style="font-size:26px;padding:11px 16px">Continual environments</span></div></div>
-  </div>
-</section>
-
-<section class="slide" id="once" data-part="Results">
-  <h2>OpenClaw-RL on Reef: the agent adapts to one user&rsquo;s preference within 14 sessions</h2>
-  <div class="fig">
-    <div class="shot" style="left:0;top:0;width:762px;height:700px"><img src="assets/openclawrl-demo.gif" alt="A replay of a recorded run: in session 1 the user rejects a formatted answer; by session 16 the first reply passes"></div>
-    <div class="stat" style="left:850px;top:16px;width:800px"><p class="n a">14</p><p>sessions until the adaptation criterion is met: the first reply is accepted in three consecutive sessions</p></div>
-    <div class="rule" style="left:850px;top:214px;width:814px"></div>
-    <div class="stat" style="left:850px;top:248px;width:800px"><p class="n">0</p><p>explicit feedback reports: an LLM judge scores each reply from the user&rsquo;s next message</p></div>
-    <div class="rule" style="left:850px;top:446px;width:814px"></div>
-    <div class="stat" style="left:850px;top:480px;width:800px"><p class="n">16</p><p>judged turns per training step; the updated weights are served after each step</p></div>
-    <p class="src" style="left:850px;top:676px">Setup: Qwen3-4B-Thinking, GSM8K homework sessions with a simulated student</p>
-  </div>
-</section>
-
-<section class="slide" id="sdpo" data-part="Results">
-  <h2>SDPO on Reef: test accuracy on SciKnowEval Chemistry improves from 41.2% to 74.4%</h2>
-  <div class="fig">
-    <div class="shot flat" style="left:0;top:0;width:1070px;height:612px"><img src="assets/sdpo.png" alt="Test avg@8 against optimizer steps for SDPO on SciKnowEval Chemistry" style="object-fit:contain"></div>
-    <p class="src" style="left:0;top:636px">Setup: Qwen3-8B, SciKnowEval Chemistry</p>
-    <div class="stat" style="left:1140px;top:20px;width:524px"><p class="n t">41.2 &rarr; 74.4</p><p>test avg@8 (%) after 75 optimizer steps</p></div>
-    <div class="rule" style="left:1140px;top:224px;width:524px"></div>
-    <div class="stat" style="left:1140px;top:258px;width:524px"><p class="n">32 &times; 8</p><p>questions &times; attempts per step; correct attempts are used as demonstrations for the other attempts</p></div>
+    <h2 class="ol on"><i>4</i>Recipes built on Reef: Guidance-TTT and continual environment synthesis</h2>
   </div>
 </section>
 
@@ -844,7 +809,7 @@ score: reward</div></div>
 </section>
 
 <section class="slide" id="cenv" data-part="Results" data-steps="3">
-  <h2>Continual environments: a failed session becomes a new training environment</h2>
+  <h2>Continual environment synthesis: a failed session becomes a new training environment</h2>
   <div class="fig">
     <div class="card  rv" data-at="0+" style="left:0px;top:0;width:522px;height:540px;padding:20px 24px"><p class="lab" style="color:var(--muted)">1 &middot; A task from live traffic</p><h3 style="margin-top:6px;font-size:34px">TerminalWorld task</h3><div class="term" style="margin-top:16px;font-size:20px;line-height:1.5;white-space:pre-wrap;padding:14px 16px">Document a debugging session that reproduces a crash in <span class="g">r2</span> (radare2) involving the YARA plugin &hellip; a <span class="k">SIGSEGV</span> fault triggered by specific r2 commands when run under <span class="g">GDB</span>.
 
@@ -857,23 +822,11 @@ Write the findings to /app/result.txt.</div></div>
 </section>
 
 <section class="slide" id="cenv-result" data-part="Results">
-  <h2>With continual environments, the held-out score increases with each window of traffic</h2>
+  <h2>With continual environment synthesis, the held-out score increases with each window of traffic</h2>
   <div class="fig">
-    <svg class="wire" viewBox="0 0 1664 744"><line class="sl" x1="110" y1="610" x2="970" y2="610"/><line class="sl" x1="110" y1="610.0" x2="970" y2="610.0"/><text class="end" x="98" y="617.0">0.30</text><line class="sl" x1="110" y1="472.5" x2="970" y2="472.5"/><text class="end" x="98" y="479.5">0.35</text><line class="sl" x1="110" y1="335.0" x2="970" y2="335.0"/><text class="end" x="98" y="342.0">0.40</text><line class="sl" x1="110" y1="197.5" x2="970" y2="197.5"/><text class="end" x="98" y="204.5">0.45</text><line class="sl" x1="110" y1="60.0" x2="970" y2="60.0"/><text class="end" x="98" y="67.0">0.50</text><path class="sm dash w2" d="M150 527.5H930"/><text class="s end" x="930" y="511.5">frozen model</text><path class="st w3" d="M150 527.5 L228 472.5 L306 417.5 L384 362.5 L462 307.5 L540 280.0 L618 225.0 L696 197.5 L774 170.0 L852 142.5 L930 115.0"/><circle class="ft" cx="150" cy="527.5" r="7"/><circle class="ft" cx="228" cy="472.5" r="7"/><circle class="ft" cx="306" cy="417.5" r="7"/><circle class="ft" cx="384" cy="362.5" r="7"/><circle class="ft" cx="462" cy="307.5" r="7"/><circle class="ft" cx="540" cy="280.0" r="7"/><circle class="ft" cx="618" cy="225.0" r="7"/><circle class="ft" cx="696" cy="197.5" r="7"/><circle class="ft" cx="774" cy="170.0" r="7"/><circle class="ft" cx="852" cy="142.5" r="7"/><circle class="ft" cx="930" cy="115.0" r="7"/><text class="mid" x="150" y="642">0</text><text class="mid" x="306" y="642">2</text><text class="mid" x="462" y="642">4</text><text class="mid" x="618" y="642">6</text><text class="mid" x="774" y="642">8</text><text class="mid" x="930" y="642">10</text><text class="s tea end" x="904" y="89.0">continual environments</text><text class="s mid" x="540" y="682" style="font-size:22px">window of traffic</text><text class="s" x="110" y="34" style="font-size:22px">held-out score, avg@5</text></svg>
+    <svg class="wire" viewBox="0 0 1664 744"><line class="sl" x1="110" y1="610" x2="970" y2="610"/><line class="sl" x1="110" y1="610.0" x2="970" y2="610.0"/><text class="end" x="98" y="617.0">0.30</text><line class="sl" x1="110" y1="472.5" x2="970" y2="472.5"/><text class="end" x="98" y="479.5">0.35</text><line class="sl" x1="110" y1="335.0" x2="970" y2="335.0"/><text class="end" x="98" y="342.0">0.40</text><line class="sl" x1="110" y1="197.5" x2="970" y2="197.5"/><text class="end" x="98" y="204.5">0.45</text><line class="sl" x1="110" y1="60.0" x2="970" y2="60.0"/><text class="end" x="98" y="67.0">0.50</text><path class="sm dash w2" d="M150 527.5H930"/><text class="s end" x="930" y="511.5">frozen model</text><path class="st w3" d="M150 527.5 L228 472.5 L306 417.5 L384 362.5 L462 307.5 L540 280.0 L618 225.0 L696 197.5 L774 170.0 L852 142.5 L930 115.0"/><circle class="ft" cx="150" cy="527.5" r="7"/><circle class="ft" cx="228" cy="472.5" r="7"/><circle class="ft" cx="306" cy="417.5" r="7"/><circle class="ft" cx="384" cy="362.5" r="7"/><circle class="ft" cx="462" cy="307.5" r="7"/><circle class="ft" cx="540" cy="280.0" r="7"/><circle class="ft" cx="618" cy="225.0" r="7"/><circle class="ft" cx="696" cy="197.5" r="7"/><circle class="ft" cx="774" cy="170.0" r="7"/><circle class="ft" cx="852" cy="142.5" r="7"/><circle class="ft" cx="930" cy="115.0" r="7"/><text class="mid" x="150" y="642">0</text><text class="mid" x="306" y="642">2</text><text class="mid" x="462" y="642">4</text><text class="mid" x="618" y="642">6</text><text class="mid" x="774" y="642">8</text><text class="mid" x="930" y="642">10</text><text class="s tea end" x="904" y="89.0">continual environment synthesis</text><text class="s mid" x="540" y="682" style="font-size:22px">window of traffic</text><text class="s" x="110" y="34" style="font-size:22px">held-out score, avg@5</text></svg>
     <!-- the curve and the two numbers of this slide are target values, to be replaced by measured data -->
     <div class="stat" style="left:1080px;top:170px;width:584px"><p class="n t">0.33 &rarr; 0.48</p><p>TerminalWorld held-out tasks, Qwen3.5-9B, after ten windows of 64 sessions</p></div>
-  </div>
-</section>
-
-<section class="slide" id="rea" data-part="Results">
-  <h2>Case study: an MCP server built by REA vs. computer use on a FreeCAD task</h2>
-  <p class="lede">REA builds the MCP server from FreeCAD&rsquo;s binaries. Reef can then optimize the agent that uses it.</p>
-  <div class="fig" style="top:300px;height:676px">
-    <div class="stat" style="left:0;top:40px;width:480px"><p class="n a" style="font-size:150px">10&times;</p><p style="font-size:30px;color:var(--ink);font-weight:600">faster</p><p style="margin-top:4px">4 min vs. 40 min with computer use</p></div>
-    <div class="vrule" style="left:532px;top:40px;height:330px"></div>
-    <div class="stat" style="left:592px;top:40px;width:480px"><p class="n a" style="font-size:150px">57&times;</p><p style="font-size:30px;color:var(--ink);font-weight:600">fewer tokens</p><p style="margin-top:4px">0.3M vs. 17.2M tokens</p></div>
-    <div class="vrule" style="left:1124px;top:40px;height:330px"></div>
-    <div class="stat" style="left:1184px;top:40px;width:480px"><p class="n t" style="font-size:150px">13/13</p><p style="font-size:30px;color:var(--ink);font-weight:600">checks passed</p><p style="margin-top:4px">vs. 2/13 with computer use</p></div>
   </div>
 </section>
 
