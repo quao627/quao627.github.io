@@ -50,7 +50,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);overflow:hid
 .slide.tinted{background:var(--tint)}
 .slide::after{content:attr(data-n);position:absolute;right:128px;bottom:52px;font:400 20px/1 var(--sans);color:var(--faint)}
 h1{font:600 190px/1 var(--serif);letter-spacing:-4px;color:var(--ink)}
-h2{font:600 50px/1.12 var(--serif);letter-spacing:-.4px;color:var(--ink);max-width:1664px}
+h2{font:600 50px/1.12 var(--serif);letter-spacing:-.4px;color:var(--ink);max-width:1664px;text-wrap:balance}
 .lede{font:400 30px/1.35 var(--sans);color:var(--muted);margin-top:16px;max-width:1500px}
 .fig{position:absolute;left:128px;top:232px;width:1664px;height:744px}
 .fig>*,.abs{position:absolute}
@@ -154,8 +154,9 @@ svg .only.on{display:inline!important}
 .pop{transform:rotate(var(--r,0deg));animation:rise .6s ease both;animation-delay:var(--d,0s)}
 .slide:not(.active) *{animation:none!important}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}}
-#shift h2{position:absolute;left:128px;top:84px;width:1664px;transition:opacity .25s ease}
-#shift h2.on{transition-delay:.25s}
+/* a slide whose title changes with the step: stacked titles that cross-fade */
+h2.fade{position:absolute;left:128px;top:84px;width:1664px;transition:opacity .25s ease}
+h2.fade.on{transition-delay:.25s}
 #shift .mv{transition:transform 1.1s cubic-bezier(.45,0,.2,1),opacity .35s ease}
 #shift .mvD.on{transform:translateX(460px)}
 #shift .mvH.on{transform:translateX(230px)}
@@ -240,7 +241,7 @@ svg .only.on{display:inline!important}
   </div>
 </section>
 
-<section class="slide" id="shift" data-part="Motivation" data-steps="2">
+<section class="slide" id="shift" data-part="Motivation" data-steps="2" data-title="The gap between the training and deployment distributions">
   <h2 class="fade" data-at="0">Deployment inputs differ from the model&rsquo;s training distribution</h2>
   <h2 class="fade" data-at="1">Without updates, the gap may grow</h2>
   <h2 class="fade" data-at="2">Updates from inference-time experience close the gap</h2>
@@ -281,8 +282,10 @@ svg .only.on{display:inline!important}
   </div>
 </section>
 
-<section class="slide" id="examples" data-part="Motivation" data-steps="2">
-  <h2>Examples: how three methods learn from experience</h2>
+<section class="slide" id="examples" data-part="Motivation" data-steps="2" data-title="Examples: what three methods learn, and from what experience">
+  <h2 class="fade" data-at="0">Example 1: learn a user&rsquo;s preferences from their replies in conversation</h2>
+  <h2 class="fade" data-at="1">Example 2: learn to solve coding and reasoning tasks from feedback on failed attempts</h2>
+  <h2 class="fade" data-at="2">Example 3: learn reusable strategies from past successful and failed tasks</h2>
   <div class="fig">
     <div class="only" data-at="0" style="left:0;top:0;width:1664px;height:744px">
       <div class="shot flat abs" style="left:0;top:0;width:1040px;height:372px;padding:14px"><img src="assets/fig-openclawrl.png" alt="Method overview of OpenClaw-RL: a binary reward from the user's or environment's feedback, on-policy distillation with hints, and step-wise rewards for agentic RL" style="object-fit:contain;object-position:center"></div>
@@ -838,7 +841,7 @@ $ reef serve --inference.upstream-url https://api.openai.com --inference.upstrea
     s.dataset.step=step;
     [].forEach.call(s.querySelectorAll('[data-at]'),function(e){e.classList.toggle('on',hit(e.dataset.at,step));});
     document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
-    var title=s.querySelector('h1,h2');
+    var title=s.querySelector('h2.on')||s.querySelector('h1,h2');
     document.getElementById('where').textContent=(s.dataset.part?s.dataset.part+'  ·  ':'')+(title?title.textContent:'');
     var total=0,done=0;
     slides.forEach(function(x,i){var m=max(x)+1;total+=m;if(i<cur)done+=m;else if(i===cur)done+=step+1;});
@@ -863,8 +866,8 @@ $ reef serve --inference.upstream-url https://api.openai.com --inference.upstrea
     slides.forEach(function(s,i){
       var p=s.dataset.part||'';
       if(p!==part){part=p;html+='<h3>'+(p||'Reef')+'</h3>';}
-      var t=s.querySelector('h1,h2');
-      html+='<button type="button" data-i="'+i+'"'+(i===cur?' class="cur"':'')+'><span>'+(i+1)+'</span>'+(t?t.textContent:s.id)+'</button>';
+      var t=s.querySelector('h1,h2'),name=s.dataset.title||(t?t.textContent:s.id);
+      html+='<button type="button" data-i="'+i+'"'+(i===cur?' class="cur"':'')+'><span>'+(i+1)+'</span>'+name+'</button>';
     });
     toc.innerHTML=html;
   }
