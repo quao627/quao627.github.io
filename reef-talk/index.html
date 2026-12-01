@@ -162,19 +162,21 @@ svg .only.on{display:inline!important}
 #shift .mvN.on{transform:translateX(100px)}
 #shift .mvT{opacity:0}
 #shift .mvT.on{opacity:1;transform:translateX(640px)}
-#about .grid{display:grid;grid-template-columns:repeat(4,1fr);column-gap:28px;row-gap:22px}
-#about .pp{display:flex;flex-direction:column;min-width:0}
-#about .pp img{display:block;box-sizing:border-box;width:100%;height:164px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px}
-#about .pp .nm{margin-top:10px;font:600 24px/1.25 var(--sans);color:var(--ink)}
-#about .pp .vn{font:400 21px/1.3 var(--sans);color:var(--muted)}
-#about .pp .aw{font:600 21px/1.3 var(--sans);color:var(--accent)}
-#about .pp .tags{margin-top:auto;padding-top:8px;gap:6px}
+#about .grid{display:grid;grid-template-columns:repeat(2,1fr);column-gap:40px;row-gap:20px}
+#about .pp{display:flex;gap:20px;align-items:stretch;min-width:0}
+#about .pp img{display:block;flex:none;box-sizing:border-box;width:244px;height:130px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px;padding:5px}
+#about .pp .tx{flex:1;min-width:0;min-height:130px;display:flex;flex-direction:column}
+#about .pp .ti{font:400 20px/1.28 var(--sans);color:var(--text)}
+#about .pp .ti b{font-weight:600;font-size:22px;color:var(--ink)}
+#about .pp .vn{margin-top:4px;font:400 19px/1.3 var(--sans);color:var(--muted)}
+#about .pp .aw{font-weight:600;color:var(--accent)}
+#about .pp .tags{margin-top:auto;padding-top:6px;gap:6px}
 #about .tag{color:#fff;font-weight:600}
 #about .pp .tag{font-size:17px;padding:5px 9px}
 #about .fields{display:flex;align-items:center;gap:10px}
 #about .fields .lab{font:600 22px/1 var(--sans);color:var(--ink);margin-right:8px;white-space:nowrap}
 #about .fields .tag{font-size:19px;padding:9px 12px}
-#about .tg-rl{background:#a03729}#about .tg-mem{background:#9a6212}#about .tg-oed{background:#2f5fa3}#about .tg-ma{background:#0b7a6e}#about .tg-sp{background:#6a4aa5}#about .tg-env{background:#4f7a28}#about .tg-bm{background:#4a5464}
+#about .tg-rl{background:#a03729}#about .tg-mem{background:#9a6212}#about .tg-oed{background:#2f5fa3}#about .tg-ma{background:#0b7a6e}#about .tg-env{background:#4f7a28}#about .tg-bm{background:#4a5464}
 </style>
 </head>
 <body>
@@ -209,16 +211,16 @@ svg .only.on{display:inline!important}
       </div>
       <p style="flex:1;font:400 29px/1.42 var(--sans);color:var(--muted)">I study how AI can learn from interacting with its environment, from <strong style="font-weight:600;color:var(--ink)">reinforcement learning</strong> to today&rsquo;s <strong style="font-weight:600;color:var(--ink)">agents</strong>. My mission is to figure out how agents can <strong style="font-weight:600;color:var(--ink)">function as individuals in society</strong>, <strong style="font-weight:600;color:var(--ink)">continually evolving</strong> into their own specialized roles.</p>
     </div>
-    <div class="fields"><p class="lab">Primary research fields</p><span class="tag tg-rl">reinforcement learning</span><span class="tag tg-mem">agent memory</span><span class="tag tg-oed">open-ended discovery</span><span class="tag tg-ma">multi-agent</span><span class="tag tg-sp">self-play</span><span class="tag tg-env">synthetic environments</span><span class="tag tg-bm">benchmark</span></div>
+    <div class="fields"><p class="lab">Primary research fields</p><span class="tag tg-rl">reinforcement learning</span><span class="tag tg-mem">agent memory</span><span class="tag tg-oed">open-ended discovery</span><span class="tag tg-ma">multi-agent</span><span class="tag tg-env">synthetic environments</span><span class="tag tg-bm">benchmark</span></div>
     <div class="grid">
-      <div class="pp"><img src="assets/about-mem1.png" alt="Figure from MEM1"><p class="nm">MEM1</p><p class="vn">ICLR 2026</p><p class="aw">Best Paper, NeurIPS workshop</p><div class="tags"><span class="tag tg-mem">agent memory</span><span class="tag tg-rl">reinforcement learning</span></div></div>
-      <div class="pp"><img src="assets/about-alphaopt.jpg" alt="Figure from AlphaOPT"><p class="nm">AlphaOPT</p><p class="vn">KDD 2026</p><p class="aw">Best Paper Finalist, INFORMS</p><div class="tags"><span class="tag tg-mem">agent memory</span></div></div>
-      <div class="pp"><img src="assets/about-spade.png" alt="Figure from SPADE"><p class="nm">SPADE</p><p class="vn">arXiv 2026</p><div class="tags"><span class="tag tg-sp">self-play</span><span class="tag tg-rl">reinforcement learning</span><span class="tag tg-env">synthetic environments</span></div></div>
-      <div class="pp"><img src="assets/about-guidance-ttt.png" alt="Figure from Evolving in Thought Space"><p class="nm">Evolving in Thought Space</p><p class="vn">arXiv 2026</p><div class="tags"><span class="tag tg-oed">open-ended discovery</span><span class="tag tg-rl">reinforcement learning</span></div></div>
-      <div class="pp"><img src="assets/about-coral.png" alt="Figure from CORAL"><p class="nm">CORAL</p><p class="vn">COLM 2026</p><div class="tags"><span class="tag tg-oed">open-ended discovery</span><span class="tag tg-ma">multi-agent</span></div></div>
-      <div class="pp"><img src="assets/about-eom.png" alt="Figure from Economy of Minds"><p class="nm">Economy of Minds</p><p class="vn">NeurIPS 2026</p><div class="tags"><span class="tag tg-ma">multi-agent</span></div></div>
-      <div class="pp"><img src="assets/about-frontieror.jpg" alt="Figure from FrontierOR"><p class="nm">FrontierOR</p><p class="vn">NeurIPS 2026</p><div class="tags"><span class="tag tg-bm">benchmark</span><span class="tag tg-oed">open-ended discovery</span></div></div>
-      <div class="pp"><img src="assets/about-frontiercs2.jpg" alt="Figure from FrontierCS 2"><p class="nm">FrontierCS 2</p><p class="vn">arXiv 2026</p><div class="tags"><span class="tag tg-bm">benchmark</span><span class="tag tg-oed">open-ended discovery</span></div></div>
+      <div class="pp"><img src="assets/about-mem1.png" alt="Figure from MEM1"><div class="tx"><p class="ti"><b>MEM1</b>: Learning to Synergize Memory and Reasoning for Efficient Long-Horizon Agents</p><p class="vn">ICLR 2026 &middot; <span class="aw">Best Paper, NeurIPS workshop</span></p><div class="tags"><span class="tag tg-mem">agent memory</span><span class="tag tg-rl">reinforcement learning</span></div></div></div>
+      <div class="pp"><img src="assets/about-alphaopt.jpg" alt="Figure from AlphaOPT"><div class="tx"><p class="ti"><b>AlphaOPT</b>: Formulating Optimization Programs with Self-Improving LLM Experience Library</p><p class="vn">KDD 2026 &middot; <span class="aw">Best Paper Finalist, INFORMS</span></p><div class="tags"><span class="tag tg-mem">agent memory</span></div></div></div>
+      <div class="pp"><img src="assets/about-spade.png" alt="Figure from SPADE"><div class="tx"><p class="ti"><b>SPADE</b>: Self-Play in Adaptive Synthetic Executable Environments</p><p class="vn">arXiv 2026</p><div class="tags"><span class="tag tg-rl">reinforcement learning</span><span class="tag tg-env">synthetic environments</span></div></div></div>
+      <div class="pp"><img src="assets/about-guidance-ttt.png" alt="Figure from Evolving in Thought Space"><div class="tx"><p class="ti"><b>Evolving in Thought Space</b>: Training a Small Model at Test Time Unlocks Better Discoveries</p><p class="vn">arXiv 2026</p><div class="tags"><span class="tag tg-oed">open-ended discovery</span><span class="tag tg-rl">reinforcement learning</span></div></div></div>
+      <div class="pp"><img src="assets/about-coral.png" alt="Figure from CORAL"><div class="tx"><p class="ti"><b>CORAL</b>: Towards Autonomous Multi-Agent Evolution for Open-Ended Discovery</p><p class="vn">COLM 2026</p><div class="tags"><span class="tag tg-oed">open-ended discovery</span><span class="tag tg-ma">multi-agent</span></div></div></div>
+      <div class="pp"><img src="assets/about-eom.png" alt="Figure from Economy of Minds"><div class="tx"><p class="ti"><b>Economy of Minds</b>: Emerging Multi-Agent Intelligence with Economic Interactions</p><p class="vn">NeurIPS 2026</p><div class="tags"><span class="tag tg-ma">multi-agent</span></div></div></div>
+      <div class="pp"><img src="assets/about-frontieror.jpg" alt="Figure from FrontierOR"><div class="tx"><p class="ti"><b>FrontierOR</b>: Benchmarking LLMs&rsquo; Capacity for Efficient Algorithm Design in Large-Scale Optimization</p><p class="vn">NeurIPS 2026</p><div class="tags"><span class="tag tg-bm">benchmark</span><span class="tag tg-oed">open-ended discovery</span></div></div></div>
+      <div class="pp"><img src="assets/about-frontiercs2.jpg" alt="Figure from FrontierCS 2"><div class="tx"><p class="ti"><b>FrontierCS 2</b>: A Benchmark for Computer Science R&amp;D</p><p class="vn">arXiv 2026</p><div class="tags"><span class="tag tg-bm">benchmark</span><span class="tag tg-oed">open-ended discovery</span></div></div></div>
     </div>
   </div>
 </section>
