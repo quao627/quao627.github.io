@@ -439,6 +439,26 @@ extract  strategy or lesson</div></div>
   <h2 class="abs" style="left:1110px;top:446px;width:700px;font-size:52px;line-height:1.14">Reef: inference-native infrastructure for agents to learn from live traffic</h2>
 </section>
 
+<section class="slide" id="inference" data-part="Reef">
+  <h2>Reef is an inference infrastructure first: learning is built on top of live serving</h2>
+  <div class="fig">
+    <div class="card" style="left:0;top:0;width:780px;height:196px"><h3 style="font-size:32px">RL frameworks: Slime, veRL</h3>
+      <p style="font-size:24px">An inference engine inside the trainer generates rollouts for training.</p><div class="tags" style="margin-top:14px"><span class="tag ">built for training</span></div></div>
+    <div class="card ac" style="left:0;top:224px;width:780px;height:226px"><h3 style="font-size:32px">Reef</h3>
+      <p style="font-size:24px">Serves real applications, keeps the experience of every call, and lets recipes learn from it.</p><div class="tags" style="margin-top:14px"><span class="tag minus">built for serving</span></div></div>
+    <p class="lab" style="left:0;top:486px;color:var(--muted)">Experience that inference produces</p>
+    <div class="tags" style="left:0;top:526px;width:780px;gap:12px"><span class="tag" style="font-size:24px;padding:10px 14px">trajectories</span><span class="tag" style="font-size:24px;padding:10px 14px">execution results</span><span class="tag" style="font-size:24px;padding:10px 14px">user feedback</span><span class="tag" style="font-size:24px;padding:10px 14px">other signals</span></div>
+    <p class="txt" style="left:0;top:606px;width:780px;font-size:26px">Inference is no longer the end of the pipeline: what happens at inference time becomes part of learning.</p>
+    <div style="left:860px;top:0;width:804px">
+      <div class="codeb lines" style="font-size:21px"><span class="ln"><span class="c"># a standard inference call, OpenAI format</span></span><span class="ln hl">response = client.post("/v1/chat/completions",<b class="mk">1</b></span><span class="ln hl">    json={"model": model, "messages": messages})</span><span class="ln"> </span><span class="ln"><span class="c"># the receipt of the record that Reef stored</span></span><span class="ln hl">receipt = response.headers["x-reef-agent-record-id"]<b class="mk">2</b></span></div>
+      <div class="capts"><p><i>1</i>any OpenAI-compatible client works unchanged</p><p><i>2</i>every call is stored as a record; the receipt names it</p></div>
+    </div>
+    <div class="card te" style="left:860px;top:430px;width:804px;height:230px"><h3 style="font-size:32px">Stateful inference</h3>
+      <p style="font-size:24px">Reef keeps inference traces and feedback as one structured experience stream.</p>
+      <div class="tags" style="margin-top:14px"><span class="tag plus">off-policy staleness</span><span class="tag plus">session merging</span><span class="tag plus">deduplication</span></div></div>
+  </div>
+</section>
+
 <section class="slide" id="loop" data-part="Reef">
   <h2>Reef runs a continuous loop: serve, observe, grow, commit</h2>
   <div class="fig">
@@ -447,26 +467,36 @@ extract  strategy or lesson</div></div>
   </div>
 </section>
 
-<section class="slide" id="calls" data-part="Reef">
-  <h2>Reef exposes two core APIs: inference and feedback report</h2>
+<section class="slide" id="report" data-part="Reef">
+  <h2>Feedback comes later and from elsewhere, so Reef takes it in its own call: POST /reef/report</h2>
   <div class="fig">
-    <div class="card ac" style="left:0;top:0;width:808px;height:470px">
-      <div style="display:flex;align-items:baseline;gap:18px"><span class="no">1</span><h3>Inference</h3></div><p>OpenAI- and Anthropic-compatible request format</p>
-      <div class="term" style="margin-top:20px">POST /v1/chat/completions
-x-reef-scenario: support-bot
-{"model": "qwen", "messages": [&hellip;]}
-
-<span class="c">200 OK</span>
-<span class="k">x-reef-agent-record-id</span>: 7f3a&hellip;</div>
-      <div class="tags" style="margin-top:18px"><span class="tag minus">the response header returns a receipt for this inference</span></div></div>
-    <div class="card te" style="left:856px;top:0;width:808px;height:470px">
-      <div style="display:flex;align-items:baseline;gap:18px"><span class="no" style="color:var(--teal)">2</span><h3>Feedback report</h3></div><p>a score, text feedback, or both</p>
-      <div class="term" style="margin-top:20px">POST /reef/report
-{"references": [<span class="g">"7f3a&hellip;"</span>],
- "score": 0,
- "feedback": "Too long. Three lines."}</div>
-      <div class="tags" style="margin-top:18px"><span class="tag plus">references: receipts of the inferences being evaluated</span></div></div>
-    <p class="txt" style="left:0;top:530px;width:1664px;font-size:30px">An agent integrates with Reef through these two calls. Recording, training, evaluation and deployment run inside Reef.</p>
+    <p class="lab" style="left:0;top:12px;color:var(--muted)">One agent run</p>
+    <div class="card plain" style="left:0px;top:56px;width:200px;height:92px;padding:12px 16px"><p style="margin:0;font:700 24px/1.2 var(--sans);color:var(--ink)">call 1</p><p style="margin:6px 0 0;font:400 19px/1.2 var(--mono);color:var(--muted)">receipt r1</p></div><div class="card plain" style="left:240px;top:56px;width:200px;height:92px;padding:12px 16px"><p style="margin:0;font:700 24px/1.2 var(--sans);color:var(--ink)">call 2</p><p style="margin:6px 0 0;font:400 19px/1.2 var(--mono);color:var(--muted)">receipt r2</p></div><div class="card plain" style="left:480px;top:56px;width:200px;height:92px;padding:12px 16px"><p style="margin:0;font:700 24px/1.2 var(--sans);color:var(--ink)">call 3</p><p style="margin:6px 0 0;font:400 19px/1.2 var(--mono);color:var(--muted)">receipt r3</p></div>
+    <p class="lab" style="left:760px;top:12px;color:var(--muted)">Feedback, after the run</p>
+    <div class="tags" style="left:760px;top:64px;width:240px;gap:8px"><span class="tag" style="font-size:22px;padding:8px 12px">user</span><span class="tag" style="font-size:22px;padding:8px 12px">tests</span><span class="tag" style="font-size:22px;padding:8px 12px">judge</span><span class="tag" style="font-size:22px;padding:8px 12px">verifier</span></div>
+    <div class="card ac" style="left:740px;top:240px;width:260px;height:110px;padding:12px 18px"><p style="margin:0;font:700 24px/1.2 var(--sans);color:var(--ink)">report</p>
+      <p style="margin:6px 0 0;font:400 19px/1.3 var(--mono);color:var(--muted)">references: [r3]</p></div>
+    <svg class="wire" viewBox="0 0 1664 744">
+      <path d="M204 102H234" marker-end="url(#ah)"/><path d="M444 102H474" marker-end="url(#ah)"/>
+      <path class="sm" d="M0 170H680"/><text class="s" x="0" y="204" style="font-size:22px">Reef finds calls 1 and 2 from the last one</text>
+      <path class="sa" d="M870 176V232" marker-end="url(#ahA)"/>
+      <path class="sa dash" d="M736 300H580V154" marker-end="url(#ahA)"/>
+      <path class="sm w2" d="M0 400H1000" marker-end="url(#ahM)"/><text class="s" x="1000" y="436" style="font-size:22px;text-anchor:end">time</text>
+    </svg>
+    <div style="left:0;top:470px;width:1000px">
+      <p class="lab" style="color:var(--muted)">What a report can carry</p>
+      <div class="tags" style="margin-top:14px;gap:12px">
+        <span class="tag" style="font-size:24px;padding:10px 14px">a score or reward</span>
+        <span class="tag" style="font-size:24px;padding:10px 14px">text feedback</span>
+        <span class="tag" style="font-size:24px;padding:10px 14px">a demonstration</span>
+        <span class="tag" style="font-size:24px;padding:10px 14px">environment feedback: errors, test output</span>
+      </div>
+      <p class="txt" style="margin-top:22px;font-size:26px">The model call stays a plain OpenAI request.</p>
+    </div>
+    <div style="left:1060px;top:0;width:604px">
+      <div class="codeb lines" style="font-size:18px"><span class="ln">client.post("/reef/report", json={</span><span class="ln hl">    "references": [receipt],<b class="mk">1</b></span><span class="ln hl">    "score": 0,<b class="mk">2</b></span><span class="ln hl">    "feedback": "wrong answer",</span><span class="ln hl">    "metadata": {"teacher_context": demo},<b class="mk">3</b></span><span class="ln">})</span></div>
+      <div class="capts"><p><i>1</i>the receipt of the last call of the run</p><p><i>2</i>a score, text feedback, or both</p><p><i>3</i>fields that the recipe&rsquo;s report type defines</p></div>
+    </div>
   </div>
 </section>
 
