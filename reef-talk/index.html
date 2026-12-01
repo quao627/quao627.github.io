@@ -226,6 +226,29 @@ h2.fade.on{transition-delay:.25s}
   </div>
 </section>
 
+<section class="slide" id="spectrum" data-part="Motivation" data-steps="2" data-title="Continual self-improvement, between human-driven training and recursive self-improvement">
+  <h2 class="fade" data-at="0">Two extremes: people drive every step of training, or AI builds its own successor</h2>
+  <h2 class="fade" data-at="1">Continual self-improvement lies between: a deployed agent learns from its own experience</h2>
+  <h2 class="fade" data-at="2">Continual, self, improving: what each word means</h2>
+  <div class="fig">
+    <svg class="wire" viewBox="0 0 1664 744">
+      <path class="sm w2" d="M0 34H1646" marker-end="url(#ahM)"/>
+      <text class="s end" x="1640" y="12" style="font-size:22px">more of the improvement loop runs without people</text>
+      <circle class="fi" cx="250" cy="34" r="9"/><line x1="250" y1="34" x2="250" y2="80"/>
+      <circle class="fi" cx="1414" cy="34" r="9"/><line x1="1414" y1="34" x2="1414" y2="80"/>
+      <g class="fade" data-at="1+"><circle class="fa" cx="832" cy="34" r="11"/><line class="sa" x1="832" y1="34" x2="832" y2="80"/></g>
+    </svg>
+    <div class="card " style="left:0px;top:84px;width:500px;height:300px"><h3 style="font-size:36px">Human-driven training</h3><p style="font-size:25px;margin-top:10px">People write and label the data, and run every step of training.</p><div class="tags" style="margin-top:16px"><span class="tag ">GPT-3, InstructGPT</span></div></div>
+    <div class="card ac rv" data-at="1+" style="left:582px;top:84px;width:500px;height:300px"><h3 style="font-size:36px">Continual self-improvement</h3><p style="font-size:25px;margin-top:10px">A deployed agent learns from the experience of its own use. People still design the method and the infrastructure.</p></div>
+    <div class="card " style="left:1164px;top:84px;width:500px;height:300px"><h3 style="font-size:36px">Recursive self-improvement</h3><p style="font-size:25px;margin-top:10px">AI autonomously designs and trains its own successor.</p><div class="tags" style="margin-top:16px"><span class="tag ">full RSI</span></div></div>
+    <div class="rule fade" data-at="2" style="left:0;top:414px;width:1664px"></div>
+    <div class="rv" data-at="2" style="left:0px;top:440px;width:500px"><p style="font:600 48px/1.1 var(--serif);color:var(--accent)">Continual</p><p class="txt" style="margin-top:10px;font-size:27px">The updates keep coming while the agent is in use.</p></div>
+    <div class="rv" data-at="2" style="left:582px;top:440px;width:500px"><p style="font:600 48px/1.1 var(--serif);color:var(--accent)">Self</p><p class="txt" style="margin-top:10px;font-size:27px">The experience comes from the agent&rsquo;s own use.</p></div>
+    <div class="rv" data-at="2" style="left:1164px;top:440px;width:500px"><p style="font:600 48px/1.1 var(--serif);color:var(--accent)">Improving</p><p class="txt" style="margin-top:10px;font-size:27px">The gain is measurable on held-out tasks.</p></div>
+    <p class="txt rv" data-at="2" style="left:0;top:668px;width:1664px;font-size:30px">Continual, not recursive: the agent improves, and people still design how it improves.</p>
+  </div>
+</section>
+
 <!-- ================= WHY ================= -->
 <section class="slide" id="horizon" data-part="Motivation">
   <h2>Self-evolving agents target increasingly long task horizons</h2>
@@ -340,8 +363,9 @@ extract  strategy or lesson</div></div>
     <div class="rv" data-at="1" style="left:0;top:608px;width:1664px;display:flex;align-items:center;gap:26px"><p style="font:600 38px/1.2 var(--serif);color:var(--ink)">All of them need to:</p><span class="tag plus" style="font-size:26px;padding:12px 18px">collect experience at inference time</span><span class="tag plus" style="font-size:26px;padding:12px 18px">serve the updated agent to subsequent requests</span></div>
   </div>
 </section>
+<!-- ================= PART 2: REEF ================= -->
 
-<section class="slide" id="stack" data-part="Motivation" data-steps="2">
+<section class="slide" id="stack" data-part="Reef" data-steps="2">
   <h2>Today&rsquo;s inference and post-training are two separate stacks</h2>
   <div class="fig">
     <div class="card" style="left:0;top:0;width:808px"><h3>Inference engine</h3>
@@ -358,10 +382,10 @@ extract  strategy or lesson</div></div>
       <div class="tags" style="margin-top:18px"><span class="tag plus">+ records experience from every request</span><span class="tag plus">+ produces updated versions of the agent</span><span class="tag plus">+ serves the updated version</span></div></div>
   </div>
 </section>
-<!-- ================= PART 2 ================= -->
+
 <section class="slide tinted" id="reef" data-part="Reef">
   <img class="abs" src="assets/article-cover.jpg" alt="Real use sends requests to a live agent. Trajectories, execution results and user feedback become experience, which evolves weights, prompts, memory, skills, tools and orchestration." style="left:72px;top:330px;width:1000px;height:394px;object-fit:contain;mix-blend-mode:multiply">
-  <p class="eyebrow abs" style="left:1110px;top:388px">Part 2 &middot; Reef</p>
+  <p class="eyebrow abs" style="left:1110px;top:388px">Reef</p>
   <h2 class="abs" style="left:1110px;top:446px;width:700px;font-size:52px;line-height:1.14">Reef: inference-native infrastructure for agents to learn from live traffic</h2>
 </section>
 
@@ -396,92 +420,6 @@ x-reef-scenario: support-bot
   </div>
 </section>
 
-<section class="slide" id="inside" data-part="Reef">
-  <h2>Reef architecture: a serving path and a learning path</h2>
-  <div class="fig">
-    <img src="assets/architecture-light.svg" alt="Reef architecture: harness requests flow through a scenario to inference. Receipt-linked feedback feeds records and recipe training; evaluation selects updates for versioned publication. Rejected candidates leave the current snapshot serving." style="left:52px;top:6px;width:1560px;height:715px">
-  </div>
-</section>
-
-<section class="slide" id="path" data-part="Reef" data-steps="3">
-  <h2>Data flow: from an inference record to a new served version</h2>
-  <div class="fig">
-    <div class="rv" data-at="0+" style="left:0;top:0;width:680px;display:flex;gap:22px"><span class="no">1</span><div><p class="h">Record</p><p class="cap">store each inference with its serving version</p></div></div>
-    <div class="term rv" data-at="0+" style="left:700px;top:8px;width:964px;padding:14px 20px"><span class="k">x-reef-agent-record-id</span>: 7f3a&hellip;    x-reef-artifact-id: v12</div>
-    <div class="rv" data-at="1+" style="left:0;top:112px;width:680px;display:flex;gap:22px"><span class="no">2</span><div><p class="h">Sample</p><p class="cap">attach feedback; exclude stale samples</p></div></div>
-    <div class="term rv" data-at="1+" style="left:700px;top:120px;width:964px;padding:14px 20px">POST /reef/report  {"references": [<span class="k">"7f3a&hellip;"</span>], "score": 1.0}</div>
-    <div class="rv" data-at="2+" style="left:0;top:224px;width:680px;display:flex;gap:22px"><span class="no">3</span><div><p class="h">Job</p><p class="cap">start a training job when enough samples arrive</p></div></div>
-    <div class="term rv" data-at="2+" style="left:700px;top:232px;width:964px;padding:14px 20px">pipeline.sample2job.config.<span class="k">job_samples</span>: 32</div>
-    <div class="rv" data-at="3" style="left:0;top:336px;width:680px;display:flex;gap:22px"><span class="no">4</span><div><p class="h">Version</p><p class="cap">evaluate the result, commit it, then serve it</p></div></div>
-    <div class="term rv" data-at="3" style="left:700px;top:344px;width:964px;padding:14px 20px">#4  training  v4  <span class="g">activated</span></div>
-
-    <p class="h rv" data-at="3" style="left:0;top:476px">Each new version is evaluated before it is served</p>
-    <div class="card te rv" data-at="3" style="left:0;top:532px;width:808px;display:flex;align-items:center;gap:26px;padding:22px 26px"><p style="font:600 46px/1 var(--serif);color:var(--teal)">Accepted</p><p style="margin:0;flex:1">served to subsequent requests</p><span class="tag plus">without restart</span></div>
-    <div class="card ac rv" data-at="3" style="left:856px;top:532px;width:808px;display:flex;align-items:center;gap:26px;padding:22px 26px"><p style="font:600 46px/1 var(--serif);color:var(--accent)">Rejected</p><p style="margin:0;flex:1">the current version continues to serve</p><span class="tag">kept in history</span></div>
-  </div>
-</section>
-
-<section class="slide" id="recipe" data-part="Reef">
-  <h2>A method is implemented as a recipe class and deployed with one YAML file</h2>
-  <div class="fig">
-    <div class="card ac" style="left:0;top:0;width:808px;height:668px">
-      <div style="display:flex;justify-content:space-between;align-items:center"><p class="mono" style="font-size:25px;color:var(--ink);margin:0">recipes/sdft/recipe.py</p><span class="tag minus">the method</span></div>
-      <div class="codeb" style="margin-top:16px;font-size:21.5px;line-height:1.5">class SDFTRecipe(WeightTrainingRecipe):
-    name: str = "sdft"
-
-    @property
-    def <span class="k">report_type</span>(self):        <span class="c"># valid feedback</span>
-        return TeacherContextReport
-
-    @classmethod
-    def <span class="k">default_parameters</span>(cls):  <span class="c"># the loss</span>
-        return {kind: {"objective": "sdft"}
-                for kind in SAMPLE_KINDS}
-
-    @classmethod
-    def <span class="k">pipeline_spec</span>(cls):       <span class="c"># what trains, when</span>
-        return PipelineSpec(
-            record2sample=SDFTSamples,
-            sample2job=DistillJobData)</div></div>
-    <div class="card te" style="left:856px;top:0;width:808px;height:668px">
-      <div style="display:flex;justify-content:space-between;align-items:center"><p class="mono" style="font-size:25px;color:var(--ink);margin:0">serve.yaml</p><span class="tag plus">the deployment</span></div>
-      <div class="codeb" style="margin-top:16px;font-size:21.5px;line-height:1.5">inference:
-  model-path: Qwen/Qwen2.5-7B-Instruct
-recipe:
-  implementation: <span class="g">recipes.sdft.recipe:SDFTRecipe</span>
-pipeline:
-  record2sample:
-    config: {max_teacher_tokens: 8192}
-  sample2job:
-    config: {job_samples: 32}
-training:
-  backend: slime
-  options: {lr: "1e-5", sdft-divergence: forward}
-activation:
-  module: always        <span class="c"># or never, evaluated</span></div>
-      <div class="term" style="margin-top:16px;font-size:21.5px">$ reef serve -c serve.yaml</div></div>
-  </div>
-</section>
-
-<section class="slide" id="api" data-part="Reef">
-  <h2>HTTP API: provider-compatible inference routes and /reef/* management routes</h2>
-  <div class="fig">
-    <div class="shot" style="left:0;top:0;width:930px;height:624px"><img src="assets/docs-httpapi.png" alt="The HTTP API reference in the Reef documentation"></div>
-    
-    <div class="card" style="left:980px;top:0;width:684px">
-      <h3>Commonly used routes</h3>
-      <div class="codeb" style="margin-top:18px;font-size:21px;line-height:1.75">POST /v1/chat/completions
-POST /v1/messages
-POST <span class="k">/reef/report</span>
-POST /reef/scenarios
-GET  /reef/scenarios/{s}/operations
-POST /reef/scenarios/{s}/restore
-POST /reef/scenarios/{s}/evaluations
-GET  /reef/harness</div>
-      <div class="tags" style="margin-top:18px"><span class="tag">Bearer token</span><span class="tag">x-reef-scenario</span></div></div>
-  </div>
-</section>
-
 <section class="slide" id="evolve" data-part="Reef">
   <h2>Reef supports two evolution targets: model weights and agent harness</h2>
   <div class="fig">
@@ -496,221 +434,202 @@ GET  /reef/harness</div>
   </div>
 </section>
 
-<section class="slide" id="envs" data-part="Reef">
-  <h2>Ongoing work: generating training environments from failed sessions in live traffic</h2>
+<section class="slide" id="services" data-part="Reef">
+  <h2>Reef runs as seven services; the control service assigns work through queues in a shared store</h2>
   <div class="fig">
-    <div class="card plain" style="left:0;top:20px;width:300px;height:176px"><h3 style="font-size:32px">Live sessions</h3><p>a window of traffic, scored by a judge</p></div>
-    <div class="card plain" style="left:341px;top:20px;width:300px;height:176px"><h3 style="font-size:32px">Failed sessions</h3><p>sessions with a low score</p></div>
-    <div class="card ac" style="left:682px;top:20px;width:300px;height:176px"><h3 style="font-size:32px">Task generation</h3><p>an agent writes tasks with verifiers</p></div>
-    <div class="card ac" style="left:1023px;top:20px;width:300px;height:176px"><h3 style="font-size:32px">Validation</h3><p>oracle passes, no-op fails</p></div>
-    <div class="card plain" style="left:1364px;top:20px;width:300px;height:176px"><h3 style="font-size:32px">Training</h3><p>RL on the generated tasks</p></div>
-    <svg class="wire" viewBox="0 0 1664 744">
-      <path d="M304 108H335" marker-end="url(#ah)"/><path d="M645 108H676" marker-end="url(#ah)"/><path d="M986 108H1017" marker-end="url(#ah)"/><path d="M1327 108H1358" marker-end="url(#ah)"/>
-      <path class="sa dash" d="M1514 200V280H150V206" marker-end="url(#ahA)"/>
-      <circle class="fa dot" r="8" style="offset-path:path('M1514 200V280H150V206');--t:5s"/>
-      <text class="mid acc" x="832" y="322">the next window uses traffic from the updated policy</text>
-    </svg>
-    <p class="txt" style="left:0;top:430px;width:1500px;font-size:30px">Live traffic has no verifier. A task generator converts failed sessions into Harbor tasks, each with its own verifier.</p>
-    <div class="tags" style="left:0;top:580px"><span class="tag minus">beta</span><span class="tag">SPADE</span><span class="tag">AutoEnvScaling</span><span class="tag">continual environments</span></div>
-  </div>
-</section>
-<!-- ================= PART 3: INFRASTRUCTURE ================= -->
-<section class="slide tinted" id="infra" data-part="Infrastructure">
-  <p class="eyebrow abs" style="left:128px;top:380px">Part 3 &middot; Infrastructure</p>
-  <h2 class="abs" style="left:128px;top:438px;width:1500px;font-size:64px;line-height:1.12">How does Reef keep serving while the agent is being updated?</h2>
-  <p class="txt abs" style="left:128px;top:620px;font-size:32px">Training, evaluation and checkpointing are slow, so they run outside the request path.</p>
-</section>
-
-<section class="slide" id="async" data-part="Infrastructure">
-  <h2>Learning runs asynchronously, outside the request path</h2>
-  <div class="fig">
-    <p class="lab" style="left:0;top:8px">Reef</p>
-    <p class="cap" style="left:0;top:104px">request path</p><p class="cap" style="left:0;top:214px">background</p>
-    <p class="lab" style="left:0;top:404px;color:var(--muted)">Alternative: learning on the request path</p>
-    <p class="cap" style="left:0;top:500px">request path</p>
-    <svg class="wire" viewBox="0 0 1664 744">
-      <!-- Reef: serving never stops for training -->
-      <path style="stroke-width:30px;stroke-linecap:butt" d="M300 120H1180"/><path class="st" style="stroke-width:30px;stroke-linecap:butt" d="M1180 120H1664"/>
-      <text class="s ink" x="300" y="86">answered by v12</text><text class="s tea" x="1196" y="86">answered by v13</text>
-      <rect class="sa" x="300" y="196" width="400" height="70" rx="6"/><rect class="sa" x="716" y="196" width="250" height="70" rx="6"/><rect class="sa" x="982" y="196" width="180" height="70" rx="6"/>
-      <text class="s acc mid" x="500" y="240">train</text><text class="s acc mid" x="841" y="240">evaluate</text><text class="s acc mid" x="1072" y="240">commit</text>
-      <path class="sa" d="M1180 232V146" marker-end="url(#ahA)"/>
-      <line x1="0" y1="350" x2="1664" y2="350"/>
-      <!-- the alternative: serving stops while the model learns -->
-      <path class="sm" style="stroke-width:30px;stroke-linecap:butt" d="M300 516H620"/>
-      <rect x="620" y="481" width="700" height="70" rx="6" style="fill:#fbeae6;stroke:#a03729;stroke-dasharray:7 7"/>
-      <text class="s acc mid" x="970" y="525">serving blocked during training and evaluation</text>
-      <path class="sm" style="stroke-width:30px;stroke-linecap:butt" d="M1320 516H1664"/>
-    </svg>
-    <p class="txt" style="left:0;top:620px;width:1664px">Requests do not wait for training, evaluation or checkpoint export.</p>
-    <p class="cap" style="left:0;top:672px;width:1664px">Only loading the new weights affects serving.</p>
-  </div>
-</section>
-
-<section class="slide" id="services" data-part="Infrastructure">
-  <h2>Seven services coordinate through a shared store</h2>
-  <div class="fig">
-    <p class="lab" style="left:0;top:0;color:var(--muted)">Request path</p>
-    <p class="lab a" style="left:1164px;top:0">Learning path</p>
-    <div class="card " style="left:0px;top:120px;width:500px;height:130px;padding:16px 24px"><h3 style="font-size:34px">inference</h3><p>serves requests and records them</p></div>
-    <div class="card " style="left:0px;top:272px;width:500px;height:130px;padding:16px 24px"><h3 style="font-size:34px">harness</h3><p>distributes the current harness to agents</p></div>
-    <div class="card " style="left:0px;top:424px;width:500px;height:130px;padding:16px 24px"><h3 style="font-size:34px">data</h3><p>stores uploaded tasks and trajectories</p></div>
-    <div class="card ac" style="left:1164px;top:44px;width:500px;height:130px;padding:16px 24px"><h3 style="font-size:34px">control</h3><p>schedules training and selects the served version</p></div>
-    <div class="card ac" style="left:1164px;top:196px;width:500px;height:130px;padding:16px 24px"><h3 style="font-size:34px">samples</h3><p>converts records into training samples</p></div>
-    <div class="card ac" style="left:1164px;top:348px;width:500px;height:130px;padding:16px 24px"><h3 style="font-size:34px">training</h3><p>runs training jobs</p></div>
-    <div class="card ac" style="left:1164px;top:500px;width:500px;height:130px;padding:16px 24px"><h3 style="font-size:34px">evaluation</h3><p>evaluates new versions on tasks</p></div>
-    <div class="card te" style="left:582px;top:44px;width:500px;height:586px;padding:22px 28px;text-align:center">
-      <h3 style="font-size:44px;margin-top:120px">Shared store</h3>
-      <p style="margin-top:12px">services communicate only through this store</p>
-      <div class="tags" style="margin-top:34px;justify-content:center"><span class="tag plus">records</span><span class="tag plus">work queues</span><span class="tag plus">versions</span></div>
-      <p class="src" style="margin-top:150px">SQLite or PostgreSQL</p>
+    <p class="lab" style="left:0;top:66px;color:var(--muted)">Request path</p>
+    <p class="lab a" style="left:744px;top:0">Learning path</p>
+    <div class="card " style="left:0px;top:110px;width:300px;height:124px;padding:14px 20px"><h3 style="font-size:30px">inference</h3><p style="font-size:21px;line-height:1.35">answers model calls and stores each call</p></div>
+    <div class="card " style="left:0px;top:250px;width:300px;height:124px;padding:14px 20px"><h3 style="font-size:30px">harness</h3><p style="font-size:21px;line-height:1.35">gives agents the current harness</p></div>
+    <div class="card " style="left:0px;top:390px;width:300px;height:124px;padding:14px 20px"><h3 style="font-size:30px">data</h3><p style="font-size:21px;line-height:1.35">stores uploads and imports</p></div>
+    <div class="card ac" style="left:744px;top:40px;width:300px;height:124px;padding:14px 20px"><h3 style="font-size:30px">control</h3><p style="font-size:21px;line-height:1.35">owns the loop: reports, jobs, versions</p></div>
+    <div class="card ac" style="left:744px;top:180px;width:300px;height:124px;padding:14px 20px"><h3 style="font-size:30px">samples</h3><p style="font-size:21px;line-height:1.35">turns reports into samples</p></div>
+    <div class="card ac" style="left:744px;top:320px;width:300px;height:124px;padding:14px 20px"><h3 style="font-size:30px">training</h3><p style="font-size:21px;line-height:1.35">runs each training job</p></div>
+    <div class="card ac" style="left:744px;top:460px;width:300px;height:124px;padding:14px 20px"><h3 style="font-size:30px">evaluation</h3><p style="font-size:21px;line-height:1.35">scores a version on tasks</p></div>
+    <div class="card te" style="left:372px;top:40px;width:300px;height:544px;padding:20px;text-align:center">
+      <h3 style="font-size:36px;margin-top:150px">Shared store</h3>
+      <div class="tags" style="margin-top:22px;justify-content:center"><span class="tag plus">records</span><span class="tag plus">work queues</span><span class="tag plus">versions</span></div>
+      <p class="src" style="margin-top:120px">SQLite or PostgreSQL</p>
     </div>
-    <svg class="wire" viewBox="0 0 1664 744"><path d="M506 185H576" marker-start="url(#ah)" marker-end="url(#ah)"/><path d="M506 337H576" marker-start="url(#ah)" marker-end="url(#ah)"/><path d="M506 489H576" marker-start="url(#ah)" marker-end="url(#ah)"/><path class="sa" d="M1088 109H1158" marker-start="url(#ahA)" marker-end="url(#ahA)"/><path class="sa" d="M1088 261H1158" marker-start="url(#ahA)" marker-end="url(#ahA)"/><path class="sa" d="M1088 413H1158" marker-start="url(#ahA)" marker-end="url(#ahA)"/><path class="sa" d="M1088 565H1158" marker-start="url(#ahA)" marker-end="url(#ahA)"/></svg>
-    <p class="txt" style="left:0;top:672px;width:1664px">Services do not call each other directly, so each one can be restarted and scaled independently.</p>
+    <svg class="wire" viewBox="0 0 1664 744"><path d="M306 172H366" marker-start="url(#ah)" marker-end="url(#ah)"/><path d="M306 312H366" marker-start="url(#ah)" marker-end="url(#ah)"/><path d="M306 452H366" marker-start="url(#ah)" marker-end="url(#ah)"/><path class="sa" d="M678 102H738" marker-start="url(#ahA)" marker-end="url(#ahA)"/><path class="sa" d="M678 242H738" marker-start="url(#ahA)" marker-end="url(#ahA)"/><path class="sa" d="M678 382H738" marker-start="url(#ahA)" marker-end="url(#ahA)"/><path class="sa" d="M678 522H738" marker-start="url(#ahA)" marker-end="url(#ahA)"/></svg>
+    <p class="lab" style="left:1116px;top:0">One item of the queue <span style="font-family:var(--mono);color:var(--accent)">jobs</span></p>
+    <div class="codeb" style="left:1116px;top:40px;width:548px;font-size:21px">kind      <span class="k">training_job:slime</span>
+payload   start       snapshot v12
+          data        32 samples
+          parameters  objective: sdft
+progress  step, checkpoint, metrics
+result    state: finished, metrics</div>
+    <p class="txt" style="left:1116px;top:290px;width:548px;font-size:26px">Control adds the item. A training worker takes it, runs the job and stores the result.</p>
+    <p class="lab" style="left:1116px;top:452px;color:var(--muted)">Queues</p>
+    <div class="tags" style="left:1116px;top:494px;width:548px"><span class="tag">serving</span><span class="tag">samples</span><span class="tag">jobs</span><span class="tag">evaluations</span><span class="tag">data</span></div>
+    <p class="txt" style="left:0;top:640px;width:1664px;font-size:30px">No service calls another, so each one restarts and scales on its own.</p>
   </div>
 </section>
 
-<section class="slide" id="queue" data-part="Infrastructure">
-  <h2>Services exchange work through leased work queues</h2>
+<section class="slide" id="production" data-part="Reef">
+  <h2>Separate services let each part of Reef run on the resource that fits it</h2>
   <div class="fig">
-    <div style="left:0;top:30px;width:580px;display:flex;gap:22px"><span class="no">1</span><div><p class="h">Append</p><p class="cap">the control service adds an item to a queue</p></div></div>
-    <div style="left:0;top:190px;width:580px;display:flex;gap:22px"><span class="no">2</span><div><p class="h">Take</p><p class="cap">a worker takes the item and holds a lease while working</p></div></div>
-    <div style="left:0;top:350px;width:580px;display:flex;gap:22px"><span class="no">3</span><div><p class="h">Finish or expire</p><p class="cap">if a worker fails, its lease expires and another worker takes the item</p></div></div>
-    <div class="card plain" style="left:660px;top:0;width:1004px;height:520px"></div>
-    <svg class="wire" viewBox="0 0 1664 744">
-      <line class="sl" x1="880" y1="110" x2="1630" y2="110"/><line class="sl" x1="880" y1="270" x2="1630" y2="270"/><line class="sl" x1="880" y1="430" x2="1630" y2="430"/>
-      <circle class="fi" cx="920" cy="110" r="13"/><text class="s ink" x="946" y="92">append</text>
-      <path style="stroke-width:26px;stroke-linecap:butt" d="M990 270H1240"/><path class="sa w3" d="M1254 254L1286 286M1286 254L1254 286"/><text class="s acc" x="1300" y="252">fails</text>
-      <line class="sa dash" x1="1400" y1="60" x2="1400" y2="476"/><text class="s acc mid" x="1400" y="44">lease expires</text>
-      <path class="st" style="stroke-width:26px;stroke-linecap:butt" d="M1420 430H1596"/><circle class="ft" cx="1618" cy="430" r="13"/><text class="s tea end" x="1632" y="394">finishes</text>
-    </svg>
-    <p class="lab" style="left:690px;top:96px">control</p><p class="lab" style="left:690px;top:256px">worker A</p><p class="lab" style="left:690px;top:416px">worker B</p>
-    <div class="rule" style="left:0;top:566px;width:1664px"></div>
-    <p class="txt" style="left:0;top:596px;width:1664px">Item IDs are derived from the inputs, so re-running an item writes the same result.</p>
-    <div class="tags" style="left:0;top:660px"><span class="tag">samples</span><span class="tag">training jobs</span><span class="tag">evaluations</span><span class="tag">serving</span><span class="tag plus">the same protocol for all four queues</span></div>
+    <div class="card" style="left:0;top:0px;width:800px;height:142px;padding:16px 24px"><h3 style="font-size:32px">Serving</h3><div class="tags" style="margin-top:14px"><span class="tag" style="font-size:20px">SGLang or vLLM on your GPUs</span><span class="tag" style="font-size:20px">a remote GPU host</span><span class="tag" style="font-size:20px">an upstream provider</span></div></div>
+    <div class="card" style="left:0;top:160px;width:800px;height:142px;padding:16px 24px"><h3 style="font-size:32px">Training</h3><div class="tags" style="margin-top:14px"><span class="tag" style="font-size:20px">Slime on your GPUs</span><span class="tag" style="font-size:20px">Tinker</span><span class="tag" style="font-size:20px">Spindle on Modal</span><span class="tag" style="font-size:20px">your own backend</span></div></div>
+    <div class="card" style="left:0;top:320px;width:800px;height:142px;padding:16px 24px"><h3 style="font-size:32px">Task sandboxes</h3><div class="tags" style="margin-top:14px"><span class="tag" style="font-size:20px">Docker</span><span class="tag" style="font-size:20px">E2B</span><span class="tag" style="font-size:20px">Modal</span></div></div>
+    <div class="card" style="left:0;top:480px;width:800px;height:142px;padding:16px 24px"><h3 style="font-size:32px">State</h3><div class="tags" style="margin-top:14px"><span class="tag" style="font-size:20px">SQLite or PostgreSQL</span><span class="tag" style="font-size:20px">a Git LFS repository</span><span class="tag" style="font-size:20px">a shared disk</span></div></div>
+    <div style="left:868px;top:0px;width:796px"><p class="lab a" style="font-size:30px">Serving and training on different resources</p><p class="txt" style="margin-top:10px;font-size:26px">Serve on your own GPUs and train on Tinker or on Modal. The recipe stays the same.</p></div>
+    <div style="left:868px;top:196px;width:796px"><p class="lab a" style="font-size:30px">A stopped worker does not lose its job</p><p class="txt" style="margin-top:10px;font-size:26px">The next training worker continues the job from its checkpoints. A control standby takes over within 30 s.</p></div>
+    <div style="left:868px;top:430px;width:796px"><p class="lab a" style="font-size:30px">Each service scales by adding processes</p><p class="txt" style="margin-top:10px;font-size:26px">One process for each service, any number of inference replicas.</p></div>
+    <div class="term" style="left:868px;top:560px;width:796px;font-size:21px"><span class="c">$</span> reef serve -c deploy.yaml --service control
+<span class="c">$</span> reef serve -c deploy.yaml --service <span class="g">inference</span></div>
   </div>
 </section>
+<!-- ================= PART 3: RECIPES ================= -->
 
-<section class="slide" id="lease" data-part="Infrastructure">
-  <h2>Inference continues to serve during control-service failover</h2>
+<section class="slide tinted" id="recipe-part" data-part="Recipes">
+  <p class="eyebrow abs" style="left:128px;top:380px">Part 3 &middot; Recipes</p>
+  <h2 class="abs" style="left:128px;top:438px;width:1500px;font-size:64px;line-height:1.12">How to write a recipe, and how to use it</h2>
+  <p class="txt abs" style="left:128px;top:560px;font-size:32px">A recipe is a Python package that says how Reef trains from an agent&rsquo;s runs.</p>
+</section>
+
+<section class="slide" id="recipe-classes" data-part="Recipes">
+  <h2>A recipe names one class for each service; Reef runs the loop and calls each class at its step</h2>
   <div class="fig">
-    <p class="lab" style="left:0;top:46px">inference</p><p class="lab" style="left:0;top:186px">control A</p><p class="lab" style="left:0;top:326px">control B</p>
-    <svg class="wire" viewBox="0 0 1664 744">
-      <path class="st" style="stroke-width:26px;stroke-linecap:butt" d="M260 60H1664"/><text class="s tea" x="260" y="26">serving throughout</text>
-      <path style="stroke-width:26px;stroke-linecap:butt" d="M260 200H800"/><text class="s ink" x="260" y="166">active, lease 7</text>
-      <path class="sm dash w2" d="M800 200H1250"/><text class="s" x="820" y="166">stalled</text>
-      <path style="stroke-width:26px;stroke-linecap:butt" d="M1250 200H1320"/><path class="sa w3" d="M1340 184L1372 216M1372 184L1340 216"/><text class="s acc" x="1392" y="208">write rejected</text>
-      <path class="sm dash w2" d="M260 340H1000"/><text class="s" x="260" y="306">standby</text>
-      <path class="sa" style="stroke-width:26px;stroke-linecap:butt" d="M1000 340H1664"/><text class="s acc" x="1024" y="306">active, lease 8</text>
-      <line class="sa dash" x1="1000" y1="120" x2="1000" y2="390"/><text class="s acc mid" x="1000" y="424">lease expires</text>
-    </svg>
-    <div class="rule" style="left:0;top:470px;width:1664px"></div>
-    <div class="stat" style="left:0;top:504px;width:380px"><p class="n">10 s</p><p>standby takeover after a graceful shutdown</p></div>
-    <div class="vrule" style="left:420px;top:504px;height:190px"></div>
-    <div class="stat" style="left:470px;top:504px;width:380px"><p class="n">30 s</p><p>standby takeover after a crash</p></div>
-    <div class="vrule" style="left:890px;top:504px;height:190px"></div>
-    <div style="left:940px;top:514px;width:724px"><p class="sh">Writes from a stale control instance are rejected</p><p class="cap" style="margin-top:10px">Every control write carries its lease number.</p></div>
+    <div style="left:0px;top:0;width:218px;height:76px;border-radius:6px;padding:10px 14px;border:1px solid var(--line);background:var(--codebg)"><p style="font:600 20px/1.2 var(--sans);color:var(--ink)">1 &middot; inference</p><p style="margin-top:6px"><span style="font:400 20px/1.2 var(--sans);color:var(--muted)">stores the call</span></p></div>
+    <div style="left:241px;top:0;width:218px;height:76px;border-radius:6px;padding:10px 14px;border:2px solid var(--accent);background:var(--card)"><p style="font:600 20px/1.2 var(--sans);color:var(--ink)">2 &middot; control</p><p style="margin-top:6px"><span style="font:600 21px/1.2 var(--mono);color:var(--accent)">report</span></p></div>
+    <div style="left:482px;top:0;width:218px;height:76px;border-radius:6px;padding:10px 14px;border:2px solid var(--accent);background:var(--card)"><p style="font:600 20px/1.2 var(--sans);color:var(--ink)">3 &middot; samples</p><p style="margin-top:6px"><span style="font:600 21px/1.2 var(--mono);color:var(--accent)">samples</span></p></div>
+    <div style="left:723px;top:0;width:218px;height:76px;border-radius:6px;padding:10px 14px;border:2px solid var(--accent);background:var(--card)"><p style="font:600 20px/1.2 var(--sans);color:var(--ink)">4 &middot; control</p><p style="margin-top:6px"><span style="font:600 21px/1.2 var(--mono);color:var(--accent)">jobs</span></p></div>
+    <div style="left:964px;top:0;width:218px;height:76px;border-radius:6px;padding:10px 14px;border:2px solid var(--accent);background:var(--card)"><p style="font:600 20px/1.2 var(--sans);color:var(--ink)">5 &middot; training</p><p style="margin-top:6px"><span style="font:600 21px/1.2 var(--mono);color:var(--accent)">algorithm</span></p></div>
+    <div style="left:1205px;top:0;width:218px;height:76px;border-radius:6px;padding:10px 14px;border:1px solid var(--line);background:var(--codebg)"><p style="font:600 20px/1.2 var(--sans);color:var(--ink)">6 &middot; control</p><p style="margin-top:6px"><span style="font:400 20px/1.2 var(--sans);color:var(--muted)">commits a version</span></p></div>
+    <div style="left:1446px;top:0;width:218px;height:76px;border-radius:6px;padding:10px 14px;border:1px solid var(--line);background:var(--codebg)"><p style="font:600 20px/1.2 var(--sans);color:var(--ink)">7 &middot; inference</p><p style="margin-top:6px"><span style="font:400 20px/1.2 var(--sans);color:var(--muted)">serves it</span></p></div>
+    <svg class="wire" viewBox="0 0 1664 744"><path d="M221 38H237" marker-end="url(#ah)"/><path d="M462 38H478" marker-end="url(#ah)"/><path d="M703 38H719" marker-end="url(#ah)"/><path d="M944 38H960" marker-end="url(#ah)"/><path d="M1185 38H1201" marker-end="url(#ah)"/><path d="M1426 38H1442" marker-end="url(#ah)"/></svg>
+    <div class="card ac" style="left:0px;top:112px;width:392px;height:286px;padding:16px 20px"><p class="lab a">2 &middot; control</p><h3 style="margin-top:8px;font:600 40px/1.1 var(--mono);letter-spacing:-1px">report</h3><div class="codeb" style="margin-top:16px;font-size:17px;padding:12px 14px">class RunReport(ReportBase):
+    score: float</div><p style="margin-top:14px;font-size:24px">what a report holds</p></div>
+    <div class="card ac" style="left:424px;top:112px;width:392px;height:286px;padding:16px 20px"><p class="lab a">3 &middot; samples</p><h3 style="margin-top:8px;font:600 40px/1.1 var(--mono);letter-spacing:-1px">samples</h3><div class="codeb" style="margin-top:16px;font-size:17px;padding:12px 14px">make_sample(context)
+  &rarr; Sample | SkippedReport</div><p style="margin-top:14px;font-size:24px">what a report becomes</p></div>
+    <div class="card ac" style="left:848px;top:112px;width:392px;height:286px;padding:16px 20px"><p class="lab a">4 &middot; control</p><h3 style="margin-top:8px;font:600 40px/1.1 var(--mono);letter-spacing:-1px">jobs</h3><div class="codeb" style="margin-top:16px;font-size:17px;padding:12px 14px">make_job_data(samples, data_id)
+  &rarr; JobData</div><p style="margin-top:14px;font-size:24px">the data of one job</p></div>
+    <div class="card ac" style="left:1272px;top:112px;width:392px;height:286px;padding:16px 20px"><p class="lab a">5 &middot; training</p><h3 style="margin-top:8px;font:600 40px/1.1 var(--mono);letter-spacing:-1px">algorithm</h3><div class="codeb" style="margin-top:16px;font-size:17px;padding:12px 14px">prepare_job(data, state)
+  &rarr; TrainingSignal; the loss</div><p style="margin-top:14px;font-size:24px">how a job trains</p></div>
+    <div class="codeb" style="left:0;top:436px;width:820px;font-size:24px"><span class="c"># recipes/minimal/recipe.py</span>
+class MinimalRecipe(WeightTrainingRecipe):
+    report    = <span class="k">RunReport</span>        <span class="c"># control</span>
+    samples   = <span class="k">PassedRuns</span>       <span class="c"># samples</span>
+    jobs      = <span class="k">DistillJobData</span>   <span class="c"># control</span>
+    algorithm = <span class="k">"sft"</span>            <span class="c"># training</span></div>
+    <p class="txt" style="left:880px;top:450px;width:784px;font-size:30px">The recipe holds the method. The deployment file chooses the training backend, the serving engine and when a new version serves.</p>
   </div>
 </section>
 
-<section class="slide" id="fates" data-part="Infrastructure">
-  <h2>All experience is persisted; the recipe decides which samples are used for training</h2>
+<section class="slide" id="sdft-map" data-part="Recipes">
+  <h2>Example: SDFT. Each idea of the method becomes one class of the recipe</h2>
   <div class="fig">
-    <p class="lab" style="left:0;top:0;color:var(--muted)">Inference + feedback</p>
-    <p class="lab" style="left:560px;top:0;color:var(--muted)">Stored records</p>
-    <p class="lab" style="left:1060px;top:0;color:var(--muted)">Use in training</p>
-    <div class="card plain" style="left:0;top:48px;width:440px;height:112px;padding:14px 24px"><h3 style="font-size:30px">Session A</h3><p style="margin-top:2px">answered by v3</p></div>
-    <div class="card plain" style="left:0;top:188px;width:440px;height:112px;padding:14px 24px"><h3 style="font-size:30px">Session B</h3><p style="margin-top:2px">answered by v2</p></div>
-    <div class="card plain" style="left:0;top:328px;width:440px;height:112px;padding:14px 24px"><h3 style="font-size:30px">Session C</h3><p style="margin-top:2px">answered by v0</p></div>
-    <div class="card te" style="left:560px;top:48px;width:380px;height:392px;padding:22px 26px"><h3 style="font-size:34px">Records</h3>
-      <div class="codeb" style="margin-top:18px;font-size:24px;line-height:1.9;background:none;padding:0">A   v3   lag 0
-B   v2   lag 1
-C   v0   lag 3</div>
-      <div class="tags" style="margin-top:26px"><span class="tag">serving now: v3</span></div></div>
-    <div class="card te" style="left:1060px;top:48px;width:604px;height:112px;padding:14px 24px"><h3 style="font-size:30px;color:var(--teal)">Fresh (lag 0)</h3><p style="margin-top:2px">used for training</p></div>
-    <div class="card" style="left:1060px;top:188px;width:604px;height:112px;padding:14px 24px"><h3 style="font-size:30px">Within the staleness window</h3><p style="margin-top:2px">used for training</p></div>
-    <div class="card ac" style="left:1060px;top:328px;width:604px;height:112px;padding:14px 24px"><h3 style="font-size:30px;color:var(--accent)">Too stale</h3><p style="margin-top:2px">kept, but excluded from automatic training</p></div>
-    <svg class="wire" viewBox="0 0 1664 744">
-      <path d="M444 104H554" marker-end="url(#ah)"/><path d="M444 244H554" marker-end="url(#ah)"/><path d="M444 384H554" marker-end="url(#ah)"/>
-      <path class="st" d="M944 104H1054" marker-end="url(#ah)"/><path d="M944 244H1054" marker-end="url(#ah)"/><path class="sa" d="M944 384H1054" marker-end="url(#ahA)"/>
-    </svg>
-    <div class="codeb" style="left:0;top:500px;width:1664px">pipeline.record2sample.config.<span class="k">max_artifact_lag</span>: 2    <span class="c"># SAO; default 0: only samples from the serving version</span></div>
-    <p class="txt" style="left:0;top:612px;width:1664px">Persistence and training eligibility are decided separately.</p>
+    <div style="left:0;top:10px;width:780px;display:flex;gap:26px;align-items:flex-start"><p style="font:600 72px/1 var(--serif);color:var(--accent);width:52px;flex:none">1</p><div><p style="font:600 36px/1.2 var(--serif);color:var(--ink)">A demonstration for each answer</p><p class="txt" style="margin-top:8px;font-size:25px">The client reports it after the model answers on its own.</p></div></div>
+    <div style="left:0;top:190px;width:780px;display:flex;gap:26px;align-items:flex-start"><p style="font:600 72px/1 var(--serif);color:var(--accent);width:52px;flex:none">2</p><div><p style="font:600 36px/1.2 var(--serif);color:var(--ink)">The model is its own teacher</p><p class="txt" style="margin-top:8px;font-size:25px">The same model reads the request with the demonstration added.</p></div></div>
+    <div style="left:0;top:370px;width:780px;display:flex;gap:26px;align-items:flex-start"><p style="font:600 72px/1 var(--serif);color:var(--accent);width:52px;flex:none">3</p><div><p style="font:600 36px/1.2 var(--serif);color:var(--ink)">A KL loss on the student&rsquo;s own answer</p><p class="txt" style="margin-top:8px;font-size:25px">At each token, toward the teacher&rsquo;s distribution.</p></div></div>
+    <p style="left:78px;top:520px;width:700px;font:italic 400 38px/1.3 var(--serif);color:var(--ink)">KL( &pi;<sub style="font-size:22px">&theta;</sub>(&middot; | x, d) &#8214; &pi;<sub style="font-size:22px">&theta;</sub>(&middot; | x) )</p>
+    <p class="cap" style="left:78px;top:580px;width:700px">x: the request &nbsp;&middot;&nbsp; d: the demonstration</p>
+    <div class="codeb" style="left:860px;top:10px;width:804px;font-size:22px"><span class="c"># recipes/sdft/recipe.py</span>
+class SDFTRecipe(WeightTrainingRecipe):
+    name = "sdft"
+    report    = <span class="k">TeacherContextReport</span>   <span class="c"># 1  control</span>
+    samples   = <span class="k">SDFTSamples</span>            <span class="c"># 2  samples</span>
+    jobs      = DistillJobData         <span class="c">#    control</span>
+    algorithm = <span class="k">SdftAlgorithm</span>          <span class="c"># 3  training</span></div>
+    <div class="shot cut" style="left:860px;top:330px;width:804px;height:216px"><img src="assets/paper-sdft.png" alt="arXiv: the SDFT paper, Self-Distillation Fine-Tuning"></div>
+    <p class="src" style="left:860px;top:560px">SDFT, arXiv 2601.19897</p>
   </div>
 </section>
 
-<section class="slide" id="swap" data-part="Infrastructure">
-  <h2>New model versions are loaded without restarting inference</h2>
+<section class="slide" id="sdft-code" data-part="Recipes" data-steps="4">
+  <h2>What each class of the SDFT recipe implements</h2>
   <div class="fig">
-    <div class="card" style="left:0;top:0;width:808px;height:440px"><h3>Single weight slot</h3><p>In-flight requests finish on the old version; then the engine loads the new weights.</p>
-      <svg viewBox="0 0 752 190" style="display:block;width:752px;height:190px;margin-top:22px" class="wire2">
-        <g style="stroke:#14171d;stroke-width:22px;stroke-linecap:round;fill:none"><path d="M24 30H200"/><path d="M90 78H296"/><path d="M150 126H322"/></g>
-        <rect x="346" y="8" width="110" height="140" rx="8" style="fill:#fbeae6;stroke:#a03729;stroke-width:1.6;stroke-dasharray:6 6"/>
-        <text x="401" y="86" text-anchor="middle" style="font:500 24px Inter,Arial,sans-serif;fill:#9b3a28">load</text>
-        <g style="stroke:#0b7a6e;stroke-width:22px;stroke-linecap:round;fill:none"><path d="M482 30H650"/><path d="M510 78H716"/><path d="M566 126H730"/></g>
-        <text x="24" y="182" style="font:400 22px Inter,Arial,sans-serif;fill:#5a616d">answered by v12</text><text x="482" y="182" style="font:400 22px Inter,Arial,sans-serif;fill:#0b6e63">answered by v13</text>
-      </svg>
-      <div class="tags" style="margin-top:16px"><span class="tag minus">new requests wait during loading</span></div></div>
-    <div class="card te" style="left:856px;top:0;width:808px;height:440px"><h3>Two weight slots</h3><p>The new version is loaded alongside the old one; traffic switches once it is ready.</p>
-      <svg viewBox="0 0 752 190" style="display:block;width:752px;height:190px;margin-top:22px">
-        <g style="stroke:#14171d;stroke-width:22px;stroke-linecap:round;fill:none"><path d="M24 30H230"/><path d="M110 78H350"/><path d="M230 126H380"/></g>
-        <line x1="396" y1="0" x2="396" y2="150" style="stroke:#0b7a6e;stroke-width:1.6;stroke-dasharray:6 6"/>
-        <g style="stroke:#0b7a6e;stroke-width:22px;stroke-linecap:round;fill:none"><path d="M414 30H610"/><path d="M430 78H700"/><path d="M450 126H730"/></g>
-        <text x="24" y="182" style="font:400 22px Inter,Arial,sans-serif;fill:#5a616d">answered by v12</text><text x="414" y="182" style="font:400 22px Inter,Arial,sans-serif;fill:#0b6e63">answered by v13</text>
-      </svg>
-      <div class="tags" style="margin-top:16px"><span class="tag plus">no interruption</span><span class="tag">also supports traffic splitting</span></div></div>
-    <p class="txt" style="left:0;top:500px;width:1664px;font-size:30px">Each request is served entirely by one version. The response and the stored record both carry its version ID, which the staleness check uses.</p>
-    
-    <div class="tags" style="left:0;top:620px"><span class="tag">x-reef-artifact-id: v13</span></div>
+    <div class="card ac focus" data-at="1" style="left:0px;top:0px;width:808px;height:340px;padding:16px 24px"><p class="lab" style="color:var(--muted)">control &middot; report</p><h3 style="margin-top:6px;font-size:32px">The demonstration arrives in a report</h3><div class="codeb" style="margin-top:14px;font-size:20px;padding:14px 16px">class TeacherContextReport(ReportBase):
+    teacher_context: str = ""      <span class="c"># the demonstration</span>
+    score: float | None = None
+
+<span class="c"># the client</span>
+client.report(SCENARIO, {"metadata": {"teacher_context": d}},
+              references=[receipt])</div></div>
+    <div class="card ac focus" data-at="2" style="left:856px;top:0px;width:808px;height:340px;padding:16px 24px"><p class="lab" style="color:var(--muted)">samples &middot; samples</p><h3 style="margin-top:6px;font-size:32px">The teacher&rsquo;s request</h3><div class="codeb" style="margin-top:14px;font-size:20px;padding:14px 16px">def make_sample(self, context):
+    <span class="c"># the student&rsquo;s call is the sample</span>
+    sample = student_sample(self.assembly, context, score)
+    <span class="c"># teacher&rsquo;s request = student&rsquo;s request + demonstration</span>
+    teacher = TeacherRequest(messages, call.tools)
+    return sample.with_metadata(teacher=teacher.as_json())</div></div>
+    <div class="card  focus" data-at="3" style="left:0px;top:372px;width:808px;height:340px;padding:16px 24px"><p class="lab" style="color:var(--muted)">control &middot; jobs</p><h3 style="margin-top:6px;font-size:32px">A job is one batch of samples</h3><div class="codeb" style="margin-top:14px;font-size:20px;padding:14px 16px"><span class="c"># the built-in DistillJobData</span>
+def make_job_data(self, samples, data_id):
+    return JobData(data_id, samples)
+
+<span class="c"># serve.yaml: one job is one optimizer step</span>
+jobs:
+  job-samples: ${training.config.global_batch_size}</div></div>
+    <div class="card ac focus" data-at="4" style="left:856px;top:372px;width:808px;height:340px;padding:16px 24px"><p class="lab" style="color:var(--muted)">training &middot; algorithm</p><h3 style="margin-top:6px;font-size:32px">The self-teacher and the KL loss</h3><div class="codeb" style="margin-top:14px;font-size:20px;padding:14px 16px">class SdftAlgorithm(DistillAlgorithm):
+    name = "sdft"
+    worker_module = "recipes.sdft.slime.worker"
+
+<span class="c"># the worker, on the GPUs</span>
+<span class="c"># before each step: the self-teacher&rsquo;s forward pass</span>
+<span class="c"># at each step: loss = KL(teacher || student)</span></div></div>
   </div>
 </section>
 
-<section class="slide v1" id="chain" data-part="Infrastructure" data-steps="3">
-  <h2>Versions form an immutable chain that supports rollback</h2>
-  <p class="lede">Artifacts are immutable. Two pointers change: the served version and the start of the next training job.</p>
+<section class="slide" id="sdft-run" data-part="Recipes">
+  <h2>Using the recipe: one deployment file, one command, and two calls from the client</h2>
   <div class="fig">
-    <svg class="wire" viewBox="0 0 1696 744">
-      <path class="w2" d="M100 200H740"/>
-      <path class="w2 fade" data-at="1+" d="M740 200H1060"/>
-      <path class="w2 fade" data-at="2+" d="M1060 200H1380"/>
-      <circle class="fw w2" cx="100" cy="200" r="42"/><circle class="fw w2" cx="420" cy="200" r="42"/><circle class="fw w2" cx="740" cy="200" r="42"/>
-      <circle class="fw w2 dash fade" data-at="1+" cx="1060" cy="200" r="42"/>
-      <circle class="fw w2 fade" data-at="2+" cx="1380" cy="200" r="42"/>
-      <text class="mid ink" x="100" y="210" style="font-size:28px">v0</text><text class="mid ink" x="420" y="210" style="font-size:28px">v1</text><text class="mid ink" x="740" y="210" style="font-size:28px">v2</text>
-      <text class="mid ink fade" data-at="1+" x="1060" y="210" style="font-size:28px">v3</text><text class="mid ink fade" data-at="2+" x="1380" y="210" style="font-size:28px">v4</text>
-      <text class="mid" x="100" y="284">base model</text>
-      <text class="mid acc fade" data-at="1+" x="1060" y="130">rejected</text>
-      <!-- serving pointer -->
-      <g class="only" data-at="0,1,3"><path class="sa w2" d="M740 84V148" marker-end="url(#ahA)"/><text class="mid acc" x="740" y="66" style="font-size:28px">serving</text></g>
-      <g class="only" data-at="2"><path class="sa w2" d="M1380 84V148" marker-end="url(#ahA)"/><text class="mid acc" x="1380" y="66" style="font-size:28px">serving</text></g>
-      <!-- training start pointer -->
-      <g class="only" data-at="0"><path d="M740 340V254" marker-end="url(#ah)"/><text class="mid ink" x="740" y="376">next training job starts here</text></g>
-      <g class="only" data-at="1"><path d="M1060 340V254" marker-end="url(#ah)"/><text class="mid ink" x="1060" y="376">next training job starts here</text></g>
-      <g class="only" data-at="2,3"><path d="M1380 340V254" marker-end="url(#ah)"/><text class="mid ink" x="1380" y="376">next training job starts here</text></g>
-      <line x1="0" y1="420" x2="1696" y2="420"/>
-    </svg>
-    <div class="lab" style="left:0;top:446px">operations</div>
-    <div class="code" style="left:0;top:486px">#1  training  v1   <span class="c">activated</span>
-#2  training  v2   <span class="c">activated</span></div>
-    <div class="code fade" data-at="1+" style="left:0;top:564px">#3  training  v3   <span class="k">not activated</span></div>
-    <div class="code fade" data-at="2+" style="left:0;top:603px">#4  training  v4   <span class="c">activated</span></div>
-    <div class="code fade" data-at="3" style="left:0;top:642px">#5  <span class="k">restore</span>   v2</div>
-    <div class="only txt" data-at="0" style="left:760px;top:486px;width:936px">Each training job adds one artifact and one operation record.</div>
-    <div class="only txt" data-at="1" style="left:760px;top:486px;width:936px">A rejected candidate is stored but not served. By default, the next job starts from the latest checkpoint.</div>
-    <div class="only txt" data-at="2" style="left:760px;top:486px;width:936px">An accepted candidate becomes the served version. Artifacts can be stored in Git LFS, S3 or Hugging Face.</div>
-    <div class="only" data-at="3" style="left:760px;top:486px;width:936px"><p class="txt">A restore is recorded as a new operation. The history is append-only.</p>
-      <div class="code rule sm" style="margin-top:20px">GET  /reef/scenarios/{scenario}/operations
-POST /reef/scenarios/{scenario}/restore</div></div>
+    <p class="lab" style="left:0;top:0;color:var(--muted)">serve.yaml</p>
+    <div class="codeb" style="left:0;top:40px;width:800px;font-size:22px">recipe:
+  implementation: <span class="k">recipes.sdft.recipe:SDFTRecipe</span>
+  samples:
+    max-teacher-tokens: 2048
+  jobs:
+    job-samples: ${training.config.global_batch_size}
+  algorithm:
+    divergence: forward</div>
+    <div class="term" style="left:0;top:356px;width:800px;font-size:22px"><span class="c">$</span> reef serve -c recipes/sdft/examples/quickstart/serve.yaml</div>
+    <p class="txt" style="left:0;top:448px;width:800px;font-size:26px">Each section of the file configures the class of the same name. <span style="font-family:var(--mono);font-size:23px">reef serve</span> starts the engine and the services.</p>
+    <p class="lab" style="left:864px;top:0;color:var(--muted)">client.py</p>
+    <div class="codeb" style="left:864px;top:40px;width:800px;font-size:22px"><span class="c"># 1. the served model answers on its own</span>
+_, receipt = ask(f"What is {left} + {right}?")
+<span class="c"># 2. the report gives the demonstration for that call</span>
+demonstrate(receipt, f"Answer: {left + right}")
+<span class="c"># 3. Reef trains one step and serves the new version</span>
+while (commit := new_version(n)) is None:
+    time.sleep(10)</div>
+    <div class="term" style="left:864px;top:330px;width:800px;font-size:22px">step 1: commit 2,  loss <span class="k">1.219</span>
+step 2: commit 5,  loss 0.317
+step 3: commit 8,  loss <span class="g">0.135</span></div>
+    <p class="txt" style="left:864px;top:480px;width:800px;font-size:26px">Qwen2.5-1.5B on two H100 GPUs: one serves, one trains. A step takes about three and a half minutes.</p>
   </div>
 </section>
-<!-- ================= PART 3 ================= -->
-<section class="slide tinted" id="use" data-part="Experiments">
-  <p class="eyebrow abs" style="left:128px;top:400px">Part 4 &middot; Experiments</p>
-  <h2 class="abs" style="left:128px;top:458px;width:1664px;font-size:60px;line-height:1.12">Do agents improve when existing methods run on Reef?</h2>
-  <p class="txt abs" style="left:128px;top:590px;font-size:32px">Twelve published methods are implemented as recipes. We show recorded runs of four.</p>
+
+<section class="slide" id="sdft" data-part="Recipes">
+  <h2>SDFT on Reef: learning a second skill with less forgetting than SFT</h2>
+  <div class="fig">
+    <div class="shot flat" style="left:0;top:0;width:1150px;height:420px"><img src="assets/sdft.png" alt="Tool Use and Science Q&amp;A accuracy against gradient steps for SDFT and SFT" style="object-fit:contain"></div>
+    <p class="src" style="left:0;top:442px">Setup: Qwen2.5-7B-Instruct, trained on Tool Use and then on Science Q&amp;A; one run per method</p>
+    <p class="txt" style="left:0;top:540px;width:1500px;font-size:30px">After training on Science Q&amp;A, Tool Use accuracy drops by 6 points with SDFT and by 14 points with SFT.</p>
+    <div class="stat" style="left:1190px;top:10px;width:474px"><p class="n t">67 &rarr; 61</p><p>SDFT: Tool Use accuracy (%) before and after training on Science Q&amp;A</p></div>
+    <div class="rule" style="left:1190px;top:250px;width:474px"></div>
+    <div class="stat" style="left:1190px;top:284px;width:474px"><p class="n a">70 &rarr; 56</p><p>SFT: Tool Use accuracy (%) before and after training on Science Q&amp;A</p></div>
+  </div>
+</section>
+<!-- ================= PART 4: RECIPES ON REEF ================= -->
+
+<section class="slide tinted" id="use" data-part="Results">
+  <p class="eyebrow abs" style="left:128px;top:400px">Part 4 &middot; Recipes on Reef</p>
+  <h2 class="abs" style="left:128px;top:458px;width:1664px;font-size:60px;line-height:1.12">Recipes built on Reef, and their results</h2>
+  <p class="txt abs" style="left:128px;top:560px;font-size:32px">Published methods as recipes, and two of our own: Guidance-TTT and continual environments.</p>
 </section>
 
-<section class="slide" id="once" data-part="Experiments">
+<section class="slide" id="recipes" data-part="Results">
+  <h2>Published self-improving methods run on Reef as recipes</h2>
+  <div class="fig">
+    <div class="card " style="left:0px;top:0px;width:808px;height:220px"><h3 style="font-size:36px">Model weights</h3><div class="tags" style="margin-top:22px;gap:12px"><span class="tag" style="font-size:26px;padding:11px 16px">SFT</span><span class="tag" style="font-size:26px;padding:11px 16px">SAO</span><span class="tag" style="font-size:26px;padding:11px 16px">SDFT</span><span class="tag" style="font-size:26px;padding:11px 16px">SDPO</span><span class="tag" style="font-size:26px;padding:11px 16px">OPD</span></div></div>
+    <div class="card ac" style="left:856px;top:0px;width:808px;height:220px"><h3 style="font-size:36px">Agent harness and memory</h3><div class="tags" style="margin-top:22px;gap:12px"><span class="tag" style="font-size:26px;padding:11px 16px">GEPA</span><span class="tag" style="font-size:26px;padding:11px 16px">Meta-Harness</span><span class="tag" style="font-size:26px;padding:11px 16px">ACE</span><span class="tag" style="font-size:26px;padding:11px 16px">ReasoningBank</span></div></div>
+    <div class="card " style="left:0px;top:252px;width:808px;height:220px"><h3 style="font-size:36px">Personalized agents</h3><div class="tags" style="margin-top:22px;gap:12px"><span class="tag" style="font-size:26px;padding:11px 16px">OpenClaw-RL</span></div></div>
+    <div class="card te" style="left:856px;top:252px;width:808px;height:220px"><h3 style="font-size:36px">Discovery at test time</h3><div class="tags" style="margin-top:22px;gap:12px"><span class="tag" style="font-size:26px;padding:11px 16px">TTT-Discover</span><span class="tag" style="font-size:26px;padding:11px 16px">Guidance-TTT</span></div></div>
+    <div class="card " style="left:0px;top:504px;width:1664px;height:220px"><h3 style="font-size:36px">Generated tasks and environments (beta)</h3><div class="tags" style="margin-top:22px;gap:12px"><span class="tag" style="font-size:26px;padding:11px 16px">SPADE</span><span class="tag" style="font-size:26px;padding:11px 16px">AutoEnvScaling</span><span class="tag" style="font-size:26px;padding:11px 16px">Continual environments</span></div></div>
+  </div>
+</section>
+
+<section class="slide" id="once" data-part="Results">
   <h2>OpenClaw-RL on Reef: the agent adapts to one user&rsquo;s preference within 14 sessions</h2>
   <div class="fig">
     <div class="shot" style="left:0;top:0;width:762px;height:700px"><img src="assets/openclawrl-demo.gif" alt="A replay of a recorded run: in session 1 the user rejects a formatted answer; by session 16 the first reply passes"></div>
@@ -723,30 +642,7 @@ POST /reef/scenarios/{scenario}/restore</div></div>
   </div>
 </section>
 
-<section class="slide" id="recipes" data-part="Experiments">
-  <h2>Reef currently implements 12 self-improving methods as recipes</h2>
-  <div class="fig">
-    <div class="shot" style="left:0;top:0;width:940px;height:690px"><img src="assets/docs-recipes.png" alt="The recipe guide in the Reef documentation: a table of goals and the methods that fit them"></div>
-    <div class="shot cut pop" style="left:1010px;top:14px;width:640px;height:172px;--r:1.2deg;--d:.1s"><img src="assets/paper-sdpo.png" alt="arXiv: Reinforcement Learning via Self-Distillation"></div>
-    <div class="shot cut pop" style="left:1030px;top:226px;width:640px;height:172px;--r:-1deg;--d:.25s"><img src="assets/paper-rb.png" alt="arXiv: ReasoningBank: Scaling Agent Self-Evolving with Reasoning Memory"></div>
-    <div class="shot cut pop" style="left:1004px;top:438px;width:640px;height:172px;--r:.8deg;--d:.4s"><img src="assets/paper-tttd.png" alt="arXiv: Learning to Discover at Test Time"></div>
-    
-  </div>
-</section>
-
-<section class="slide" id="sdft" data-part="Experiments">
-  <h2>SDFT on Reef: learning a second skill with less forgetting than SFT</h2>
-  <div class="fig">
-    <div class="shot flat" style="left:0;top:0;width:1150px;height:420px"><img src="assets/sdft.png" alt="Tool Use and Science Q&amp;A accuracy against gradient steps for SDFT and SFT" style="object-fit:contain"></div>
-    <p class="src" style="left:0;top:442px">Setup: Qwen2.5-7B-Instruct, trained on Tool Use and then on Science Q&amp;A; one run per method</p>
-    <p class="txt" style="left:0;top:540px;width:1500px;font-size:30px">After training on Science Q&amp;A, Tool Use accuracy drops by 6 points with SDFT and by 14 points with SFT.</p>
-    <div class="stat" style="left:1190px;top:10px;width:474px"><p class="n t">67 &rarr; 61</p><p>SDFT: Tool Use accuracy (%) before and after training on Science Q&amp;A</p></div>
-    <div class="rule" style="left:1190px;top:250px;width:474px"></div>
-    <div class="stat" style="left:1190px;top:284px;width:474px"><p class="n a">70 &rarr; 56</p><p>SFT: Tool Use accuracy (%) before and after training on Science Q&amp;A</p></div>
-  </div>
-</section>
-
-<section class="slide" id="sdpo" data-part="Experiments">
+<section class="slide" id="sdpo" data-part="Results">
   <h2>SDPO on Reef: test accuracy on SciKnowEval Chemistry improves from 41.2% to 74.4%</h2>
   <div class="fig">
     <div class="shot flat" style="left:0;top:0;width:1070px;height:612px"><img src="assets/sdpo.png" alt="Test avg@8 against optimizer steps for SDPO on SciKnowEval Chemistry" style="object-fit:contain"></div>
@@ -757,18 +653,65 @@ POST /reef/scenarios/{scenario}/restore</div></div>
   </div>
 </section>
 
-<section class="slide" id="tttd" data-part="Experiments">
-  <h2>TTT-Discover on Reef: test-time training on circle packing and Erd&#337;s minimum overlap</h2>
+<section class="slide" id="gttt-what" data-part="Results">
+  <h2>Guidance-TTT trains a small guidance model at test time and keeps a strong executor frozen</h2>
   <div class="fig">
-    <div class="shot flat" style="left:0;top:0;width:1120px;height:560px"><img src="assets/tttd-packing.png" alt="Verified circle-packing configurations for 26 and 32 circles" style="object-fit:contain"></div>
-    <p class="src" style="left:0;top:584px">Setup: Qwen3-8B with LoRA; one run per problem</p>
-    <div class="stat" style="left:1190px;top:20px;width:474px"><p class="n t">2.63598</p><p>circle packing (n = 26): certified sum of radii</p></div>
-    <div class="rule" style="left:1190px;top:232px;width:474px"></div>
-    <div class="stat" style="left:1190px;top:266px;width:474px"><p class="n">0.38094</p><p>Erd&#337;s minimum overlap: certified upper bound after 25 steps (TTT-Discover paper: 0.38093)</p></div>
+    <div class="shot flat" style="left:0;top:0;width:1130px;height:560px;padding:14px"><img src="assets/about-guidance-ttt.png" alt="TTT-Discover trains a large model on plan and code. Guidance-TTT trains a small model on the plan only, and a frozen executor writes the code." style="object-fit:contain;object-position:center"></div>
+    <p class="src" style="left:0;top:574px;width:1130px">Figure: Jiang, Qu et al., &ldquo;Evolving in Thought Space: Training a Small Model at Test Time Unlocks Better Discoveries&rdquo;, 2026</p>
+    <div style="left:1180px;top:6px;width:484px"><p class="sh" style="font-size:34px">TTT-Discover</p><p class="txt" style="margin-top:8px;font-size:26px">trains the model that writes the whole solution</p></div>
+    <div class="rule" style="left:1180px;top:176px;width:484px"></div>
+    <div style="left:1180px;top:206px;width:484px"><p class="sh" style="font-size:34px;color:var(--accent)">Guidance-TTT</p><p class="txt" style="margin-top:8px;font-size:26px">trains only the model that proposes the change: Qwen3-8B or 14B</p><p class="txt" style="margin-top:14px;font-size:26px">GLM-5.2, frozen, writes the program</p></div>
+    <p class="txt" style="left:0;top:650px;width:1664px;font-size:30px">Test-time learning goes to short strategic decisions; the implementation stays with a much stronger model.</p>
   </div>
 </section>
 
-<section class="slide" id="rea" data-part="Experiments">
+<section class="slide" id="gttt-reef" data-part="Results">
+  <h2>On Reef, Guidance-TTT reuses the TTT-Discover recipe; only the guidance call is reported and trained</h2>
+  <div class="fig">
+    <div class="card " style="left:0px;top:20px;width:380px;height:200px;padding:18px 24px"><h3 style="font-size:34px">Search harness</h3><p style="font-size:25px">selects a parent solution from the archive</p></div>
+    <div class="card ac" style="left:428px;top:20px;width:380px;height:200px;padding:18px 24px"><h3 style="font-size:34px">Guidance model</h3><p style="font-size:25px">served by Reef; proposes one change to the parent</p></div>
+    <div class="card " style="left:856px;top:20px;width:380px;height:200px;padding:18px 24px"><h3 style="font-size:34px">Frozen executor</h3><p style="font-size:25px">writes the full program with that change</p></div>
+    <div class="card " style="left:1284px;top:20px;width:380px;height:200px;padding:18px 24px"><h3 style="font-size:34px">Judge</h3><p style="font-size:25px">the task&rsquo;s evaluator scores the program</p></div>
+    <div class="card te" style="left:1284px;top:370px;width:380px;height:230px;padding:18px 24px"><h3 style="font-size:34px">Report</h3>
+      <div class="codeb" style="margin-top:14px;font-size:21px;padding:12px 16px">references:
+  guidance receipt
+score: reward</div></div>
+    <div class="card ac" style="left:428px;top:370px;width:808px;height:230px;padding:18px 24px"><h3 style="font-size:34px">Reef: the TTT-Discover recipe</h3>
+      <p style="font-size:25px">trains a rank-32 LoRA of the guidance model on groups of rollouts</p>
+      <div class="tags" style="margin-top:18px"><span class="tag">adaptive entropic advantages</span><span class="tag">KL to the frozen base</span></div></div>
+    <svg class="wire" viewBox="0 0 1664 744">
+      <path d="M384 120H422" marker-end="url(#ah)"/><path d="M812 120H850" marker-end="url(#ah)"/><path d="M1240 120H1278" marker-end="url(#ah)"/>
+      <path d="M1474 224V364" marker-end="url(#ah)"/><path d="M1278 485H1242" marker-end="url(#ah)"/>
+      <path class="sa" d="M618 364V226" marker-end="url(#ahA)"/><text class="s acc" x="638" y="304">new version of the guidance model</text>
+    </svg>
+    <p class="txt" style="left:0;top:660px;width:1664px;font-size:30px">Search budget in the paper: 30 updates, each with 8 groups of 16 rollouts.</p>
+  </div>
+</section>
+
+<section class="slide" id="gttt-result" data-part="Results">
+  <h2>Guidance-TTT outperforms prior discovery methods on four tasks</h2>
+  <div class="fig">
+    <div class="shot flat" style="left:0;top:0;width:1040px;height:724px;padding:10px"><img src="assets/gttt-trajectories.png" alt="Best solution against guidance updates on Polyomino Packing, TriMul GPU Kernel, Lasso Path and AHC058" style="object-fit:contain;object-position:center"></div>
+    <div style="left:1100px;top:0px;width:564px"><p class="lab" style="color:var(--muted)">Polyomino packing, score &uarr;</p><p style="margin-top:4px;font:600 56px/1.05 var(--serif);letter-spacing:-1px;color:var(--teal)">91.89</p><p class="cap" style="margin-top:4px;font-size:22px">prior best 84.2 (CORAL, Opus 4.6)</p></div>
+    <div style="left:1100px;top:168px;width:564px"><p class="lab" style="color:var(--muted)">Lasso path, 1/ms &uarr;</p><p style="margin-top:4px;font:600 56px/1.05 var(--serif);letter-spacing:-1px;color:var(--teal)">0.1739</p><p class="cap" style="margin-top:4px;font-size:22px">prior best 0.1402 (OpenEvolve)</p></div>
+    <div style="left:1100px;top:336px;width:564px"><p class="lab" style="color:var(--muted)">AHC058, AtCoder score &uarr;</p><p style="margin-top:4px;font:600 56px/1.05 var(--serif);letter-spacing:-1px;color:var(--teal)">850.08M</p><p class="cap" style="margin-top:4px;font-size:22px">prior best 849.33M (SimpleTES)</p></div>
+    <div style="left:1100px;top:504px;width:564px"><p class="lab" style="color:var(--muted)">TriMul GPU kernel, latency &darr;</p><p style="margin-top:4px;font:600 56px/1.05 var(--serif);letter-spacing:-1px;color:var(--teal)">1,129 &micro;s</p><p class="cap" style="margin-top:4px;font-size:22px">prior best 1,131 &micro;s (K-Search)<br>leaderboard rank 1: 1,128 &micro;s</p></div>
+    <p class="src" style="left:1100px;top:696px;width:564px">Results from the paper. Baselines use different models and budgets.</p>
+  </div>
+</section>
+
+<section class="slide" id="cenv" data-part="Results">
+  <h2>Continual environments: RL on tasks built from the failed sessions of live traffic</h2>
+  <div class="fig">
+    <div class="card " style="left:0px;top:0px;width:300px;height:176px;padding:16px 20px"><h3 style="font-size:30px">Live traffic</h3><p style="font-size:22px;line-height:1.35">sessions of the served policy, each scored by a judge</p></div><div class="card " style="left:341px;top:0px;width:300px;height:176px;padding:16px 20px"><h3 style="font-size:30px">Failed sessions</h3><p style="font-size:22px;line-height:1.35">score at most 0.5, in windows of 64</p></div><div class="card ac" style="left:682px;top:0px;width:300px;height:176px;padding:16px 20px"><h3 style="font-size:30px">Task generation</h3><p style="font-size:22px;line-height:1.35">builds and reviews Harbor tasks from the failures</p></div><div class="card ac" style="left:1023px;top:0px;width:300px;height:176px;padding:16px 20px"><h3 style="font-size:30px">RL on the tasks</h3><p style="font-size:22px;line-height:1.35">rollouts with the tasks&rsquo; verifier rewards</p></div><div class="card te" style="left:1364px;top:0px;width:300px;height:176px;padding:16px 20px"><h3 style="font-size:30px">New version</h3><p style="font-size:22px;line-height:1.35">serves the next window of traffic</p></div>
+    <svg class="wire" viewBox="0 0 1664 744"><path d="M304 88H335" marker-end="url(#ah)"/><path d="M645 88H676" marker-end="url(#ah)"/><path d="M986 88H1017" marker-end="url(#ah)"/><path d="M1327 88H1358" marker-end="url(#ah)"/><path class="st" d="M1514 180V226H150V186" marker-end="url(#ahT)"/><line class="sl" x1="110" y1="690" x2="808" y2="690"/><line class="sl" x1="110" y1="670.6" x2="808" y2="670.6"/><text class="end" x="98" y="677.6">0.25</text><line class="sl" x1="110" y1="573.3" x2="808" y2="573.3"/><text class="end" x="98" y="580.3">0.30</text><line class="sl" x1="110" y1="476.1" x2="808" y2="476.1"/><text class="end" x="98" y="483.1">0.35</text><line class="sl" x1="110" y1="378.9" x2="808" y2="378.9"/><text class="end" x="98" y="385.9">0.40</text><line class="sm dash" x1="110" y1="518.9" x2="808" y2="518.9"/><line class="sm" x1="150" y1="649.2" x2="150" y2="382.8" style="stroke-width:3"/><line class="sm" x1="302" y1="664.7" x2="302" y2="394.4" style="stroke-width:3"/><line class="sm" x1="454" y1="653.1" x2="454" y2="386.7" style="stroke-width:3"/><line class="sm" x1="606" y1="625.8" x2="606" y2="353.6" style="stroke-width:3"/><line class="sm" x1="758" y1="616.1" x2="758" y2="347.8" style="stroke-width:3"/><path class="st w3" d="M150 518.9 L302 532.5 L454 522.8 L606 491.7 L758 485.8"/><circle class="ft" cx="150" cy="518.9" r="8"/><text class="mid" x="150" y="722">0</text><circle class="ft" cx="302" cy="532.5" r="8"/><text class="mid" x="302" y="722">2</text><circle class="ft" cx="454" cy="522.8" r="8"/><text class="mid" x="454" y="722">4</text><circle class="ft" cx="606" cy="491.7" r="8"/><text class="mid" x="606" y="722">6</text><circle class="ft" cx="758" cy="485.8" r="8"/><text class="mid" x="758" y="722">8</text><text class="s mid" x="454" y="760" style="font-size:22px">training step</text><text class="s" x="110" y="318" style="font-size:22px">held-out avg@5, with 95% intervals</text></svg>
+    <div class="stat" style="left:900px;top:300px;width:764px"><p class="n t">0.328 &rarr; 0.345</p><p>TerminalWorld held-out tasks, avg@5: the base model and the model after 8 training steps</p></div>
+    <p class="txt" style="left:900px;top:520px;width:764px;font-size:26px">Paired difference +0.017, 95% interval [&minus;0.016, +0.049]: not significant yet. The run is in progress.</p>
+    <p class="src" style="left:900px;top:660px;width:764px">Qwen3.5-9B, full-parameter RL on Reef; each step trains on 16 generated tasks with 8 rollouts each; 109 held-out tasks</p>
+  </div>
+</section>
+
+<section class="slide" id="rea" data-part="Results">
   <h2>Case study: an MCP server built by REA vs. computer use on a FreeCAD task</h2>
   <p class="lede">REA builds the MCP server from FreeCAD&rsquo;s binaries. Reef can then optimize the agent that uses it.</p>
   <div class="fig" style="top:300px;height:676px">
@@ -780,7 +723,7 @@ POST /reef/scenarios/{scenario}/restore</div></div>
   </div>
 </section>
 
-<section class="slide" id="open" data-part="Experiments">
+<section class="slide" id="open" data-part="Results">
   <h2>Reef is open source (Apache-2.0), released in August 2026</h2>
   <div class="fig">
     <div class="shot" style="left:0;top:0;width:900px;height:514px"><img src="assets/github.png" alt="The Reef repository on GitHub"></div>
@@ -792,7 +735,7 @@ POST /reef/scenarios/{scenario}/restore</div></div>
   </div>
 </section>
 
-<section class="slide" id="thanks" data-part="Experiments">
+<section class="slide" id="thanks" data-part="Results">
   <h2>Thank you</h2>
   <div class="fig">
     <img src="assets/qr-github.png" alt="QR code: github.com/Human-Agent-Society/reef" style="left:0;top:60px;width:300px;height:300px;image-rendering:pixelated">
