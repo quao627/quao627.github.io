@@ -436,6 +436,53 @@ x-reef-scenario: support-bot
   </div>
 </section>
 
+<section class="slide" id="harness-tree" data-part="Reef">
+  <h2>A harness is a tree of files, so Reef can version it, edit it and render it for any agent</h2>
+  <div class="fig">
+    <div class="card" style="left:0;top:0;width:500px;height:500px"><h3>Harness tree</h3>
+      <div class="codeb" style="margin-top:18px;font-size:27px;line-height:1.5;background:none;padding:0">harness/
+├─ <span class="k">rules.md</span>
+├─ skills/
+│   └─ run-tests/<span class="k">SKILL.md</span>
+├─ commands/
+├─ extensions/
+└─ config/</div></div>
+    <div class="card ac" style="left:590px;top:120px;width:500px;height:260px;border-style:dashed;border-top-style:solid"><h3>Adapter</h3>
+      <p>renders the tree in one agent&rsquo;s own layout</p>
+      <div class="tags" style="margin-top:18px"><span class="tag">install</span><span class="tag">files</span><span class="tag">model</span><span class="tag">sessions</span></div></div>
+    <div class="card plain" style="left:1180px;top:0px;width:484px;height:84px;padding:18px 24px;display:flex;align-items:center"><h3 style="font-size:32px">Claude Code</h3></div>
+    <div class="card plain" style="left:1180px;top:104px;width:484px;height:84px;padding:18px 24px;display:flex;align-items:center"><h3 style="font-size:32px">Codex</h3></div>
+    <div class="card plain" style="left:1180px;top:208px;width:484px;height:84px;padding:18px 24px;display:flex;align-items:center"><h3 style="font-size:32px">OpenCode</h3></div>
+    <div class="card plain" style="left:1180px;top:312px;width:484px;height:84px;padding:18px 24px;display:flex;align-items:center"><h3 style="font-size:32px">pi</h3></div>
+    <div class="card plain" style="left:1180px;top:416px;width:484px;height:84px;padding:18px 24px;display:flex;align-items:center"><h3 style="font-size:32px">your own agent</h3></div>
+    <svg class="wire" viewBox="0 0 1664 744"><path d="M506 250H584" marker-end="url(#ah)"/>
+      <path class="sa" d="M1096 250H1130V42H1174" marker-end="url(#ahA)"/><path class="sa" d="M1130 146H1174" marker-end="url(#ahA)"/><path class="sa" d="M1130 250H1174" marker-end="url(#ahA)"/><path class="sa" d="M1130 250V354H1174" marker-end="url(#ahA)"/><path class="sa" d="M1130 354V458H1174" marker-end="url(#ahA)"/></svg>
+    <div style="left:0px;top:560px;width:500px"><p style="font:600 34px/1.2 var(--serif);color:var(--accent)">Versioned</p><p class="txt" style="margin-top:8px;font-size:26px">Every tree is a Git snapshot.</p></div>
+    <div style="left:582px;top:560px;width:500px"><p style="font:600 34px/1.2 var(--serif);color:var(--accent)">Editable</p><p class="txt" style="margin-top:8px;font-size:26px">A method improves it by editing files.</p></div>
+    <div style="left:1164px;top:560px;width:500px"><p style="font:600 34px/1.2 var(--serif);color:var(--accent)">Pluggable</p><p class="txt" style="margin-top:8px;font-size:26px">One adapter for each agent.</p></div>
+  </div>
+</section>
+
+<section class="slide" id="harness-train" data-part="Reef">
+  <h2>One harness training step: a method edits the tree, and evaluation decides whether it serves</h2>
+  <div class="fig">
+    <div class="card " style="left:0px;top:0;width:300px;height:190px;padding:18px 22px"><h3 style="font-size:32px">Traces</h3><p style="font-size:24px">scored runs of the served tree</p></div>
+    <div class="card ac" style="left:341px;top:0;width:300px;height:190px;padding:18px 22px"><h3 style="font-size:32px">Method</h3><p style="font-size:24px">edits the tree in a workspace</p></div>
+    <div class="card " style="left:682px;top:0;width:300px;height:190px;padding:18px 22px"><h3 style="font-size:32px">Check</h3><p style="font-size:24px">the tree is valid for the agent</p></div>
+    <div class="card ac" style="left:1023px;top:0;width:300px;height:190px;padding:18px 22px"><h3 style="font-size:32px">Evaluation</h3><p style="font-size:24px">runs the candidate tree on tasks</p></div>
+    <div class="card te" style="left:1364px;top:0;width:300px;height:190px;padding:18px 22px"><h3 style="font-size:32px">New version</h3><p style="font-size:24px">a snapshot that the agents sync</p></div>
+    <svg class="wire" viewBox="0 0 1664 744"><path d="M304 95H335" marker-end="url(#ah)"/><path d="M645 95H676" marker-end="url(#ah)"/><path d="M986 95H1017" marker-end="url(#ah)"/><path d="M1327 95H1358" marker-end="url(#ah)"/><path class="st" d="M1514 194V236H150V200" marker-end="url(#ahT)"/></svg>
+    <div class="codeb" style="left:0;top:290px;width:780px;font-size:24px"><span class="c">  rules.md</span>
+<span class="g">+ Check the units before you answer.</span>
+<span class="c">  skills/</span>
+<span class="g">+   unit-check/SKILL.md</span></div>
+    <p class="cap" style="left:0;top:480px;width:780px;font-size:24px">a candidate tree is a diff of the served tree</p>
+    <div style="left:860px;top:290px;width:804px"><p class="lab" style="color:var(--muted)">Methods that run as the trainer</p>
+      <div class="tags" style="margin-top:16px;gap:12px"><span class="tag" style="font-size:26px;padding:11px 16px">GEPA</span><span class="tag" style="font-size:26px;padding:11px 16px">Meta-Harness</span><span class="tag" style="font-size:26px;padding:11px 16px">ACE</span><span class="tag" style="font-size:26px;padding:11px 16px">ReasoningBank</span></div>
+      <p class="txt" style="margin-top:26px;font-size:28px">They rewrite rules, skills, memory or the whole tree. The loop around them is the same.</p></div>
+  </div>
+</section>
+
 <section class="slide" id="services" data-part="Reef">
   <h2>Reef runs as seven services; the control service assigns work through queues in a shared store</h2>
   <div class="fig">
@@ -484,52 +531,41 @@ result    state: finished, metrics</div>
   <p class="txt abs" style="left:128px;top:560px;font-size:32px">A recipe is a Python package that says how Reef trains from an agent&rsquo;s runs.</p>
 </section>
 
-<section class="slide" id="recipe-classes" data-part="Recipes">
-  <h2>A recipe names one class for each service; Reef runs the loop and calls each class at its step</h2>
-  <div class="fig">
-    <div style="left:0px;top:0;width:218px;height:76px;border-radius:6px;padding:10px 14px;border:1px solid var(--line);background:var(--codebg)"><p style="font:600 20px/1.2 var(--sans);color:var(--ink)">1 &middot; inference</p><p style="margin-top:6px"><span style="font:400 20px/1.2 var(--sans);color:var(--muted)">stores the call</span></p></div>
-    <div style="left:241px;top:0;width:218px;height:76px;border-radius:6px;padding:10px 14px;border:2px solid var(--accent);background:var(--card)"><p style="font:600 20px/1.2 var(--sans);color:var(--ink)">2 &middot; control</p><p style="margin-top:6px"><span style="font:600 21px/1.2 var(--mono);color:var(--accent)">report</span></p></div>
-    <div style="left:482px;top:0;width:218px;height:76px;border-radius:6px;padding:10px 14px;border:2px solid var(--accent);background:var(--card)"><p style="font:600 20px/1.2 var(--sans);color:var(--ink)">3 &middot; samples</p><p style="margin-top:6px"><span style="font:600 21px/1.2 var(--mono);color:var(--accent)">samples</span></p></div>
-    <div style="left:723px;top:0;width:218px;height:76px;border-radius:6px;padding:10px 14px;border:2px solid var(--accent);background:var(--card)"><p style="font:600 20px/1.2 var(--sans);color:var(--ink)">4 &middot; control</p><p style="margin-top:6px"><span style="font:600 21px/1.2 var(--mono);color:var(--accent)">jobs</span></p></div>
-    <div style="left:964px;top:0;width:218px;height:76px;border-radius:6px;padding:10px 14px;border:2px solid var(--accent);background:var(--card)"><p style="font:600 20px/1.2 var(--sans);color:var(--ink)">5 &middot; training</p><p style="margin-top:6px"><span style="font:600 21px/1.2 var(--mono);color:var(--accent)">algorithm</span></p></div>
-    <div style="left:1205px;top:0;width:218px;height:76px;border-radius:6px;padding:10px 14px;border:1px solid var(--line);background:var(--codebg)"><p style="font:600 20px/1.2 var(--sans);color:var(--ink)">6 &middot; control</p><p style="margin-top:6px"><span style="font:400 20px/1.2 var(--sans);color:var(--muted)">commits a version</span></p></div>
-    <div style="left:1446px;top:0;width:218px;height:76px;border-radius:6px;padding:10px 14px;border:1px solid var(--line);background:var(--codebg)"><p style="font:600 20px/1.2 var(--sans);color:var(--ink)">7 &middot; inference</p><p style="margin-top:6px"><span style="font:400 20px/1.2 var(--sans);color:var(--muted)">serves it</span></p></div>
-    <svg class="wire" viewBox="0 0 1664 744"><path d="M221 38H237" marker-end="url(#ah)"/><path d="M462 38H478" marker-end="url(#ah)"/><path d="M703 38H719" marker-end="url(#ah)"/><path d="M944 38H960" marker-end="url(#ah)"/><path d="M1185 38H1201" marker-end="url(#ah)"/><path d="M1426 38H1442" marker-end="url(#ah)"/></svg>
-    <div class="card ac" style="left:0px;top:112px;width:392px;height:286px;padding:16px 20px"><p class="lab a">2 &middot; control</p><h3 style="margin-top:8px;font:600 40px/1.1 var(--mono);letter-spacing:-1px">report</h3><div class="codeb" style="margin-top:16px;font-size:17px;padding:12px 14px">class RunReport(ReportBase):
-    score: float</div><p style="margin-top:14px;font-size:24px">what a report holds</p></div>
-    <div class="card ac" style="left:424px;top:112px;width:392px;height:286px;padding:16px 20px"><p class="lab a">3 &middot; samples</p><h3 style="margin-top:8px;font:600 40px/1.1 var(--mono);letter-spacing:-1px">samples</h3><div class="codeb" style="margin-top:16px;font-size:17px;padding:12px 14px">make_sample(context)
-  &rarr; Sample | SkippedReport</div><p style="margin-top:14px;font-size:24px">what a report becomes</p></div>
-    <div class="card ac" style="left:848px;top:112px;width:392px;height:286px;padding:16px 20px"><p class="lab a">4 &middot; control</p><h3 style="margin-top:8px;font:600 40px/1.1 var(--mono);letter-spacing:-1px">jobs</h3><div class="codeb" style="margin-top:16px;font-size:17px;padding:12px 14px">make_job_data(samples, data_id)
-  &rarr; JobData</div><p style="margin-top:14px;font-size:24px">the data of one job</p></div>
-    <div class="card ac" style="left:1272px;top:112px;width:392px;height:286px;padding:16px 20px"><p class="lab a">5 &middot; training</p><h3 style="margin-top:8px;font:600 40px/1.1 var(--mono);letter-spacing:-1px">algorithm</h3><div class="codeb" style="margin-top:16px;font-size:17px;padding:12px 14px">prepare_job(data, state)
-  &rarr; TrainingSignal; the loss</div><p style="margin-top:14px;font-size:24px">how a job trains</p></div>
-    <div class="codeb" style="left:0;top:436px;width:820px;font-size:24px"><span class="c"># recipes/minimal/recipe.py</span>
-class MinimalRecipe(WeightTrainingRecipe):
-    report    = <span class="k">RunReport</span>        <span class="c"># control</span>
-    samples   = <span class="k">PassedRuns</span>       <span class="c"># samples</span>
-    jobs      = <span class="k">DistillJobData</span>   <span class="c"># control</span>
-    algorithm = <span class="k">"sft"</span>            <span class="c"># training</span></div>
-    <p class="txt" style="left:880px;top:450px;width:784px;font-size:30px">The recipe holds the method. The deployment chooses where it runs.</p>
-  </div>
-</section>
-
-<section class="slide" id="sdft-map" data-part="Recipes">
-  <h2>Example: SDFT. Each idea of the method becomes one class of the recipe</h2>
+<section class="slide" id="sdft-idea" data-part="Recipes">
+  <h2>The example: SDFT, where the model with a demonstration teaches the model without it</h2>
   <div class="fig">
     <div style="left:0;top:10px;width:780px;display:flex;gap:26px;align-items:flex-start"><p style="font:600 72px/1 var(--serif);color:var(--accent);width:52px;flex:none">1</p><div><p style="font:600 36px/1.2 var(--serif);color:var(--ink)">A demonstration for each answer</p><p class="txt" style="margin-top:8px;font-size:25px">The client reports it after the model answers on its own.</p></div></div>
     <div style="left:0;top:190px;width:780px;display:flex;gap:26px;align-items:flex-start"><p style="font:600 72px/1 var(--serif);color:var(--accent);width:52px;flex:none">2</p><div><p style="font:600 36px/1.2 var(--serif);color:var(--ink)">The model is its own teacher</p><p class="txt" style="margin-top:8px;font-size:25px">The same model reads the request with the demonstration added.</p></div></div>
     <div style="left:0;top:370px;width:780px;display:flex;gap:26px;align-items:flex-start"><p style="font:600 72px/1 var(--serif);color:var(--accent);width:52px;flex:none">3</p><div><p style="font:600 36px/1.2 var(--serif);color:var(--ink)">A KL loss on the student&rsquo;s own answer</p><p class="txt" style="margin-top:8px;font-size:25px">At each token, toward the teacher&rsquo;s distribution.</p></div></div>
     <p style="left:78px;top:520px;width:700px;font:italic 400 38px/1.3 var(--serif);color:var(--ink)">KL( &pi;<sub style="font-size:22px">&theta;</sub>(&middot; | x, d) &#8214; &pi;<sub style="font-size:22px">&theta;</sub>(&middot; | x) )</p>
     <p class="cap" style="left:78px;top:580px;width:700px">x: the request &nbsp;&middot;&nbsp; d: the demonstration</p>
-    <div class="codeb" style="left:860px;top:10px;width:804px;font-size:22px"><span class="c"># recipes/sdft/recipe.py</span>
+    <div class="shot cut" style="left:860px;top:20px;width:804px;height:330px"><img src="assets/paper-sdft.png" alt="arXiv: the SDFT paper, Self-Distillation Fine-Tuning"></div>
+    <p class="src" style="left:860px;top:366px">SDFT, arXiv 2601.19897</p>
+  </div>
+</section>
+
+<section class="slide" id="recipe-classes" data-part="Recipes">
+  <h2>A recipe is five classes, one for each step of the loop. Here: the SDFT recipe</h2>
+  <div class="fig">
+    <div style="left:0px;top:0;width:218px;height:76px;border-radius:6px;padding:10px 14px;border:1px solid var(--line);background:var(--codebg)"><p style="font:600 20px/1.2 var(--sans);color:var(--ink)">1 &middot; inference</p><p style="margin-top:6px"><span style="font:400 20px/1.2 var(--sans);color:var(--muted)">stores the call</span></p></div>
+    <div style="left:241px;top:0;width:218px;height:76px;border-radius:6px;padding:10px 14px;border:2px solid var(--accent);background:var(--card)"><p style="font:600 20px/1.2 var(--sans);color:var(--ink)">2 &middot; control</p><p style="margin-top:6px"><span style="font:600 21px/1.2 var(--mono);color:var(--accent)">report</span></p></div>
+    <div style="left:482px;top:0;width:218px;height:76px;border-radius:6px;padding:10px 14px;border:2px solid var(--accent);background:var(--card)"><p style="font:600 20px/1.2 var(--sans);color:var(--ink)">3 &middot; samples</p><p style="margin-top:6px"><span style="font:600 21px/1.2 var(--mono);color:var(--accent)">samples</span></p></div>
+    <div style="left:723px;top:0;width:218px;height:76px;border-radius:6px;padding:10px 14px;border:2px solid var(--accent);background:var(--card)"><p style="font:600 20px/1.2 var(--sans);color:var(--ink)">4 &middot; control</p><p style="margin-top:6px"><span style="font:600 21px/1.2 var(--mono);color:var(--accent)">jobs</span></p></div>
+    <div style="left:964px;top:0;width:218px;height:76px;border-radius:6px;padding:10px 14px;border:2px solid var(--accent);background:var(--card)"><p style="font:600 20px/1.2 var(--sans);color:var(--ink)">5 &middot; training</p><p style="margin-top:6px"><span style="font:600 21px/1.2 var(--mono);color:var(--accent)">algorithm</span></p></div>
+    <div style="left:1205px;top:0;width:218px;height:76px;border-radius:6px;padding:10px 14px;border:2px solid var(--accent);background:var(--card)"><p style="font:600 20px/1.2 var(--sans);color:var(--ink)">6 &middot; evaluation</p><p style="margin-top:6px"><span style="font:600 21px/1.2 var(--mono);color:var(--accent)">evaluation</span></p></div>
+    <div style="left:1446px;top:0;width:218px;height:76px;border-radius:6px;padding:10px 14px;border:1px solid var(--line);background:var(--codebg)"><p style="font:600 20px/1.2 var(--sans);color:var(--ink)">7 &middot; inference</p><p style="margin-top:6px"><span style="font:400 20px/1.2 var(--sans);color:var(--muted)">serves the version</span></p></div>
+    <svg class="wire" viewBox="0 0 1664 744"><path d="M221 38H237" marker-end="url(#ah)"/><path d="M462 38H478" marker-end="url(#ah)"/><path d="M703 38H719" marker-end="url(#ah)"/><path d="M944 38H960" marker-end="url(#ah)"/><path d="M1185 38H1201" marker-end="url(#ah)"/><path d="M1426 38H1442" marker-end="url(#ah)"/></svg>
+    <div class="card ac" style="left:0px;top:112px;width:312px;height:372px;padding:16px 18px"><h3 style="font:600 36px/1.1 var(--mono);letter-spacing:-1px">report</h3><p style="margin-top:10px;font-size:23px;color:var(--text)">What does a report hold?</p><p style="margin-top:14px;font:400 18px/1.35 var(--mono);color:var(--muted)">ReportBase</p><div style="position:absolute;left:18px;right:18px;bottom:16px;border-top:1px solid var(--line);padding-top:12px"><p style="margin:0;font:600 19px/1.3 var(--mono);color:var(--accent)">TeacherContextReport</p><p style="margin-top:4px;font-size:21px">the demonstration</p></div></div>
+    <div class="card ac" style="left:338px;top:112px;width:312px;height:372px;padding:16px 18px"><h3 style="font:600 36px/1.1 var(--mono);letter-spacing:-1px">samples</h3><p style="margin-top:10px;font-size:23px;color:var(--text)">What does a report become?</p><p style="margin-top:14px;font:400 18px/1.35 var(--mono);color:var(--muted)">ReportSamples<br>make_sample(context)</p><div style="position:absolute;left:18px;right:18px;bottom:16px;border-top:1px solid var(--line);padding-top:12px"><p style="margin:0;font:600 19px/1.3 var(--mono);color:var(--accent)">SDFTSamples</p><p style="margin-top:4px;font-size:21px">adds the teacher&rsquo;s request</p></div></div>
+    <div class="card ac" style="left:676px;top:112px;width:312px;height:372px;padding:16px 18px"><h3 style="font:600 36px/1.1 var(--mono);letter-spacing:-1px">jobs</h3><p style="margin-top:10px;font-size:23px;color:var(--text)">Which samples train together?</p><p style="margin-top:14px;font:400 18px/1.35 var(--mono);color:var(--muted)">Sample2Job<br>make_job_data(samples, &hellip;)</p><div style="position:absolute;left:18px;right:18px;bottom:16px;border-top:1px solid var(--line);padding-top:12px"><p style="margin:0;font:600 19px/1.3 var(--mono);color:var(--accent)">DistillJobData</p><p style="margin-top:4px;font-size:21px">the samples as they come</p></div></div>
+    <div class="card ac" style="left:1014px;top:112px;width:312px;height:372px;padding:16px 18px"><h3 style="font:600 36px/1.1 var(--mono);letter-spacing:-1px">algorithm</h3><p style="margin-top:10px;font-size:23px;color:var(--text)">How does a job train?</p><p style="margin-top:14px;font:400 18px/1.35 var(--mono);color:var(--muted)">Algorithm<br>prepare_job, the loss</p><div style="position:absolute;left:18px;right:18px;bottom:16px;border-top:1px solid var(--line);padding-top:12px"><p style="margin:0;font:600 19px/1.3 var(--mono);color:var(--accent)">SdftAlgorithm</p><p style="margin-top:4px;font-size:21px">the self-teacher and the KL loss</p></div></div>
+    <div class="card ac" style="left:1352px;top:112px;width:312px;height:372px;padding:16px 18px"><h3 style="font:600 36px/1.1 var(--mono);letter-spacing:-1px">evaluation</h3><p style="margin-top:10px;font-size:23px;color:var(--text)">Does Reef accept the new version?</p><p style="margin-top:14px;font:400 18px/1.35 var(--mono);color:var(--muted)">Evaluation<br>accepts(scores)</p><div style="position:absolute;left:18px;right:18px;bottom:16px;border-top:1px solid var(--line);padding-top:12px"><p style="margin:0;font:600 19px/1.3 var(--mono);color:var(--accent)">AlwaysActivate</p><p style="margin-top:4px;font-size:21px">every version serves</p></div></div>
+    <div class="codeb" style="left:0;top:514px;width:900px;font-size:22px"><span class="c"># recipes/sdft/recipe.py</span>
 class SDFTRecipe(WeightTrainingRecipe):
-    name = "sdft"
-    report    = <span class="k">TeacherContextReport</span>   <span class="c"># 1  control</span>
-    samples   = <span class="k">SDFTSamples</span>            <span class="c"># 2  samples</span>
-    jobs      = DistillJobData         <span class="c">#    control</span>
-    algorithm = <span class="k">SdftAlgorithm</span>          <span class="c"># 3  training</span></div>
-    <div class="shot cut" style="left:860px;top:330px;width:804px;height:216px"><img src="assets/paper-sdft.png" alt="arXiv: the SDFT paper, Self-Distillation Fine-Tuning"></div>
-    <p class="src" style="left:860px;top:560px">SDFT, arXiv 2601.19897</p>
+    report, samples = <span class="k">TeacherContextReport</span>, <span class="k">SDFTSamples</span>
+    jobs, algorithm = <span class="k">DistillJobData</span>, <span class="k">SdftAlgorithm</span>
+    evaluation      = <span class="k">AlwaysActivate</span></div>
+    <p class="txt" style="left:960px;top:530px;width:704px;font-size:30px">Each class has one base class. SDFT writes two of them and takes three from Reef.</p>
   </div>
 </section>
 
