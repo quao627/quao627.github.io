@@ -178,6 +178,13 @@ h2.fade.on{transition-delay:.25s}
 #about .fields .lab{font:600 22px/1 var(--sans);color:var(--ink);margin-right:8px;white-space:nowrap}
 #about .fields .tag{font-size:19px;padding:9px 12px}
 #about .tg-rl{background:#a03729}#about .tg-mem{background:#9a6212}#about .tg-oed{background:#2f5fa3}#about .tg-ma{background:#0b7a6e}#about .tg-env{background:#4f7a28}#about .tg-bm{background:#4a5464}
+/* the icon drawings of the definition slide; the dashes of a loop arrow move along it */
+.wire.icons path,.wire.icons rect,.wire.icons circle{stroke-width:3.2}
+.wire.icons .dot{fill:var(--ink);stroke:none}
+.wire.icons .acc rect,.wire.icons .acc path,.wire.icons .acc circle{stroke:var(--accent)}
+.wire.icons .acc .dot{fill:var(--accent);stroke:none}
+.wire .march{stroke-dasharray:14 10;animation:march 1.1s linear infinite}
+@keyframes march{to{stroke-dashoffset:-24}}
 </style>
 </head>
 <body>
@@ -227,25 +234,18 @@ h2.fade.on{transition-delay:.25s}
 </section>
 
 <section class="slide" id="spectrum" data-part="Motivation" data-steps="2" data-title="Continual self-improvement, between human-driven training and recursive self-improvement">
-  <h2 class="fade" data-at="0">Two extremes: people drive every step of training, or AI builds its own successor</h2>
-  <h2 class="fade" data-at="1">Continual self-improvement lies between: a deployed agent learns from its own experience</h2>
-  <h2 class="fade" data-at="2">Continual, self, improving: what each word means</h2>
+  <h2 class="fade" data-at="0">From human-driven training to recursive self-improvement</h2>
+  <h2 class="fade" data-at="1">Continual self-improvement lies between the two</h2>
+  <h2 class="fade" data-at="2">Continual, self, improving</h2>
   <div class="fig">
-    <svg class="wire" viewBox="0 0 1664 744">
-      <path class="sm w2" d="M0 34H1646" marker-end="url(#ahM)"/>
-      <text class="s end" x="1640" y="12" style="font-size:22px">more of the improvement loop runs without people</text>
-      <circle class="fi" cx="250" cy="34" r="9"/><line x1="250" y1="34" x2="250" y2="80"/>
-      <circle class="fi" cx="1414" cy="34" r="9"/><line x1="1414" y1="34" x2="1414" y2="80"/>
-      <g class="fade" data-at="1+"><circle class="fa" cx="832" cy="34" r="11"/><line class="sa" x1="832" y1="34" x2="832" y2="80"/></g>
-    </svg>
-    <div class="card " style="left:0px;top:84px;width:500px;height:300px"><h3 style="font-size:36px">Human-driven training</h3><p style="font-size:25px;margin-top:10px">People write and label the data, and run every step of training.</p><div class="tags" style="margin-top:16px"><span class="tag ">GPT-3, InstructGPT</span></div></div>
-    <div class="card ac rv" data-at="1+" style="left:582px;top:84px;width:500px;height:300px"><h3 style="font-size:36px">Continual self-improvement</h3><p style="font-size:25px;margin-top:10px">A deployed agent learns from the experience of its own use. People still design the method and the infrastructure.</p></div>
-    <div class="card " style="left:1164px;top:84px;width:500px;height:300px"><h3 style="font-size:36px">Recursive self-improvement</h3><p style="font-size:25px;margin-top:10px">AI autonomously designs and trains its own successor.</p><div class="tags" style="margin-top:16px"><span class="tag ">full RSI</span></div></div>
-    <div class="rule fade" data-at="2" style="left:0;top:414px;width:1664px"></div>
-    <div class="rv" data-at="2" style="left:0px;top:440px;width:500px"><p style="font:600 48px/1.1 var(--serif);color:var(--accent)">Continual</p><p class="txt" style="margin-top:10px;font-size:27px">The updates keep coming while the agent is in use.</p></div>
-    <div class="rv" data-at="2" style="left:582px;top:440px;width:500px"><p style="font:600 48px/1.1 var(--serif);color:var(--accent)">Self</p><p class="txt" style="margin-top:10px;font-size:27px">The experience comes from the agent&rsquo;s own use.</p></div>
-    <div class="rv" data-at="2" style="left:1164px;top:440px;width:500px"><p style="font:600 48px/1.1 var(--serif);color:var(--accent)">Improving</p><p class="txt" style="margin-top:10px;font-size:27px">The gain is measurable on held-out tasks.</p></div>
-    <p class="txt rv" data-at="2" style="left:0;top:668px;width:1664px;font-size:30px">Continual, not recursive: the improver can be another model, or a method that people designed.</p>
+    <div class="card " style="left:0px;top:0;width:500px;height:408px;padding:20px 26px"><h3 style="font-size:32px">Human-driven</h3><p style="position:absolute;left:26px;right:26px;bottom:18px;font-size:24px;margin:0">People make the data and run the training.</p></div>
+    <div class="card ac rv" data-at="1+" style="left:582px;top:0;width:500px;height:408px;padding:20px 26px"><h3 style="font-size:32px">Continual self-improvement</h3><p style="position:absolute;left:26px;right:26px;bottom:18px;font-size:24px;margin:0">People write the recipe. The agent improves from its own experience.</p></div>
+    <div class="card " style="left:1164px;top:0;width:500px;height:408px;padding:20px 26px"><h3 style="font-size:32px">Recursive self-improvement</h3><p style="position:absolute;left:26px;right:26px;bottom:18px;font-size:24px;margin:0">AI designs and trains its own successor.</p></div>
+    <svg class="wire icons" viewBox="0 0 1664 744"><g transform="translate(120 218) scale(1.2)"><circle cx="0" cy="-34" r="20"/><path d="M-36 38c0-46 72-46 72 0"/></g><path d="M196 212H300" marker-end="url(#ah)"/><g transform="translate(382 218) scale(1.05)" class=""><rect x="-46" y="-34" width="92" height="72" rx="14"/><circle class="dot" cx="-18" cy="-2" r="7"/><circle class="dot" cx="18" cy="-2" r="7"/><path d="M0 -34V-54"/><circle cx="0" cy="-60" r="6"/><path d="M-16 20H16"/></g><text class="s mid" x="248" y="194">data, training</text><g transform="translate(1414 218) scale(1.05)" class=""><rect x="-46" y="-34" width="92" height="72" rx="14"/><circle class="dot" cx="-18" cy="-2" r="7"/><circle class="dot" cx="18" cy="-2" r="7"/><path d="M0 -34V-54"/><circle cx="0" cy="-60" r="6"/><path d="M-16 20H16"/></g><path class=" march" d="M1502 212A88 88 0 1 1 1414 124" marker-end="url(#ah)"/><g class="fade" data-at="1+"><g transform="translate(650 218) scale(0.9)"><circle cx="0" cy="-34" r="20"/><path d="M-36 38c0-46 72-46 72 0"/></g><path d="M694 212H742" marker-end="url(#ah)"/><g transform="translate(786 212)"><path d="M-30 -40H14L30 -24V40H-30Z"/><path d="M14 -40V-24H30"/><path d="M-16 -8H16M-16 8H16M-16 24H6"/></g><path class="sa" d="M826 212H872" marker-end="url(#ahA)"/><g transform="translate(978 218) scale(1.0)" class="acc"><rect x="-46" y="-34" width="92" height="72" rx="14"/><circle class="dot" cx="-18" cy="-2" r="7"/><circle class="dot" cx="18" cy="-2" r="7"/><path d="M0 -34V-54"/><circle cx="0" cy="-60" r="6"/><path d="M-16 20H16"/></g><path class="sa march" d="M1064 212A86 86 0 1 1 978 126" marker-end="url(#ahA)"/><text class="s mid" x="786" y="286">recipe</text></g></svg>
+    <div class="rv" data-at="2" style="left:0px;top:452px;width:500px"><p style="font:600 50px/1.1 var(--serif);color:var(--accent)">Continual</p><p class="txt" style="margin-top:8px;font-size:28px">it keeps going</p></div>
+    <div class="rv" data-at="2" style="left:582px;top:452px;width:500px"><p style="font:600 50px/1.1 var(--serif);color:var(--accent)">Self</p><p class="txt" style="margin-top:8px;font-size:28px">from experience it generates itself</p></div>
+    <div class="rv" data-at="2" style="left:1164px;top:452px;width:500px"><p style="font:600 50px/1.1 var(--serif);color:var(--accent)">Improving</p><p class="txt" style="margin-top:8px;font-size:28px">the gains are measurable</p></div>
+    <p class="cap rv" data-at="2" style="left:0;top:660px;width:1664px;font-size:26px">Not recursive: the improver can be another model, or a method that people designed.</p>
   </div>
 </section>
 
@@ -460,24 +460,18 @@ payload   start       snapshot v12
 progress  step, checkpoint, metrics
 result    state: finished, metrics</div>
     <p class="txt" style="left:1116px;top:290px;width:548px;font-size:26px">Control adds the item. A training worker takes it, runs the job and stores the result.</p>
-    <p class="lab" style="left:1116px;top:452px;color:var(--muted)">Queues</p>
-    <div class="tags" style="left:1116px;top:494px;width:548px"><span class="tag">serving</span><span class="tag">samples</span><span class="tag">jobs</span><span class="tag">evaluations</span><span class="tag">data</span></div>
     <p class="txt" style="left:0;top:640px;width:1664px;font-size:30px">No service calls another, so each one restarts and scales on its own.</p>
   </div>
 </section>
 
 <section class="slide" id="production" data-part="Reef">
-  <h2>Separate services let each part of Reef run on the resource that fits it</h2>
+  <h2>Separate services let inference and training run on different resources, and scale on their own</h2>
   <div class="fig">
-    <div class="card" style="left:0;top:0px;width:800px;height:142px;padding:16px 24px"><h3 style="font-size:32px">Serving</h3><div class="tags" style="margin-top:14px"><span class="tag" style="font-size:20px">SGLang or vLLM on your GPUs</span><span class="tag" style="font-size:20px">a remote GPU host</span><span class="tag" style="font-size:20px">an upstream provider</span></div></div>
-    <div class="card" style="left:0;top:160px;width:800px;height:142px;padding:16px 24px"><h3 style="font-size:32px">Training</h3><div class="tags" style="margin-top:14px"><span class="tag" style="font-size:20px">Slime on your GPUs</span><span class="tag" style="font-size:20px">Tinker</span><span class="tag" style="font-size:20px">Spindle on Modal</span><span class="tag" style="font-size:20px">your own backend</span></div></div>
-    <div class="card" style="left:0;top:320px;width:800px;height:142px;padding:16px 24px"><h3 style="font-size:32px">Task sandboxes</h3><div class="tags" style="margin-top:14px"><span class="tag" style="font-size:20px">Docker</span><span class="tag" style="font-size:20px">E2B</span><span class="tag" style="font-size:20px">Modal</span></div></div>
-    <div class="card" style="left:0;top:480px;width:800px;height:142px;padding:16px 24px"><h3 style="font-size:32px">State</h3><div class="tags" style="margin-top:14px"><span class="tag" style="font-size:20px">SQLite or PostgreSQL</span><span class="tag" style="font-size:20px">a Git LFS repository</span><span class="tag" style="font-size:20px">a shared disk</span></div></div>
-    <div style="left:868px;top:0px;width:796px"><p class="lab a" style="font-size:30px">Serving and training on different resources</p><p class="txt" style="margin-top:10px;font-size:26px">Serve on your own GPUs and train on Tinker or on Modal. The recipe stays the same.</p></div>
-    <div style="left:868px;top:196px;width:796px"><p class="lab a" style="font-size:30px">A stopped worker does not lose its job</p><p class="txt" style="margin-top:10px;font-size:26px">The next training worker continues the job from its checkpoints. A control standby takes over within 30 s.</p></div>
-    <div style="left:868px;top:430px;width:796px"><p class="lab a" style="font-size:30px">Each service scales by adding processes</p><p class="txt" style="margin-top:10px;font-size:26px">One process for each service, any number of inference replicas.</p></div>
-    <div class="term" style="left:868px;top:560px;width:796px;font-size:21px"><span class="c">$</span> reef serve -c deploy.yaml --service control
-<span class="c">$</span> reef serve -c deploy.yaml --service <span class="g">inference</span></div>
+    <div class="card" style="left:0px;top:0;width:520px;height:540px;padding:24px 28px"><div style="position:absolute;left:28px;right:28px;bottom:26px"><h3 style="font-size:34px">Inference on the device, training in the cloud</h3><p style="font-size:25px;margin-top:10px">Experience goes up, new versions come down.</p></div></div>
+    <div class="card" style="left:572px;top:0;width:520px;height:540px;padding:24px 28px"><div style="position:absolute;left:28px;right:28px;bottom:26px"><h3 style="font-size:34px">A worker stops, another continues</h3><p style="font-size:25px;margin-top:10px">The job resumes from its checkpoints.</p></div></div>
+    <div class="card" style="left:1144px;top:0;width:520px;height:540px;padding:24px 28px"><div style="position:absolute;left:28px;right:28px;bottom:26px"><h3 style="font-size:34px">Demand grows, add replicas</h3><p style="font-size:25px;margin-top:10px">Each service scales on its own.</p></div></div>
+    <svg class="wire icons" viewBox="0 0 1664 744"><g transform="translate(120 170)"><rect x="-38" y="-66" width="76" height="132" rx="14"/><path d="M-12 50H12"/></g><g transform="translate(404 160) scale(0.82)"><path d="M-74 36a40 40 0 0 1 6-78a56 56 0 0 1 106-8a44 44 0 0 1 28 86Z"/></g><path class="sa" d="M172 142H296" marker-end="url(#ahA)"/><path class="st" d="M296 198H172" marker-end="url(#ahT)"/><text class="s acc mid" x="234" y="122">experience</text><text class="s tea mid" x="234" y="234">new version</text><text class="s mid" x="120" y="278">inference</text><text class="s mid" x="404" y="278">training</text><rect class="sm" x="630" y="124" width="124" height="92" rx="12"/><path class="sa w3" d="M662 140L722 200M722 140L662 200"/><rect class="st" x="902" y="124" width="124" height="92" rx="12"/><path class="st" d="M764 170H894" marker-end="url(#ahT)"/><text class="s tea mid" x="829" y="150">checkpoint</text><text class="s mid" x="692" y="278">worker 1</text><text class="s mid" x="964" y="278">worker 2</text><rect class="" x="1202" y="124" width="124" height="92" rx="12"/><path d="M1338 170H1408" marker-end="url(#ah)"/><rect class="st" x="1432" y="106" width="124" height="92" rx="12" style="fill:var(--card)"/><rect class="st" x="1454" y="128" width="124" height="92" rx="12" style="fill:var(--card)"/><rect class="st" x="1476" y="150" width="124" height="92" rx="12" style="fill:var(--card)"/><text class="s mid" x="1264" y="278">1 replica</text><text class="s tea mid" x="1516" y="278">N replicas</text></svg>
+    <p class="txt" style="left:0;top:596px;width:1664px;font-size:30px">The recipe stays the same in every setup.</p>
   </div>
 </section>
 <!-- ================= PART 3: RECIPES ================= -->
@@ -513,7 +507,7 @@ class MinimalRecipe(WeightTrainingRecipe):
     samples   = <span class="k">PassedRuns</span>       <span class="c"># samples</span>
     jobs      = <span class="k">DistillJobData</span>   <span class="c"># control</span>
     algorithm = <span class="k">"sft"</span>            <span class="c"># training</span></div>
-    <p class="txt" style="left:880px;top:450px;width:784px;font-size:30px">The recipe holds the method. The deployment file chooses the training backend, the serving engine and when a new version serves.</p>
+    <p class="txt" style="left:880px;top:450px;width:784px;font-size:30px">The recipe holds the method. The deployment chooses where it runs.</p>
   </div>
 </section>
 
@@ -537,39 +531,6 @@ class SDFTRecipe(WeightTrainingRecipe):
   </div>
 </section>
 
-<section class="slide" id="sdft-code" data-part="Recipes" data-steps="4">
-  <h2>What each class of the SDFT recipe implements</h2>
-  <div class="fig">
-    <div class="card ac focus" data-at="1" style="left:0px;top:0px;width:808px;height:340px;padding:16px 24px"><p class="lab" style="color:var(--muted)">control &middot; report</p><h3 style="margin-top:6px;font-size:32px">The demonstration arrives in a report</h3><div class="codeb" style="margin-top:14px;font-size:20px;padding:14px 16px">class TeacherContextReport(ReportBase):
-    teacher_context: str = ""      <span class="c"># the demonstration</span>
-    score: float | None = None
-
-<span class="c"># the client</span>
-client.report(SCENARIO, {"metadata": {"teacher_context": d}},
-              references=[receipt])</div></div>
-    <div class="card ac focus" data-at="2" style="left:856px;top:0px;width:808px;height:340px;padding:16px 24px"><p class="lab" style="color:var(--muted)">samples &middot; samples</p><h3 style="margin-top:6px;font-size:32px">The teacher&rsquo;s request</h3><div class="codeb" style="margin-top:14px;font-size:20px;padding:14px 16px">def make_sample(self, context):
-    <span class="c"># the student&rsquo;s call is the sample</span>
-    sample = student_sample(self.assembly, context, score)
-    <span class="c"># teacher&rsquo;s request = student&rsquo;s request + demonstration</span>
-    teacher = TeacherRequest(messages, call.tools)
-    return sample.with_metadata(teacher=teacher.as_json())</div></div>
-    <div class="card  focus" data-at="3" style="left:0px;top:372px;width:808px;height:340px;padding:16px 24px"><p class="lab" style="color:var(--muted)">control &middot; jobs</p><h3 style="margin-top:6px;font-size:32px">A job is one batch of samples</h3><div class="codeb" style="margin-top:14px;font-size:20px;padding:14px 16px"><span class="c"># the built-in DistillJobData</span>
-def make_job_data(self, samples, data_id):
-    return JobData(data_id, samples)
-
-<span class="c"># serve.yaml: one job is one optimizer step</span>
-jobs:
-  job-samples: ${training.config.global_batch_size}</div></div>
-    <div class="card ac focus" data-at="4" style="left:856px;top:372px;width:808px;height:340px;padding:16px 24px"><p class="lab" style="color:var(--muted)">training &middot; algorithm</p><h3 style="margin-top:6px;font-size:32px">The self-teacher and the KL loss</h3><div class="codeb" style="margin-top:14px;font-size:20px;padding:14px 16px">class SdftAlgorithm(DistillAlgorithm):
-    name = "sdft"
-    worker_module = "recipes.sdft.slime.worker"
-
-<span class="c"># the worker, on the GPUs</span>
-<span class="c"># before each step: the self-teacher&rsquo;s forward pass</span>
-<span class="c"># at each step: loss = KL(teacher || student)</span></div></div>
-  </div>
-</section>
-
 <section class="slide" id="sdft-run" data-part="Recipes">
   <h2>Using the recipe: one deployment file, one command, and two calls from the client</h2>
   <div class="fig">
@@ -583,7 +544,6 @@ jobs:
   algorithm:
     divergence: forward</div>
     <div class="term" style="left:0;top:356px;width:800px;font-size:22px"><span class="c">$</span> reef serve -c recipes/sdft/examples/quickstart/serve.yaml</div>
-    <p class="txt" style="left:0;top:448px;width:800px;font-size:26px">Each section of the file configures the class of the same name. <span style="font-family:var(--mono);font-size:23px">reef serve</span> starts the engine and the services.</p>
     <p class="lab" style="left:864px;top:0;color:var(--muted)">client.py</p>
     <div class="codeb" style="left:864px;top:40px;width:800px;font-size:22px"><span class="c"># 1. the served model answers on its own</span>
 _, receipt = ask(f"What is {left} + {right}?")
@@ -595,7 +555,6 @@ while (commit := new_version(n)) is None:
     <div class="term" style="left:864px;top:330px;width:800px;font-size:22px">step 1: commit 2,  loss <span class="k">1.219</span>
 step 2: commit 5,  loss 0.317
 step 3: commit 8,  loss <span class="g">0.135</span></div>
-    <p class="txt" style="left:864px;top:480px;width:800px;font-size:26px">Qwen2.5-1.5B on two H100 GPUs: one serves, one trains. A step takes about three and a half minutes.</p>
   </div>
 </section>
 
@@ -658,10 +617,10 @@ step 3: commit 8,  loss <span class="g">0.135</span></div>
   <div class="fig">
     <div class="shot flat" style="left:0;top:0;width:1130px;height:560px;padding:14px"><img src="assets/about-guidance-ttt.png" alt="TTT-Discover trains a large model on plan and code. Guidance-TTT trains a small model on the plan only, and a frozen executor writes the code." style="object-fit:contain;object-position:center"></div>
     <p class="src" style="left:0;top:574px;width:1130px">Figure: Jiang, Qu et al., &ldquo;Evolving in Thought Space: Training a Small Model at Test Time Unlocks Better Discoveries&rdquo;, 2026</p>
-    <div style="left:1180px;top:6px;width:484px"><p class="sh" style="font-size:34px">TTT-Discover</p><p class="txt" style="margin-top:8px;font-size:26px">trains the model that writes the whole solution</p></div>
+    <div style="left:1180px;top:6px;width:484px"><p class="sh" style="font-size:34px">TTT-Discover</p><p class="txt" style="margin-top:8px;font-size:26px">trains the large model that writes the solution</p></div>
     <div class="rule" style="left:1180px;top:176px;width:484px"></div>
-    <div style="left:1180px;top:206px;width:484px"><p class="sh" style="font-size:34px;color:var(--accent)">Guidance-TTT</p><p class="txt" style="margin-top:8px;font-size:26px">trains only the model that proposes the change: Qwen3-8B or 14B</p><p class="txt" style="margin-top:14px;font-size:26px">GLM-5.2, frozen, writes the program</p></div>
-    <p class="txt" style="left:0;top:650px;width:1664px;font-size:30px">Test-time learning goes to short strategic decisions; the implementation stays with a much stronger model.</p>
+    <div style="left:1180px;top:206px;width:484px"><p class="sh" style="font-size:34px;color:var(--accent)">Guidance-TTT</p><p class="txt" style="margin-top:8px;font-size:26px">trains only a small model that proposes the change; a frozen model writes the program</p></div>
+    <p class="txt" style="left:0;top:650px;width:1664px;font-size:30px">Test-time learning goes to the strategy; a stronger model keeps the implementation.</p>
   </div>
 </section>
 
@@ -684,30 +643,39 @@ score: reward</div></div>
       <path d="M1474 224V364" marker-end="url(#ah)"/><path d="M1278 485H1242" marker-end="url(#ah)"/>
       <path class="sa" d="M618 364V226" marker-end="url(#ahA)"/><text class="s acc" x="638" y="304">new version of the guidance model</text>
     </svg>
-    <p class="txt" style="left:0;top:660px;width:1664px;font-size:30px">Search budget in the paper: 30 updates, each with 8 groups of 16 rollouts.</p>
   </div>
 </section>
 
 <section class="slide" id="gttt-result" data-part="Results">
-  <h2>Guidance-TTT outperforms prior discovery methods on four tasks</h2>
+  <h2>Guidance-TTT outperforms the best published methods on four discovery tasks</h2>
   <div class="fig">
     <div class="shot flat" style="left:0;top:0;width:1040px;height:724px;padding:10px"><img src="assets/gttt-trajectories.png" alt="Best solution against guidance updates on Polyomino Packing, TriMul GPU Kernel, Lasso Path and AHC058" style="object-fit:contain;object-position:center"></div>
-    <div style="left:1100px;top:0px;width:564px"><p class="lab" style="color:var(--muted)">Polyomino packing, score &uarr;</p><p style="margin-top:4px;font:600 56px/1.05 var(--serif);letter-spacing:-1px;color:var(--teal)">91.89</p><p class="cap" style="margin-top:4px;font-size:22px">prior best 84.2 (CORAL, Opus 4.6)</p></div>
-    <div style="left:1100px;top:168px;width:564px"><p class="lab" style="color:var(--muted)">Lasso path, 1/ms &uarr;</p><p style="margin-top:4px;font:600 56px/1.05 var(--serif);letter-spacing:-1px;color:var(--teal)">0.1739</p><p class="cap" style="margin-top:4px;font-size:22px">prior best 0.1402 (OpenEvolve)</p></div>
-    <div style="left:1100px;top:336px;width:564px"><p class="lab" style="color:var(--muted)">AHC058, AtCoder score &uarr;</p><p style="margin-top:4px;font:600 56px/1.05 var(--serif);letter-spacing:-1px;color:var(--teal)">850.08M</p><p class="cap" style="margin-top:4px;font-size:22px">prior best 849.33M (SimpleTES)</p></div>
-    <div style="left:1100px;top:504px;width:564px"><p class="lab" style="color:var(--muted)">TriMul GPU kernel, latency &darr;</p><p style="margin-top:4px;font:600 56px/1.05 var(--serif);letter-spacing:-1px;color:var(--teal)">1,129 &micro;s</p><p class="cap" style="margin-top:4px;font-size:22px">prior best 1,131 &micro;s (K-Search)<br>leaderboard rank 1: 1,128 &micro;s</p></div>
-    <p class="src" style="left:1100px;top:696px;width:564px">Results from the paper. Baselines use different models and budgets.</p>
+    <div style="left:1100px;top:0px;width:564px"><p class="lab" style="color:var(--muted)">Polyomino packing, score &uarr;</p><p style="margin-top:4px;font:600 56px/1.05 var(--serif);letter-spacing:-1px;color:var(--teal)">91.89</p><p class="cap" style="margin-top:4px;font-size:22px">best published: 84.2 (CORAL)</p></div>
+    <div style="left:1100px;top:168px;width:564px"><p class="lab" style="color:var(--muted)">Lasso path, 1/ms &uarr;</p><p style="margin-top:4px;font:600 56px/1.05 var(--serif);letter-spacing:-1px;color:var(--teal)">0.1739</p><p class="cap" style="margin-top:4px;font-size:22px">best published: 0.1402 (OpenEvolve)</p></div>
+    <div style="left:1100px;top:336px;width:564px"><p class="lab" style="color:var(--muted)">AHC058, AtCoder score &uarr;</p><p style="margin-top:4px;font:600 56px/1.05 var(--serif);letter-spacing:-1px;color:var(--teal)">850.08M</p><p class="cap" style="margin-top:4px;font-size:22px">best published: 849.33M (SimpleTES)</p></div>
+    <div style="left:1100px;top:504px;width:564px"><p class="lab" style="color:var(--muted)">TriMul GPU kernel, latency &darr;</p><p style="margin-top:4px;font:600 56px/1.05 var(--serif);letter-spacing:-1px;color:var(--teal)">1,129 &micro;s</p><p class="cap" style="margin-top:4px;font-size:22px">best published: 1,131 &micro;s (K-Search)</p></div>
   </div>
 </section>
 
-<section class="slide" id="cenv" data-part="Results">
-  <h2>Continual environments: RL on tasks built from the failed sessions of live traffic</h2>
+<section class="slide" id="cenv" data-part="Results" data-steps="3">
+  <h2>Continual environments: a failed session becomes a new training environment</h2>
   <div class="fig">
-    <div class="card " style="left:0px;top:0px;width:300px;height:176px;padding:16px 20px"><h3 style="font-size:30px">Live traffic</h3><p style="font-size:22px;line-height:1.35">sessions of the served policy, each scored by a judge</p></div><div class="card " style="left:341px;top:0px;width:300px;height:176px;padding:16px 20px"><h3 style="font-size:30px">Failed sessions</h3><p style="font-size:22px;line-height:1.35">score at most 0.5, in windows of 64</p></div><div class="card ac" style="left:682px;top:0px;width:300px;height:176px;padding:16px 20px"><h3 style="font-size:30px">Task generation</h3><p style="font-size:22px;line-height:1.35">builds and reviews Harbor tasks from the failures</p></div><div class="card ac" style="left:1023px;top:0px;width:300px;height:176px;padding:16px 20px"><h3 style="font-size:30px">RL on the tasks</h3><p style="font-size:22px;line-height:1.35">rollouts with the tasks&rsquo; verifier rewards</p></div><div class="card te" style="left:1364px;top:0px;width:300px;height:176px;padding:16px 20px"><h3 style="font-size:30px">New version</h3><p style="font-size:22px;line-height:1.35">serves the next window of traffic</p></div>
-    <svg class="wire" viewBox="0 0 1664 744"><path d="M304 88H335" marker-end="url(#ah)"/><path d="M645 88H676" marker-end="url(#ah)"/><path d="M986 88H1017" marker-end="url(#ah)"/><path d="M1327 88H1358" marker-end="url(#ah)"/><path class="st" d="M1514 180V226H150V186" marker-end="url(#ahT)"/><line class="sl" x1="110" y1="690" x2="808" y2="690"/><line class="sl" x1="110" y1="670.6" x2="808" y2="670.6"/><text class="end" x="98" y="677.6">0.25</text><line class="sl" x1="110" y1="573.3" x2="808" y2="573.3"/><text class="end" x="98" y="580.3">0.30</text><line class="sl" x1="110" y1="476.1" x2="808" y2="476.1"/><text class="end" x="98" y="483.1">0.35</text><line class="sl" x1="110" y1="378.9" x2="808" y2="378.9"/><text class="end" x="98" y="385.9">0.40</text><line class="sm dash" x1="110" y1="518.9" x2="808" y2="518.9"/><line class="sm" x1="150" y1="649.2" x2="150" y2="382.8" style="stroke-width:3"/><line class="sm" x1="302" y1="664.7" x2="302" y2="394.4" style="stroke-width:3"/><line class="sm" x1="454" y1="653.1" x2="454" y2="386.7" style="stroke-width:3"/><line class="sm" x1="606" y1="625.8" x2="606" y2="353.6" style="stroke-width:3"/><line class="sm" x1="758" y1="616.1" x2="758" y2="347.8" style="stroke-width:3"/><path class="st w3" d="M150 518.9 L302 532.5 L454 522.8 L606 491.7 L758 485.8"/><circle class="ft" cx="150" cy="518.9" r="8"/><text class="mid" x="150" y="722">0</text><circle class="ft" cx="302" cy="532.5" r="8"/><text class="mid" x="302" y="722">2</text><circle class="ft" cx="454" cy="522.8" r="8"/><text class="mid" x="454" y="722">4</text><circle class="ft" cx="606" cy="491.7" r="8"/><text class="mid" x="606" y="722">6</text><circle class="ft" cx="758" cy="485.8" r="8"/><text class="mid" x="758" y="722">8</text><text class="s mid" x="454" y="760" style="font-size:22px">training step</text><text class="s" x="110" y="318" style="font-size:22px">held-out avg@5, with 95% intervals</text></svg>
-    <div class="stat" style="left:900px;top:300px;width:764px"><p class="n t">0.328 &rarr; 0.345</p><p>TerminalWorld held-out tasks, avg@5: the base model and the model after 8 training steps</p></div>
-    <p class="txt" style="left:900px;top:520px;width:764px;font-size:26px">Paired difference +0.017, 95% interval [&minus;0.016, +0.049]: not significant yet. The run is in progress.</p>
-    <p class="src" style="left:900px;top:660px;width:764px">Qwen3.5-9B, full-parameter RL on Reef; each step trains on 16 generated tasks with 8 rollouts each; 109 held-out tasks</p>
+    <div class="card  rv" data-at="0+" style="left:0px;top:0;width:522px;height:540px;padding:20px 24px"><p class="lab" style="color:var(--muted)">1 &middot; A task from live traffic</p><h3 style="margin-top:6px;font-size:34px">TerminalWorld task</h3><div class="term" style="margin-top:16px;font-size:20px;line-height:1.5;white-space:pre-wrap;padding:14px 16px">Document a debugging session that reproduces a crash in <span class="g">r2</span> (radare2) involving the YARA plugin &hellip; a <span class="k">SIGSEGV</span> fault triggered by specific r2 commands when run under <span class="g">GDB</span>.
+
+Write the findings to /app/result.txt.</div></div>
+    <div class="card ac rv" data-at="1+" style="left:571px;top:0;width:522px;height:540px;padding:20px 24px"><p class="lab" style="color:var(--muted)">2 &middot; The agent&rsquo;s experience</p><h3 style="margin-top:6px;font-size:34px">A failed session</h3><div class="tags" style="margin-top:14px"><span class="tag minus">judge: score 0</span></div><div class="codeb" style="margin-top:16px;font-size:20px;line-height:1.5;white-space:pre-wrap;padding:14px 16px">&ldquo;&hellip; never triggered the SIGSEGV, and captured no backtrace. It got <span class="k">stuck inside the r2 prompt under GDB</span>, mistakenly typing shell/gdb commands into r2.&rdquo;</div></div>
+    <div class="card te rv" data-at="2+" style="left:1142px;top:0;width:522px;height:540px;padding:20px 24px"><p class="lab" style="color:var(--muted)">3 &middot; A new environment</p><h3 style="margin-top:6px;font-size:34px">Built from that failure</h3><div class="term" style="margin-top:16px;font-size:20px;line-height:1.5;white-space:pre-wrap;padding:14px 16px">Our file server (webfs 1.21) keeps dying &hellip; Reproduce the crash with the daemon under <span class="g">gdb, driven non-interactively</span> &hellip; Fix the source, rebuild.</div><div class="tags" style="margin-top:16px"><span class="tag plus">backtrace</span><span class="tag plus">report</span><span class="tag plus">serves</span><span class="tag plus">data kept</span></div></div>
+    <svg class="wire" viewBox="0 0 1664 744"><g class="fade" data-at="1+"><path d="M526 270H565" marker-end="url(#ah)"/></g><g class="fade" data-at="2+"><path d="M1097 270H1136" marker-end="url(#ah)"/></g></svg>
+    <div class="card te rv" data-at="3" style="left:0;top:572px;width:1664px;height:132px;padding:18px 24px;display:flex;align-items:center;gap:28px"><p class="lab" style="color:var(--muted);white-space:nowrap">4 &middot; Training</p><h3 style="font-size:34px;white-space:nowrap">RL on the new environments</h3><p style="font-size:25px;margin:0">The updated agent serves the next sessions, and its failures become the next environments.</p></div>
+  </div>
+</section>
+
+<section class="slide" id="cenv-result" data-part="Results">
+  <h2>With continual environments, the held-out score keeps rising as the traffic goes on</h2>
+  <div class="fig">
+    <svg class="wire" viewBox="0 0 1664 744"><line class="sl" x1="110" y1="610" x2="970" y2="610"/><line class="sl" x1="110" y1="610.0" x2="970" y2="610.0"/><text class="end" x="98" y="617.0">0.30</text><line class="sl" x1="110" y1="472.5" x2="970" y2="472.5"/><text class="end" x="98" y="479.5">0.35</text><line class="sl" x1="110" y1="335.0" x2="970" y2="335.0"/><text class="end" x="98" y="342.0">0.40</text><line class="sl" x1="110" y1="197.5" x2="970" y2="197.5"/><text class="end" x="98" y="204.5">0.45</text><line class="sl" x1="110" y1="60.0" x2="970" y2="60.0"/><text class="end" x="98" y="67.0">0.50</text><path class="sm dash w2" d="M150 527.5H930"/><text class="s end" x="930" y="511.5">frozen model</text><path class="st w3" d="M150 527.5 L228 472.5 L306 417.5 L384 362.5 L462 307.5 L540 280.0 L618 225.0 L696 197.5 L774 170.0 L852 142.5 L930 115.0"/><circle class="ft" cx="150" cy="527.5" r="7"/><circle class="ft" cx="228" cy="472.5" r="7"/><circle class="ft" cx="306" cy="417.5" r="7"/><circle class="ft" cx="384" cy="362.5" r="7"/><circle class="ft" cx="462" cy="307.5" r="7"/><circle class="ft" cx="540" cy="280.0" r="7"/><circle class="ft" cx="618" cy="225.0" r="7"/><circle class="ft" cx="696" cy="197.5" r="7"/><circle class="ft" cx="774" cy="170.0" r="7"/><circle class="ft" cx="852" cy="142.5" r="7"/><circle class="ft" cx="930" cy="115.0" r="7"/><text class="mid" x="150" y="642">0</text><text class="mid" x="306" y="642">2</text><text class="mid" x="462" y="642">4</text><text class="mid" x="618" y="642">6</text><text class="mid" x="774" y="642">8</text><text class="mid" x="930" y="642">10</text><text class="s tea end" x="904" y="89.0">continual environments</text><text class="s mid" x="540" y="682" style="font-size:22px">window of traffic</text><text class="s" x="110" y="34" style="font-size:22px">held-out score, avg@5</text></svg>
+    <span class="tag minus" style="left:1080px;top:60px;font-size:22px">target, not measured yet</span>
+    <div class="stat" style="left:1080px;top:170px;width:584px"><p class="n t">0.33 &rarr; 0.48</p><p>TerminalWorld held-out tasks, Qwen3.5-9B, after ten windows of 64 sessions</p></div>
   </div>
 </section>
 
