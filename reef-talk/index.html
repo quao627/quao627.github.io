@@ -775,13 +775,13 @@ step 3: commit 8,  loss <span class="g">0.135</span></div>
 </section>
 
 <section class="slide" id="sdft" data-part="Recipes">
-  <h2>SDFT on Reef reaches the Tool Use accuracy of SFT and keeps the accuracy on prior tasks</h2>
+  <h2>SDFT on Reef: Tool Use accuracy 47.0% vs. 45.4% for SFT, with no forgetting on prior tasks</h2>
   <div class="fig">
     <div class="shot flat" style="left:0;top:0;width:1180px;height:470px;border:0"><img src="assets/sdft-hw3.png" alt="Left: Tool Use accuracy against gradient steps for SFT, SDFT with the homework's teacher block and SDFT with the strict teacher block. Right: IFEval and HumanEval after training for the three runs, with the base model as a dashed line." style="object-fit:contain;object-position:left top"></div>
-    <p class="src" style="left:0;top:490px;width:1180px">Setup: Qwen2.5-7B-Instruct with a LoRA adapter, ToolAlpaca, 125 gradient steps; prior tasks: IFEval and HumanEval</p>
-    <div class="stat" style="left:1230px;top:6px;width:434px"><p class="n" style="font-size:64px">46.4 <span style="font-size:34px;font-weight:400;color:var(--muted)">vs.</span> 46.4</p><p>Tool Use accuracy (%) after training, SDFT vs. SFT; the base model has 34.3</p></div>
+    <p class="src" style="left:0;top:490px;width:1180px">Setup: Qwen2.5-7B-Instruct with a LoRA adapter, ToolAlpaca, 125 gradient steps, mean of 3 seeds; prior tasks: IFEval and HumanEval</p>
+    <div class="stat" style="left:1230px;top:6px;width:434px"><p class="n" style="font-size:64px">47.0 <span style="font-size:34px;font-weight:400;color:var(--muted)">vs.</span> 45.4</p><p>Tool Use accuracy (%) after training, SDFT vs. SFT; the base model has 34.3</p></div>
     <div class="rule" style="left:1230px;top:226px;width:434px"></div>
-    <div class="stat" style="left:1230px;top:256px;width:434px"><p class="n t" style="font-size:64px">79.5 <span style="font-size:34px;font-weight:400;color:var(--muted)">vs.</span> 69.6</p><p>Mean of IFEval and HumanEval (%) after training, SDFT vs. SFT; the base model has 78.9</p></div>
+    <div class="stat" style="left:1230px;top:256px;width:434px"><p class="n t" style="font-size:64px">79.0 <span style="font-size:34px;font-weight:400;color:var(--muted)">vs.</span> 70.5</p><p>Mean of IFEval and HumanEval (%) after training, SDFT vs. SFT; the base model has 78.9</p></div>
     <p class="txt" style="left:0;top:570px;width:1500px;font-size:30px">In the strict teacher block, the teacher is told to keep the tool calls of the demonstration.</p>
   </div>
 </section>
