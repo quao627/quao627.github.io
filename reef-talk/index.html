@@ -458,16 +458,18 @@ x-reef-scenario: support-bot
 </section>
 
 <section class="slide" id="evolve" data-part="Reef">
-  <h2>Reef supports two evolution targets: model weights and agent harness</h2>
+  <h2>Reef has two trainers: a model trainer for the weights and a harness trainer for the harness</h2>
   <div class="fig">
-    <div class="card" style="left:0;top:0;width:808px;height:352px"><h3>Model weights</h3><p>A training backend trains on batches of samples; the inference engine loads the new checkpoint.</p>
-      <div class="codeb" style="margin-top:16px">Slime &middot; Tinker  &rarr;  SGLang</div>
-      <div class="tags" style="margin-top:16px"><span class="tag">requires GPUs</span></div></div>
-    <div class="card ac" style="left:856px;top:0;width:808px;height:352px"><h3>Agent harness</h3><p>A harness method edits the agent&rsquo;s files; a candidate is published only if it scores higher on evaluation tasks.</p>
-      <div class="codeb" style="margin-top:16px">rules.md  skills/*/SKILL.md  tools/</div>
-      <div class="tags" style="margin-top:16px"><span class="tag plus">requires only a model endpoint</span><span class="tag">Claude Code, pi, OpenCode, Codex</span></div></div>
-    <div class="shot" style="left:0;top:384px;width:1664px;height:288px"><img src="assets/site-recipes.png" alt="Recipes on the Reef site. Model weights: SAO, OpenClaw-RL, TTT-Discover, Guidance-TTT. Agent harness: GEPA, Meta-Harness."></div>
-    
+    <p class="sh" style="left:320px;top:22px">Model trainer</p>
+    <p class="sh" style="left:1014px;top:22px;color:var(--accent)">Harness trainer</p>
+    <svg class="wire" viewBox="0 0 1664 744"><line class="sl" x1="0" y1="96" x2="1664" y2="96"/><line class="sl" x1="0" y1="188" x2="1664" y2="188"/><line class="sl" x1="0" y1="280" x2="1664" y2="280"/><line class="sl" x1="0" y1="372" x2="1664" y2="372"/><line class="sl" x1="0" y1="464" x2="1664" y2="464"/><line class="sl" x1="0" y1="556" x2="1664" y2="556"/><line class="sl" x1="0" y1="648" x2="1664" y2="648"/><line class="sl" x1="984" y1="10" x2="984" y2="648"/></svg>
+    <p class="lab" style="left:0;top:126px;width:290px;color:var(--muted);font-size:26px">Updates</p><p class="txt" style="left:320px;top:122px;width:630px;font-size:29px">model weights, full or LoRA</p><p class="txt" style="left:1014px;top:122px;width:630px;font-size:29px">the harness tree: rules, skills, commands</p>
+    <p class="lab" style="left:0;top:218px;width:290px;color:var(--muted);font-size:26px">Learns from</p><p class="txt" style="left:320px;top:214px;width:630px;font-size:29px">samples made from reports</p><p class="txt" style="left:1014px;top:214px;width:630px;font-size:29px">traces: scored runs of the served tree</p>
+    <p class="lab" style="left:0;top:310px;width:290px;color:var(--muted);font-size:26px">How</p><p class="txt" style="left:320px;top:306px;width:630px;font-size:29px">gradient steps with the recipe&rsquo;s loss</p><p class="txt" style="left:1014px;top:306px;width:630px;font-size:29px">a method edits the files of the tree</p>
+    <p class="lab" style="left:0;top:402px;width:290px;color:var(--muted);font-size:26px">Before it serves</p><p class="txt" style="left:320px;top:398px;width:630px;font-size:29px">the recipe&rsquo;s evaluation accepts the version</p><p class="txt" style="left:1014px;top:398px;width:630px;font-size:29px">the candidate tree runs on evaluation tasks</p>
+    <p class="lab" style="left:0;top:494px;width:290px;color:var(--muted);font-size:26px">New version</p><p class="txt" style="left:320px;top:490px;width:630px;font-size:29px">a checkpoint that the inference engine loads</p><p class="txt" style="left:1014px;top:490px;width:630px;font-size:29px">a Git snapshot that the agents sync</p>
+    <p class="lab" style="left:0;top:586px;width:290px;color:var(--muted);font-size:26px">Needs</p><p class="txt" style="left:320px;top:582px;width:630px;font-size:29px">GPUs</p><p class="txt" style="left:1014px;top:582px;width:630px;font-size:29px">a model endpoint</p>
+    <p class="txt" style="left:0;top:676px;width:1664px;font-size:28px">Both run in the training service, at the same step of the loop.</p>
   </div>
 </section>
 
@@ -484,7 +486,7 @@ x-reef-scenario: support-bot
 └─ config/</div></div>
     <div class="card ac" style="left:590px;top:120px;width:500px;height:260px;border-style:dashed"><h3>Adapter</h3>
       <p>renders the tree in one agent&rsquo;s own layout</p>
-      <div class="tags" style="margin-top:18px"><span class="tag">install</span><span class="tag">files</span><span class="tag">model</span><span class="tag">sessions</span></div></div>
+      <div class="tags" style="margin-top:18px"><span class="tag">install</span><span class="tag">evolve</span><span class="tag">sessions</span><span class="tag">model</span><span class="tag">run</span></div></div>
     <div class="card plain" style="left:1180px;top:0px;width:484px;height:84px;padding:18px 24px;display:flex;align-items:center"><h3 style="font-size:32px">Claude Code</h3></div>
     <div class="card plain" style="left:1180px;top:104px;width:484px;height:84px;padding:18px 24px;display:flex;align-items:center"><h3 style="font-size:32px">Codex</h3></div>
     <div class="card plain" style="left:1180px;top:208px;width:484px;height:84px;padding:18px 24px;display:flex;align-items:center"><h3 style="font-size:32px">OpenCode</h3></div>
@@ -495,6 +497,37 @@ x-reef-scenario: support-bot
     <div style="left:0px;top:560px;width:500px"><p style="font:600 34px/1.2 var(--serif);color:var(--accent)">Versioned</p><p class="txt" style="margin-top:8px;font-size:26px">Every tree is a Git snapshot.</p></div>
     <div style="left:582px;top:560px;width:500px"><p style="font:600 34px/1.2 var(--serif);color:var(--accent)">Editable</p><p class="txt" style="margin-top:8px;font-size:26px">A method improves it by editing files.</p></div>
     <div style="left:1164px;top:560px;width:500px"><p style="font:600 34px/1.2 var(--serif);color:var(--accent)">Pluggable</p><p class="txt" style="margin-top:8px;font-size:26px">One adapter for each agent.</p></div>
+  </div>
+</section>
+
+<section class="slide" id="adapter-example" data-part="Reef">
+  <h2>Example: the OpenCode adapter is one YAML file that says how Reef installs, configures and runs the agent</h2>
+  <div class="fig">
+    <div class="codeb" style="left:0;top:0;width:900px;font-size:20px;line-height:1.5;padding:14px 18px"><span class="c"># reef/harness/adapters/opencode/adapter.yaml</span>
+name: opencode
+<span class="k">install</span>:
+  kind: npm
+  package: "opencode-ai"
+  version: "1.18.18"
+<span class="k">evolve</span>:
+  rules: plugin/AGENTS.md
+  skill: plugin/skill/{name}/SKILL.md
+  command: plugin/command/{name}.md
+<span class="k">sessions</span>: {format: opencode-session-sqlite, path: xdg-data/opencode}
+<span class="k">model</span>:
+  openai:
+    - target: agent
+      data:
+        provider: {reef: {options: {baseURL: "{base_url}/v1", ...}}}
+        model: "reef/{model}"
+<span class="k">run</span>:
+  task:
+    argv: ["run", "--format", "json", "--auto", "--", "{task}"]</div>
+    <p class="note" style="font-size:24px;left:960px;top:74px;width:704px;border-color:var(--accent)"><b>install</b> &nbsp;The agent and its pinned version.</p>
+    <p class="note" style="font-size:24px;left:960px;top:194px;width:704px;border-color:var(--accent)"><b>evolve</b> &nbsp;Where each part of the harness tree is written for this agent.</p>
+    <p class="note" style="font-size:24px;left:960px;top:308px;width:704px;border-color:var(--accent)"><b>sessions</b> &nbsp;Where the agent stores its transcripts. Reef reads them as traces.</p>
+    <p class="note" style="font-size:24px;left:960px;top:392px;width:704px;border-color:var(--accent)"><b>model</b> &nbsp;How the agent&rsquo;s own config points at Reef&rsquo;s model endpoint.</p>
+    <p class="note" style="font-size:24px;left:960px;top:524px;width:704px;border-color:var(--accent)"><b>run</b> &nbsp;The command that starts the agent on one task.</p>
   </div>
 </section>
 
