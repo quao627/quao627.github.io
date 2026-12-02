@@ -548,7 +548,8 @@ extract  strategy or lesson</div></div>
 </section>
 
 <section class="slide" id="inference" data-part="Reef" data-steps="1">
-  <h2>Reef is first an inference engine;<br>it stores data in ATIF</h2>
+  <h2 class="fade" data-at="0">Reef is first an inference engine</h2>
+  <h2 class="fade" data-at="1">Reef stores data in ATIF</h2>
   <div class="fig">
     <div style="left:0;top:0;width:740px">
       <div class="codeb lines" style="font-size:21px"><span class="ln"><span class="c"># OpenAI: /v1/chat/completions, /v1/responses</span></span><span class="ln"><span class="c"># Anthropic: /v1/messages</span></span><span class="ln hl">response = client.post("/v1/chat/completions",<b class="mk">1</b></span><span class="ln hl">    json={"model": model, "messages": messages})</span><span class="ln"> </span><span class="ln"><span class="c"># the receipt of the record that Reef stored</span></span><span class="ln hl">receipt = response.headers["x-reef-agent-record-id"]<b class="mk">2</b></span></div>
