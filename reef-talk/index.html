@@ -844,6 +844,26 @@ score: reward</div></div>
   </div>
 </section>
 
+<section class="slide" id="cenv-compute" data-part="Results">
+  <h2>RL now takes more compute than pretraining at frontier labs</h2>
+  <div class="fig">
+    <div class="shot flat" style="left:0;top:0;width:1100px;height:690px;border:0;border-radius:6px"><img src="assets/compute-share.png" alt="Share of OpenAI and Anthropic compute by workload, 1Q24 to 4Q26 (estimate): post-training and RL grow from about 5% to 55%, pretraining falls from 67% to 7%." style="object-fit:contain;object-position:left top"></div>
+    <div class="stat" style="left:1160px;top:20px;width:504px"><p class="n" style="font-size:72px">5% <span style="font-size:40px;font-weight:400;color:var(--muted)">&rarr;</span> 55%</p><p>share of OpenAI + Anthropic compute spent on post-training and RL, early 2024 to late 2026 (estimate)</p></div>
+    <div class="rule" style="left:1160px;top:290px;width:504px"></div>
+    <div class="stat" style="left:1160px;top:320px;width:504px"><p class="n a" style="font-size:72px">&asymp; 4&times;</p><p>RL GPU-hours over pretraining GPU-hours for Inkling 2 Small (Thinking Machines, Nov 2026)</p></div>
+    <p class="src" style="left:1160px;top:600px;width:504px">SemiAnalysis, share of frontier lab compute by workload, 2026; Inkling 2 Small estimate from N. Lambert, &ldquo;Pushing Frontiers in Open LM Post-Training&rdquo;, 2026</p>
+  </div>
+</section>
+
+<section class="slide" id="cenv-env" data-part="Results">
+  <h2>Recent models gain from more RL environments close to real tasks, not from new algorithms</h2>
+  <div class="fig">
+    <div class="card" style="left:0px;top:0;width:808px;height:440px;padding:24px 30px"><h3 style="font-size:36px">GLM-5.3</h3><p class="src" style="margin-top:4px;font-size:22px">Z.ai, 2026</p><p style="margin-top:18px;font:italic 400 28px/1.4 var(--sans);color:var(--ink)">&ldquo;It uses the same base model as GLM-5.2, with all improvements driven by post-training.&rdquo;</p><p style="margin-top:18px;font:italic 400 28px/1.4 var(--sans);color:var(--ink)">&ldquo;A useful task environment has to be executable, verifiable, and close to real professional work&rdquo;</p><p class="src" style="position:absolute;left:30px;bottom:20px;font-size:19px">docs.z.ai/guides/llm/glm-5.3</p></div>
+    <div class="card" style="left:856px;top:0;width:808px;height:440px;padding:24px 30px"><h3 style="font-size:36px">DeepSeek-V4.1-Flash</h3><p class="src" style="margin-top:4px;font-size:22px">DeepSeek, September 2026</p><p style="margin-top:18px;font:italic 400 28px/1.4 var(--sans);color:var(--ink)">&ldquo;our post-training introduces no algorithmic innovation&rdquo;</p><p style="margin-top:18px;font:italic 400 28px/1.4 var(--sans);color:var(--ink)">&ldquo;All substantive changes lie instead in the data pipeline.&rdquo;</p><p style="margin-top:18px;font:italic 400 28px/1.4 var(--sans);color:var(--ink)">&ldquo;We develop large-scale automated pipelines for data synthesis and environment construction&rdquo;</p><p class="src" style="position:absolute;left:30px;bottom:20px;font-size:19px">arxiv.org/abs/2609.19969</p></div>
+    <p class="txt" style="left:0;top:500px;width:1664px;font-size:32px">Continual environment synthesis builds such environments from the failed sessions of live traffic.</p>
+  </div>
+</section>
+
 <section class="slide" id="cenv" data-part="Results" data-steps="3">
   <h2>Continual environment synthesis: a failed session becomes a new training environment</h2>
   <div class="fig">
