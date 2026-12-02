@@ -469,10 +469,10 @@ extract  strategy or lesson</div></div>
 </section>
 
 <section class="slide" id="loop" data-part="Reef">
-  <h2>Reef runs a continuous loop: serve, observe, grow, commit</h2>
+  <h2>Reef runs a continuous loop: inference, sample, train, evaluate</h2>
   <div class="fig">
     <img src="assets/loop-animation-light.svg" alt="Reef serves requests, records feedback, produces updates, and commits accepted updates to a version history" style="left:60px;top:30px;width:1544px;height:526px">
-    <p class="txt" style="left:0;top:650px;width:1664px">Each accepted update is committed as a new version and served to subsequent requests.</p>
+    <p class="txt" style="left:0;top:650px;width:1664px">Each new version that passes evaluation serves the next requests; every version is kept.</p>
   </div>
 </section>
 
