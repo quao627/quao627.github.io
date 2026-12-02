@@ -225,6 +225,11 @@ h2.ol.on i{background:var(--accent);border-color:var(--accent);color:#fff;font-w
 /* a message block of the inference slide; a layer that moves a group of placed elements */
 .mb{position:absolute;height:44px;border-radius:6px;font:600 18px/40px var(--sans);text-align:center}
 .layer>*{position:absolute}
+/* a card that pops up over a slide at a later step */
+.pop-card{left:0;top:-8px;width:1664px;height:760px;background:var(--card);border:2px solid var(--teal);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.18);z-index:5}
+.pop-card h3{position:absolute;left:28px;top:22px;font:700 34px/1.2 var(--sans);color:var(--ink)}
+.pop-card .capts p{font-size:24px;line-height:1.3;align-items:flex-start}
+.pop-card .capts i{margin-top:2px}
 </style>
 </head>
 <body>
@@ -447,7 +452,7 @@ extract  strategy or lesson</div></div>
   <h2 class="abs" style="left:1110px;top:446px;width:700px;font-size:52px;line-height:1.14">Reef: inference-native infrastructure for agents to learn from live traffic</h2>
 </section>
 
-<section class="slide" id="inference" data-part="Reef">
+<section class="slide" id="inference" data-part="Reef" data-steps="1">
   <h2>Reef serves agents through a standard inference API and stores each run as one ATIF trajectory</h2>
   <div class="fig">
     <div style="left:0;top:0;width:740px">
@@ -465,6 +470,11 @@ extract  strategy or lesson</div></div>
       <p style="position:absolute;left:26px;right:26px;bottom:18px;font-size:23px;margin:0">with the token IDs and log probabilities of each reply, and the reward and feedback of its report</p>
     </div>
     <div class="abs" style="left:0;top:0;width:1664px;height:744px;pointer-events:none"><div class="mb" style="left:850px;top:534px;width:86px;background:#5a616d;color:#fff;border:2px solid #5a616d">system</div><div class="mb" style="left:944px;top:534px;width:86px;background:#1f497d;color:#fff;border:2px solid #1f497d">user</div><div class="mb" style="left:1038px;top:534px;width:86px;background:#993333;color:#fff;border:2px solid #993333">agent</div><div class="mb" style="left:1132px;top:534px;width:86px;background:#4f7a28;color:#fff;border:2px solid #4f7a28">tool</div><div class="mb" style="left:1226px;top:534px;width:86px;background:#993333;color:#fff;border:2px solid #993333">agent</div><div class="mb" style="left:1320px;top:534px;width:86px;background:#4f7a28;color:#fff;border:2px solid #4f7a28">tool</div><div class="mb" style="left:1414px;top:534px;width:86px;background:#993333;color:#fff;border:2px solid #993333">agent</div></div>
+    <div class="pop-card rv" data-at="1">
+      <h3>Example: one ATIF trajectory</h3>
+      <div class="codeb lines" style="position:absolute;left:28px;top:84px;width:1060px;font-size:18px"><span class="ln">{</span><span class="ln">  "schema_version": "ATIF-v1.7",</span><span class="ln hl">  "session_id": "rec_7f21",<b class="mk">1</b></span><span class="ln hl">  "trajectory_id": "rec_9c04",<b class="mk">1</b></span><span class="ln hl">  "agent": {"name": "recorded-agent", "model_name": "Qwen3-8B",<b class="mk">2</b></span><span class="ln hl">            "tool_definitions": [{"name": "bash", ...}]},</span><span class="ln">  "steps": [</span><span class="ln">    {"step_id": 1, "source": "system", "message": "You are a coding agent ..."},</span><span class="ln">    {"step_id": 2, "source": "user", "message": "Fix the failing test in utils.py"},</span><span class="ln">    {"step_id": 3, "source": "agent", "message": "Run the tests first.",</span><span class="ln hl">     "tool_calls": [{"tool_call_id": "c1", "function_name": "bash",<b class="mk">3</b></span><span class="ln hl">                     "arguments": {"command": "pytest -x"}}],</span><span class="ln hl">     "observation": {"results": [{"source_call_id": "c1",<b class="mk">3</b></span><span class="ln hl">                                  "content": "FAILED test_parse ..."}]},</span><span class="ln hl">     "metrics": {"completion_tokens": 41,<b class="mk">4</b></span><span class="ln hl">                 "completion_token_ids": [...], "logprobs": [...]}},</span><span class="ln">    {"step_id": 4, "source": "agent", "message": "The bug is an off-by-one ...", ...}</span><span class="ln">  ],</span><span class="ln hl">  "extra": {"reef": {"reward": 1.0, "feedback": "tests pass",<b class="mk">5</b></span><span class="ln hl">                     "records": [...]}}</span><span class="ln">}</span></div>
+      <div class="capts" style="position:absolute;left:1124px;top:96px;width:480px;gap:22px"><p><i>1</i>The first and the last call of the run; the report names the last one</p><p><i>2</i>The agent and its tools, read from the requests</p><p><i>3</i>A tool call and the tool&rsquo;s output, in one agent step</p><p><i>4</i>Token IDs and log probabilities of each reply, for training</p><p><i>5</i>The reward and feedback of the report, and the calls of the run</p></div>
+    </div>
   </div>
 </section>
 
