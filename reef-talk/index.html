@@ -731,15 +731,14 @@ name: opencode
 </section>
 
 <section class="slide" id="services" data-part="Reef">
-  <h2>Reef runs as seven services; the control service assigns work through queues in a shared store</h2>
+  <h2>Six services run the loop; the control service assigns work through queues in a shared store</h2>
   <div class="fig">
     <div class="abs layer" style="left:310px;top:0;width:1354px;height:744px">
-    <p class="lab" style="left:0;top:66px;color:var(--muted)">Request path</p>
+    <p class="lab" style="left:0;top:136px;color:var(--muted)">Request path</p>
     <p class="lab a" style="left:744px;top:0">Learning path</p>
-    <div class="card " style="left:0px;top:110px;width:300px;height:124px;padding:14px 20px"><h3 style="font-size:30px">inference</h3><p style="font-size:21px;line-height:1.35">answers model calls and stores each call</p></div>
-    <div class="card " style="left:0px;top:250px;width:300px;height:124px;padding:14px 20px"><h3 style="font-size:30px">harness</h3><p style="font-size:21px;line-height:1.35">gives agents the current harness</p></div>
-    <div class="card " style="left:0px;top:390px;width:300px;height:124px;padding:14px 20px"><h3 style="font-size:30px">data</h3><p style="font-size:21px;line-height:1.35">uploads and exports data</p></div>
-    <div class="card ac" style="left:744px;top:40px;width:300px;height:124px;padding:14px 20px"><h3 style="font-size:30px">control</h3><p style="font-size:21px;line-height:1.35">owns the loop: reports, jobs, versions</p></div>
+    <div class="card " style="left:0px;top:180px;width:300px;height:124px;padding:14px 20px"><h3 style="font-size:30px">inference</h3><p style="font-size:21px;line-height:1.35">answers model calls and stores each call</p></div>
+    <div class="card " style="left:0px;top:320px;width:300px;height:124px;padding:14px 20px"><h3 style="font-size:30px">harness</h3><p style="font-size:21px;line-height:1.35">gives agents the current harness</p></div>
+        <div class="card ac" style="left:744px;top:40px;width:300px;height:124px;padding:14px 20px"><h3 style="font-size:30px">control</h3><p style="font-size:21px;line-height:1.35">owns the loop: reports, jobs, versions</p></div>
     <div class="card ac" style="left:744px;top:180px;width:300px;height:124px;padding:14px 20px"><h3 style="font-size:30px">samples</h3><p style="font-size:21px;line-height:1.35">turns reports into samples</p></div>
     <div class="card ac" style="left:744px;top:320px;width:300px;height:124px;padding:14px 20px"><h3 style="font-size:30px">training</h3><p style="font-size:21px;line-height:1.35">runs each training job</p></div>
     <div class="card ac" style="left:744px;top:460px;width:300px;height:124px;padding:14px 20px"><h3 style="font-size:30px">evaluation</h3><p style="font-size:21px;line-height:1.35">scores a version on tasks</p></div>
@@ -750,7 +749,7 @@ name: opencode
       <div style="position:absolute;left:20px;right:20px;top:352px;height:118px;border:1.5px solid var(--teal);border-radius:8px;padding:0 16px;display:flex;align-items:center;justify-content:center"><p style="margin:0;font:700 26px/1.2 var(--sans);color:var(--ink)">Versions</p></div>
       <p class="src" style="position:absolute;left:0;right:0;top:494px;margin:0">SQLite or PostgreSQL</p>
     </div>
-    <svg class="wire" viewBox="0 0 1664 744" style="width:1664px;height:744px"><path d="M306 172H366" marker-start="url(#ah)" marker-end="url(#ah)"/><path d="M306 312H366" marker-start="url(#ah)" marker-end="url(#ah)"/><path d="M306 452H366" marker-start="url(#ah)" marker-end="url(#ah)"/><path class="sa" d="M678 102H738" marker-start="url(#ahA)" marker-end="url(#ahA)"/><path class="sa" d="M678 242H738" marker-start="url(#ahA)" marker-end="url(#ahA)"/><path class="sa" d="M678 382H738" marker-start="url(#ahA)" marker-end="url(#ahA)"/><path class="sa" d="M678 522H738" marker-start="url(#ahA)" marker-end="url(#ahA)"/></svg>
+    <svg class="wire" viewBox="0 0 1664 744" style="width:1664px;height:744px"><path d="M306 242H366" marker-start="url(#ah)" marker-end="url(#ah)"/><path d="M306 382H366" marker-start="url(#ah)" marker-end="url(#ah)"/><path class="sa" d="M678 102H738" marker-start="url(#ahA)" marker-end="url(#ahA)"/><path class="sa" d="M678 242H738" marker-start="url(#ahA)" marker-end="url(#ahA)"/><path class="sa" d="M678 382H738" marker-start="url(#ahA)" marker-end="url(#ahA)"/><path class="sa" d="M678 522H738" marker-start="url(#ahA)" marker-end="url(#ahA)"/></svg>
     </div>
     <p class="txt" style="left:0;top:640px;width:1664px;font-size:30px">No service calls another, so each one restarts and scales on its own.</p>
   </div>
