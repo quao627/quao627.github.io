@@ -222,6 +222,9 @@ h2.ol.on i{background:var(--accent);border-color:var(--accent);color:#fff;font-w
 .fitem{display:flex;gap:16px;align-items:flex-start}
 .fitem .ft{font:700 26px/1.2 var(--sans);color:var(--ink)}
 .fitem .fd{margin-top:4px;font:400 22px/1.35 var(--sans);color:var(--muted)}
+/* a message block of the inference slide; a layer that moves a group of placed elements */
+.mb{position:absolute;height:44px;border-radius:6px;font:600 18px/40px var(--sans);text-align:center}
+.layer>*{position:absolute}
 </style>
 </head>
 <body>
@@ -426,16 +429,15 @@ extract  strategy or lesson</div></div>
   <div class="fig">
     <div class="card" style="left:0;top:0;width:808px"><h3>Inference engine</h3>
       <div class="shot flat" style="position:relative;margin-top:14px;width:754px;height:181px"><img src="assets/repo-vllm.png" alt="The vLLM repository on GitHub: a high-throughput inference and serving engine for LLMs"></div>
-      <div class="tags" style="margin-top:16px"><span class="tag plus">+ serves live traffic</span><span class="tag minus">&minus; does not learn from the traffic</span></div></div>
+      <p style="margin-top:16px;font-size:26px">serves live traffic, but does not learn from it</p></div>
     <div class="card rv" data-at="1+" style="left:856px;top:0;width:808px"><h3>Post-training framework</h3>
       <div class="shot flat" style="position:relative;margin-top:14px;width:754px;height:181px"><img src="assets/repo-slime.png" alt="The Slime repository on GitHub: an LLM training framework for RL scaling"></div>
-      <div class="tags" style="margin-top:16px"><span class="tag plus">+ trains weights</span><span class="tag minus">&minus; trains offline, on its own rollouts</span></div></div>
+      <p style="margin-top:16px;font-size:26px">trains weights, but offline on its own rollouts</p></div>
     <svg class="wire" viewBox="0 0 1664 744">
       <g class="fade" data-at="2"><path class="sa" d="M404 346V410" marker-end="url(#ahA)"/><path class="sa" d="M1260 346V410" marker-end="url(#ahA)"/>
         <text class="acc" x="424" y="388">experience</text><text class="acc" x="1280" y="388">updates</text></g>
     </svg>
-    <div class="card ac rv" data-at="2" style="left:0;top:418px;width:1664px"><h3>Missing: infrastructure that connects inference-time experience with learning</h3><p>and that supports improving different parts of the agent: model weights, prompts, memory</p>
-      <div class="tags" style="margin-top:18px"><span class="tag plus">+ records experience from every request</span><span class="tag plus">+ produces updated versions of the agent</span><span class="tag plus">+ serves the updated version</span></div></div>
+    <div class="card ac rv" data-at="2" style="left:0;top:418px;width:1664px"><h3>Missing: infrastructure that connects inference-time experience with learning</h3><p style="font-size:26px">for every part of the agent: model weights, prompts, memory</p></div>
   </div>
 </section>
 
@@ -446,22 +448,23 @@ extract  strategy or lesson</div></div>
 </section>
 
 <section class="slide" id="inference" data-part="Reef">
-  <h2>Reef is an inference infrastructure first: learning is built on top of live serving</h2>
+  <h2>Reef serves agents through a standard inference API and stores each run as one ATIF trajectory</h2>
   <div class="fig">
-    <div class="card" style="left:0;top:0;width:780px;height:196px"><h3 style="font-size:32px">RL frameworks: Slime, veRL</h3>
-      <p style="font-size:24px">An inference engine inside the trainer generates rollouts for training.</p><div class="tags" style="margin-top:14px"><span class="tag ">built for training</span></div></div>
-    <div class="card ac" style="left:0;top:224px;width:780px;height:226px"><h3 style="font-size:32px">Reef</h3>
-      <p style="font-size:24px">Serves real applications, keeps the experience of every call, and lets recipes learn from it.</p><div class="tags" style="margin-top:14px"><span class="tag minus">built for serving</span></div></div>
-    <p class="lab" style="left:0;top:486px;color:var(--muted)">Experience that inference produces</p>
-    <div class="tags" style="left:0;top:526px;width:780px;gap:12px"><span class="tag" style="font-size:24px;padding:10px 14px">trajectories</span><span class="tag" style="font-size:24px;padding:10px 14px">execution results</span><span class="tag" style="font-size:24px;padding:10px 14px">user feedback</span><span class="tag" style="font-size:24px;padding:10px 14px">other signals</span></div>
-    <p class="txt" style="left:0;top:606px;width:780px;font-size:26px">Inference is no longer the end of the pipeline: what happens at inference time becomes part of learning.</p>
-    <div style="left:860px;top:0;width:804px">
+    <div style="left:0;top:0;width:740px">
       <div class="codeb lines" style="font-size:21px"><span class="ln"><span class="c"># a standard inference call, OpenAI format</span></span><span class="ln hl">response = client.post("/v1/chat/completions",<b class="mk">1</b></span><span class="ln hl">    json={"model": model, "messages": messages})</span><span class="ln"> </span><span class="ln"><span class="c"># the receipt of the record that Reef stored</span></span><span class="ln hl">receipt = response.headers["x-reef-agent-record-id"]<b class="mk">2</b></span></div>
-      <div class="capts"><p><i>1</i>any OpenAI-compatible client works unchanged</p><p><i>2</i>every call is stored as a record; the receipt names it</p></div>
+      <div class="capts"><p><i>1</i>any OpenAI-compatible client works unchanged</p><p><i>2</i>every call is stored, and the receipt names it</p></div>
     </div>
-    <div class="card te" style="left:860px;top:430px;width:804px;height:230px"><h3 style="font-size:32px">Stateful inference</h3>
-      <p style="font-size:24px">Reef keeps inference traces and feedback as one structured experience stream.</p>
-      <div class="tags" style="margin-top:14px"><span class="tag plus">off-policy staleness</span><span class="tag plus">session merging</span><span class="tag plus">deduplication</span></div></div>
+    <p class="txt" style="left:0;top:330px;width:700px;font-size:30px">What happens at inference time becomes part of learning.</p>
+    <p class="lab" style="left:820px;top:0;color:var(--muted)">One run of an agent: each request repeats the conversation so far</p>
+    <p class="lab" style="left:820px;top:66px;width:110px">call 1</p><div class="mb" style="left:940px;top:56px;width:86px;background:#5a616d;color:#fff;border:2px solid #5a616d">system</div><div class="mb" style="left:1034px;top:56px;width:86px;background:#1f497d;color:#fff;border:2px solid #1f497d">user</div><svg class="wire" style="left:1130px;top:76px;width:30px;height:12px;overflow:visible"><path d="M2 6H26" marker-end="url(#ah)"/></svg><div class="mb" style="left:1162px;top:56px;width:86px;background:#993333;color:#fff;border:2px solid #993333">agent</div><p class="lab" style="left:820px;top:138px;width:110px">call 2</p><div class="mb" style="left:940px;top:128px;width:86px;background:#fff;color:#5a616d;border:2px solid #5a616d;opacity:.55">system</div><div class="mb" style="left:1034px;top:128px;width:86px;background:#fff;color:#1f497d;border:2px solid #1f497d;opacity:.55">user</div><div class="mb" style="left:1128px;top:128px;width:86px;background:#fff;color:#993333;border:2px solid #993333;opacity:.55">agent</div><div class="mb" style="left:1222px;top:128px;width:86px;background:#4f7a28;color:#fff;border:2px solid #4f7a28">tool</div><svg class="wire" style="left:1318px;top:148px;width:30px;height:12px;overflow:visible"><path d="M2 6H26" marker-end="url(#ah)"/></svg><div class="mb" style="left:1350px;top:128px;width:86px;background:#993333;color:#fff;border:2px solid #993333">agent</div><p class="lab" style="left:820px;top:210px;width:110px">call 3</p><div class="mb" style="left:940px;top:200px;width:86px;background:#fff;color:#5a616d;border:2px solid #5a616d;opacity:.55">system</div><div class="mb" style="left:1034px;top:200px;width:86px;background:#fff;color:#1f497d;border:2px solid #1f497d;opacity:.55">user</div><div class="mb" style="left:1128px;top:200px;width:86px;background:#fff;color:#993333;border:2px solid #993333;opacity:.55">agent</div><div class="mb" style="left:1222px;top:200px;width:86px;background:#fff;color:#4f7a28;border:2px solid #4f7a28;opacity:.55">tool</div><div class="mb" style="left:1316px;top:200px;width:86px;background:#fff;color:#993333;border:2px solid #993333;opacity:.55">agent</div><div class="mb" style="left:1410px;top:200px;width:86px;background:#4f7a28;color:#fff;border:2px solid #4f7a28">tool</div><svg class="wire" style="left:1506px;top:220px;width:30px;height:12px;overflow:visible"><path d="M2 6H26" marker-end="url(#ah)"/></svg><div class="mb" style="left:1538px;top:200px;width:86px;background:#993333;color:#fff;border:2px solid #993333">agent</div>
+    <p class="txt" style="left:820px;top:282px;width:844px;font-size:25px">Reef links each call to the earlier call whose request is the longest prefix of its own.</p>
+    <svg class="wire" viewBox="0 0 1664 744"><path d="M1240 352V398" marker-end="url(#ah)"/></svg>
+    <div class="card te" style="left:820px;top:410px;width:844px;height:300px;padding:18px 26px">
+      <h3 style="font-size:32px">One ATIF trajectory for the run</h3>
+      <p style="font-size:22px;margin-top:4px">Agent Trajectory Interchange Format, the format of Harbor</p>
+      <p style="position:absolute;left:26px;right:26px;bottom:18px;font-size:23px;margin:0">with the token IDs and log probabilities of each reply, and the reward and feedback of its report</p>
+    </div>
+    <div class="abs" style="left:0;top:0;width:1664px;height:744px;pointer-events:none"><div class="mb" style="left:850px;top:534px;width:86px;background:#5a616d;color:#fff;border:2px solid #5a616d">system</div><div class="mb" style="left:944px;top:534px;width:86px;background:#1f497d;color:#fff;border:2px solid #1f497d">user</div><div class="mb" style="left:1038px;top:534px;width:86px;background:#993333;color:#fff;border:2px solid #993333">agent</div><div class="mb" style="left:1132px;top:534px;width:86px;background:#4f7a28;color:#fff;border:2px solid #4f7a28">tool</div><div class="mb" style="left:1226px;top:534px;width:86px;background:#993333;color:#fff;border:2px solid #993333">agent</div><div class="mb" style="left:1320px;top:534px;width:86px;background:#4f7a28;color:#fff;border:2px solid #4f7a28">tool</div><div class="mb" style="left:1414px;top:534px;width:86px;background:#993333;color:#fff;border:2px solid #993333">agent</div></div>
   </div>
 </section>
 
@@ -479,7 +482,7 @@ extract  strategy or lesson</div></div>
     <p class="lab" style="left:0;top:12px;color:var(--muted)">One agent run</p>
     <div class="card plain" style="left:0px;top:56px;width:200px;height:92px;padding:12px 16px"><p style="margin:0;font:700 24px/1.2 var(--sans);color:var(--ink)">call 1</p><p style="margin:6px 0 0;font:400 19px/1.2 var(--mono);color:var(--muted)">receipt r1</p></div><div class="card plain" style="left:240px;top:56px;width:200px;height:92px;padding:12px 16px"><p style="margin:0;font:700 24px/1.2 var(--sans);color:var(--ink)">call 2</p><p style="margin:6px 0 0;font:400 19px/1.2 var(--mono);color:var(--muted)">receipt r2</p></div><div class="card plain" style="left:480px;top:56px;width:200px;height:92px;padding:12px 16px"><p style="margin:0;font:700 24px/1.2 var(--sans);color:var(--ink)">call 3</p><p style="margin:6px 0 0;font:400 19px/1.2 var(--mono);color:var(--muted)">receipt r3</p></div>
     <p class="lab" style="left:760px;top:12px;color:var(--muted)">Feedback, after the run</p>
-    <div class="tags" style="left:760px;top:64px;width:240px;gap:8px"><span class="tag" style="font-size:22px;padding:8px 12px">user</span><span class="tag" style="font-size:22px;padding:8px 12px">tests</span><span class="tag" style="font-size:22px;padding:8px 12px">judge</span><span class="tag" style="font-size:22px;padding:8px 12px">verifier</span></div>
+    <p class="txt" style="left:760px;top:60px;width:260px;font-size:24px">from the user, tests, a judge or a verifier</p>
     <div class="card ac" style="left:740px;top:240px;width:260px;height:110px;padding:12px 18px"><p style="margin:0;font:700 24px/1.2 var(--sans);color:var(--ink)">report</p>
       <p style="margin:6px 0 0;font:400 19px/1.3 var(--mono);color:var(--muted)">references: [r3]</p></div>
     <svg class="wire" viewBox="0 0 1664 744">
@@ -489,16 +492,7 @@ extract  strategy or lesson</div></div>
       <path class="sa dash" d="M736 300H580V154" marker-end="url(#ahA)"/>
       <path class="sm w2" d="M0 400H1000" marker-end="url(#ahM)"/><text class="s" x="1000" y="436" style="font-size:22px;text-anchor:end">time</text>
     </svg>
-    <div style="left:0;top:470px;width:1000px">
-      <p class="lab" style="color:var(--muted)">What a report can carry</p>
-      <div class="tags" style="margin-top:14px;gap:12px">
-        <span class="tag" style="font-size:24px;padding:10px 14px">a score or reward</span>
-        <span class="tag" style="font-size:24px;padding:10px 14px">text feedback</span>
-        <span class="tag" style="font-size:24px;padding:10px 14px">a demonstration</span>
-        <span class="tag" style="font-size:24px;padding:10px 14px">environment feedback: errors, test output</span>
-      </div>
-      <p class="txt" style="margin-top:22px;font-size:26px">The model call stays a plain OpenAI request.</p>
-    </div>
+    <p class="txt" style="left:0;top:480px;width:1000px;font-size:28px">A report carries a score, text feedback, a demonstration, or feedback from the environment such as errors and test output.</p>
     <div style="left:1060px;top:0;width:604px">
       <div class="codeb lines" style="font-size:18px"><span class="ln">client.post("/reef/report", json={</span><span class="ln hl">    "references": [receipt],<b class="mk">1</b></span><span class="ln hl">    "score": 0,<b class="mk">2</b></span><span class="ln hl">    "feedback": "wrong answer",</span><span class="ln hl">    "metadata": {"teacher_context": demo},<b class="mk">3</b></span><span class="ln">})</span></div>
       <div class="capts"><p><i>1</i>the receipt of the last call of the run</p><p><i>2</i>a score, text feedback, or both</p><p><i>3</i>fields that the recipe&rsquo;s report type defines</p></div>
@@ -518,7 +512,6 @@ extract  strategy or lesson</div></div>
     <p class="lab" style="left:0;top:402px;width:290px;color:var(--muted);font-size:26px">Before it serves</p><p class="txt" style="left:320px;top:398px;width:630px;font-size:29px">the recipe&rsquo;s evaluation accepts the version</p><p class="txt" style="left:1014px;top:398px;width:630px;font-size:29px">the candidate tree runs on evaluation tasks</p>
     <p class="lab" style="left:0;top:494px;width:290px;color:var(--muted);font-size:26px">New version</p><p class="txt" style="left:320px;top:490px;width:630px;font-size:29px">a checkpoint that the inference engine loads</p><p class="txt" style="left:1014px;top:490px;width:630px;font-size:29px">a Git snapshot that the agents sync</p>
     <p class="lab" style="left:0;top:586px;width:290px;color:var(--muted);font-size:26px">Needs</p><p class="txt" style="left:320px;top:582px;width:630px;font-size:29px">GPUs</p><p class="txt" style="left:1014px;top:582px;width:630px;font-size:29px">a model endpoint</p>
-    <p class="txt" style="left:0;top:676px;width:1664px;font-size:28px">Both run in the training service, at the same step of the loop.</p>
   </div>
 </section>
 
@@ -533,9 +526,8 @@ extract  strategy or lesson</div></div>
 ├─ commands/
 ├─ extensions/
 └─ config/</div></div>
-    <div class="card ac" style="left:590px;top:120px;width:500px;height:260px;border-style:dashed"><h3>Adapter</h3>
-      <p>renders the tree in one agent&rsquo;s own layout</p>
-      <div class="tags" style="margin-top:18px"><span class="tag">install</span><span class="tag">evolve</span><span class="tag">sessions</span><span class="tag">model</span><span class="tag">run</span></div></div>
+    <div class="card ac" style="left:590px;top:170px;width:500px;height:160px;border-style:dashed"><h3>Adapter</h3>
+      <p>renders the tree in one agent&rsquo;s own layout</p></div>
     <div class="card plain" style="left:1180px;top:0px;width:484px;height:84px;padding:18px 24px;display:flex;align-items:center"><h3 style="font-size:32px">Claude Code</h3></div>
     <div class="card plain" style="left:1180px;top:104px;width:484px;height:84px;padding:18px 24px;display:flex;align-items:center"><h3 style="font-size:32px">Codex</h3></div>
     <div class="card plain" style="left:1180px;top:208px;width:484px;height:84px;padding:18px 24px;display:flex;align-items:center"><h3 style="font-size:32px">OpenCode</h3></div>
@@ -594,8 +586,7 @@ name: opencode
 <span class="c">  skills/</span>
 <span class="g">+   unit-check/SKILL.md</span></div>
     <p class="cap" style="left:0;top:480px;width:780px;font-size:24px">a candidate tree is a diff of the served tree</p>
-    <div style="left:860px;top:290px;width:804px"><p class="lab" style="color:var(--muted)">Methods implemented as harness trainers</p>
-      <div class="tags" style="margin-top:16px;gap:12px"><span class="tag" style="font-size:26px;padding:11px 16px">GEPA</span><span class="tag" style="font-size:26px;padding:11px 16px">Meta-Harness</span><span class="tag" style="font-size:26px;padding:11px 16px">ACE</span><span class="tag" style="font-size:26px;padding:11px 16px">ReasoningBank</span></div></div>
+    <p class="txt" style="left:860px;top:300px;width:804px;font-size:28px">GEPA, Meta-Harness, ACE and ReasoningBank run on Reef as harness trainers.</p>
   </div>
 </section>
 
@@ -627,6 +618,7 @@ name: opencode
 <section class="slide" id="services" data-part="Reef">
   <h2>Reef runs as seven services; the control service assigns work through queues in a shared store</h2>
   <div class="fig">
+    <div class="abs layer" style="left:310px;top:0;width:1354px;height:744px">
     <p class="lab" style="left:0;top:66px;color:var(--muted)">Request path</p>
     <p class="lab a" style="left:744px;top:0">Learning path</p>
     <div class="card " style="left:0px;top:110px;width:300px;height:124px;padding:14px 20px"><h3 style="font-size:30px">inference</h3><p style="font-size:21px;line-height:1.35">answers model calls and stores each call</p></div>
@@ -638,18 +630,11 @@ name: opencode
     <div class="card ac" style="left:744px;top:460px;width:300px;height:124px;padding:14px 20px"><h3 style="font-size:30px">evaluation</h3><p style="font-size:21px;line-height:1.35">scores a version on tasks</p></div>
     <div class="card te" style="left:372px;top:40px;width:300px;height:544px;padding:20px;text-align:center">
       <h3 style="font-size:36px;margin-top:150px">Shared store</h3>
-      <div class="tags" style="margin-top:22px;justify-content:center"><span class="tag plus">records</span><span class="tag plus">work queues</span><span class="tag plus">versions</span></div>
+      <p style="margin-top:18px;font-size:24px">records, work queues, versions</p>
       <p class="src" style="margin-top:120px">SQLite or PostgreSQL</p>
     </div>
-    <svg class="wire" viewBox="0 0 1664 744"><path d="M306 172H366" marker-start="url(#ah)" marker-end="url(#ah)"/><path d="M306 312H366" marker-start="url(#ah)" marker-end="url(#ah)"/><path d="M306 452H366" marker-start="url(#ah)" marker-end="url(#ah)"/><path class="sa" d="M678 102H738" marker-start="url(#ahA)" marker-end="url(#ahA)"/><path class="sa" d="M678 242H738" marker-start="url(#ahA)" marker-end="url(#ahA)"/><path class="sa" d="M678 382H738" marker-start="url(#ahA)" marker-end="url(#ahA)"/><path class="sa" d="M678 522H738" marker-start="url(#ahA)" marker-end="url(#ahA)"/></svg>
-    <p class="lab" style="left:1116px;top:0">One item of the queue <span style="font-family:var(--mono);color:var(--accent)">jobs</span></p>
-    <div class="codeb" style="left:1116px;top:40px;width:548px;font-size:21px">kind      <span class="k">training_job:slime</span>
-payload   start       snapshot v12
-          data        32 samples
-          parameters  objective: sdft
-progress  step, checkpoint, metrics
-result    state: finished, metrics</div>
-    <p class="txt" style="left:1116px;top:290px;width:548px;font-size:26px">Control adds the item. A training worker takes it, runs the job and stores the result.</p>
+    <svg class="wire" viewBox="0 0 1664 744" style="width:1664px;height:744px"><path d="M306 172H366" marker-start="url(#ah)" marker-end="url(#ah)"/><path d="M306 312H366" marker-start="url(#ah)" marker-end="url(#ah)"/><path d="M306 452H366" marker-start="url(#ah)" marker-end="url(#ah)"/><path class="sa" d="M678 102H738" marker-start="url(#ahA)" marker-end="url(#ahA)"/><path class="sa" d="M678 242H738" marker-start="url(#ahA)" marker-end="url(#ahA)"/><path class="sa" d="M678 382H738" marker-start="url(#ahA)" marker-end="url(#ahA)"/><path class="sa" d="M678 522H738" marker-start="url(#ahA)" marker-end="url(#ahA)"/></svg>
+    </div>
     <p class="txt" style="left:0;top:640px;width:1664px;font-size:30px">No service calls another, so each one restarts and scales on its own.</p>
   </div>
 </section>
