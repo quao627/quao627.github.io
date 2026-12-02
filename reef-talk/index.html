@@ -206,6 +206,9 @@ h2.fade.on{transition-delay:.25s}
 .ol i{flex:none;width:60px;height:60px;border-radius:50%;border:2px solid #c4c4c4;font:400 28px/56px var(--sans);font-style:normal;text-align:center;color:#a3a3a3}
 h2.ol.on{font:700 54px/1.2 var(--sans);color:var(--ink)}
 h2.ol.on i{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+/* a divider between the recipes of part 4: the recipes under the part, the one that starts in black */
+.ol.sub{padding-left:88px}
+h2.ol.on.sub{font-size:48px}
 /* code with numbered highlights: each line is a block; a highlighted line has a tint, a rule and a number */
 .codeb.lines{white-space:pre;line-height:1.55;padding:14px 16px}
 .codeb .ln{display:block}
@@ -946,6 +949,14 @@ step 3: commit 8,  loss <span class="g">0.135</span></div>
     <div style="left:1100px;top:168px;width:564px"><p class="lab" style="color:var(--muted)">Lasso path, 1/ms &uarr;</p><p style="margin-top:4px;font:600 56px/1.05 var(--serif);letter-spacing:-1px;color:var(--teal)">0.1739</p><p class="cap" style="margin-top:4px;font-size:22px">best published: 0.1402 (OpenEvolve)</p></div>
     <div style="left:1100px;top:336px;width:564px"><p class="lab" style="color:var(--muted)">AHC058, AtCoder score &uarr;</p><p style="margin-top:4px;font:600 56px/1.05 var(--serif);letter-spacing:-1px;color:var(--teal)">850.08M</p><p class="cap" style="margin-top:4px;font-size:22px">best published: 849.33M (SimpleTES)</p></div>
     <div style="left:1100px;top:504px;width:564px"><p class="lab" style="color:var(--muted)">TriMul GPU kernel, latency &darr;</p><p style="margin-top:4px;font:600 56px/1.05 var(--serif);letter-spacing:-1px;color:var(--teal)">1,129 &micro;s</p><p class="cap" style="margin-top:4px;font-size:22px">best published: 1,131 &micro;s (K-Search)</p></div>
+  </div>
+</section>
+
+<section class="slide" id="cenv-part" data-part="Results">
+  <div class="abs outline" style="left:128px;top:400px;width:1664px">
+    <p class="ol"><i>4</i>Recipes built on Reef</p>
+    <p class="ol sub">Guidance-TTT</p>
+    <h2 class="ol on sub">Continual environment synthesis</h2>
   </div>
 </section>
 
