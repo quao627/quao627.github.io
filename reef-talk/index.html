@@ -432,24 +432,34 @@ extract  strategy or lesson</div></div>
 <section class="slide" id="stack" data-part="Reef" data-steps="2">
   <h2>Today&rsquo;s inference and post-training are two separate stacks</h2>
   <div class="fig">
-    <div class="card" style="left:0;top:0;width:808px"><h3>Inference engine</h3>
-      <div class="shot flat" style="position:relative;margin-top:14px;width:754px;height:181px"><img src="assets/repo-vllm.png" alt="The vLLM repository on GitHub: a high-throughput inference and serving engine for LLMs"></div>
+    <div class="card" style="left:0px;top:0;width:700px"><h3>Inference engine</h3>
+      <div class="shot flat" style="position:relative;margin-top:14px;width:644px;height:155px"><img src="assets/repo-vllm.png" alt="The vLLM repository on GitHub: a high-throughput inference and serving engine for LLMs"></div>
       <p style="margin-top:16px;font-size:26px">serves live traffic, but does not learn from it</p></div>
-    <div class="card rv" data-at="1+" style="left:856px;top:0;width:808px"><h3>Post-training framework</h3>
-      <div class="shot flat" style="position:relative;margin-top:14px;width:754px;height:181px"><img src="assets/repo-slime.png" alt="The Slime repository on GitHub: an LLM training framework for RL scaling"></div>
+    <div class="card rv" data-at="1+" style="left:964px;top:0;width:700px"><h3>Post-training framework</h3>
+      <div class="shot flat" style="position:relative;margin-top:14px;width:644px;height:155px"><img src="assets/repo-slime.png" alt="The Slime repository on GitHub: an LLM training framework for RL scaling"></div>
       <p style="margin-top:16px;font-size:26px">trains weights, but offline on its own rollouts</p></div>
-    <svg class="wire" viewBox="0 0 1664 744">
-      <g class="fade" data-at="2"><path class="sa" d="M404 346V410" marker-end="url(#ahA)"/><path class="sa" d="M1260 346V410" marker-end="url(#ahA)"/>
-        <text class="acc" x="424" y="388">experience</text><text class="acc" x="1280" y="388">updates</text></g>
-    </svg>
-    <div class="card ac rv" data-at="2" style="left:0;top:418px;width:1664px"><h3>Missing: infrastructure that connects inference-time experience with learning</h3><p style="font-size:26px">for every part of the agent: model weights, prompts, memory</p></div>
+    <svg class="wire fade" data-at="2" viewBox="0 0 1664 744"><path class="sm w2 dash" d="M714 118H950" marker-end="url(#ahM)"/><text class="mid" x="832" y="92" style="font-size:24px">experience</text><circle class="fw sa w2" cx="832" cy="118" r="17"/><path class="sa w2" d="M825 111l14 14M839 111l-14 14"/><path class="sm w2 dash" d="M950 214H714" marker-end="url(#ahM)"/><text class="mid" x="832" y="266" style="font-size:24px">updates</text><circle class="fw sa w2" cx="832" cy="214" r="17"/><path class="sa w2" d="M825 207l14 14M839 207l-14 14"/></svg>
+    <div class="card rv" data-at="2" style="left:0;top:400px;width:1664px;height:196px;padding:0;border:2px dashed var(--accent)">
+      <svg viewBox="0 0 24 24" style="position:absolute;left:44px;top:52px;width:88px;height:88px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="m18.84 12.25 1.72-1.71h-.02a5.004 5.004 0 0 0-.12-7.07 5.006 5.006 0 0 0-6.95 0l-1.72 1.71"/><path d="m5.17 11.75-1.71 1.71a5.004 5.004 0 0 0 .12 7.07 5.006 5.006 0 0 0 6.95 0l1.71-1.71"/><path d="M8 2v3M2 8h3M16 19v3M19 16h3"/></svg>
+      <p style="position:absolute;left:172px;top:30px;margin:0;font:700 30px/1.2 var(--sans);color:var(--accent)">Missing</p>
+      <h3 style="position:absolute;left:172px;top:74px">Infrastructure that connects inference-time experience with learning</h3>
+      <p style="position:absolute;left:172px;top:124px;margin:0;font-size:26px">for every part of the agent: model weights, prompts, memory</p>
+    </div>
   </div>
 </section>
 
 <section class="slide" id="reef" data-part="Reef">
-  <img class="abs" src="assets/article-cover.jpg" alt="Real use sends requests to a live agent. Trajectories, execution results and user feedback become experience, which evolves weights, prompts, memory, skills, tools and orchestration." style="left:72px;top:330px;width:1000px;height:394px;object-fit:contain;mix-blend-mode:multiply">
-  <p class="eyebrow abs" style="left:1110px;top:388px">Reef</p>
-  <h2 class="abs" style="left:1110px;top:446px;width:700px;font-size:52px;line-height:1.14">Reef: inference-native infrastructure for agents to learn from live traffic</h2>
+  <video class="abs" src="assets/reef-cover.mp4" poster="assets/reef-cover-poster.png" autoplay loop muted playsinline aria-label="Real use sends requests to a live agent. Trajectories, execution results and user feedback become experience, which evolves weights, prompts, memory, skills, tools and orchestration, one version after another." style="left:60px;top:292px;width:1020px;height:511px;object-fit:contain;mix-blend-mode:multiply"></video>
+  <p class="eyebrow abs" style="left:1120px;top:430px">Reef</p>
+  <h2 class="abs" style="left:1120px;top:488px;width:680px;font-size:52px;line-height:1.14">Reef: inference-native infrastructure for agents to learn from live traffic</h2>
+</section>
+
+<section class="slide" id="loop" data-part="Reef">
+  <h2>Reef runs a continuous loop: inference, sample, train, evaluate</h2>
+  <div class="fig">
+    <img src="assets/loop-animation-light.svg" alt="Reef serves requests, records feedback, produces updates, and commits accepted updates to a version history" style="left:60px;top:30px;width:1544px;height:526px">
+    <p class="txt" style="left:0;top:650px;width:1664px">Each new version that passes evaluation serves the next requests; every version is kept.</p>
+  </div>
 </section>
 
 <section class="slide" id="inference" data-part="Reef" data-steps="1">
@@ -475,14 +485,6 @@ extract  strategy or lesson</div></div>
       <div class="codeb lines" style="position:absolute;left:28px;top:84px;width:1060px;font-size:18px"><span class="ln">{</span><span class="ln">  "schema_version": "ATIF-v1.7",</span><span class="ln hl">  "session_id": "rec_7f21",<b class="mk">1</b></span><span class="ln hl">  "trajectory_id": "rec_9c04",<b class="mk">1</b></span><span class="ln hl">  "agent": {"name": "recorded-agent", "model_name": "Qwen3-8B",<b class="mk">2</b></span><span class="ln hl">            "tool_definitions": [{"name": "bash", ...}]},</span><span class="ln">  "steps": [</span><span class="ln">    {"step_id": 1, "source": "system", "message": "You are a coding agent ..."},</span><span class="ln">    {"step_id": 2, "source": "user", "message": "Fix the failing test in utils.py"},</span><span class="ln">    {"step_id": 3, "source": "agent", "message": "Run the tests first.",</span><span class="ln hl">     "tool_calls": [{"tool_call_id": "c1", "function_name": "bash",<b class="mk">3</b></span><span class="ln hl">                     "arguments": {"command": "pytest -x"}}],</span><span class="ln hl">     "observation": {"results": [{"source_call_id": "c1",<b class="mk">3</b></span><span class="ln hl">                                  "content": "FAILED test_parse ..."}]},</span><span class="ln hl">     "metrics": {"completion_tokens": 41,<b class="mk">4</b></span><span class="ln hl">                 "completion_token_ids": [...], "logprobs": [...]}},</span><span class="ln">    {"step_id": 4, "source": "agent", "message": "The bug is an off-by-one ...", ...}</span><span class="ln">  ],</span><span class="ln hl">  "extra": {"reef": {"reward": 1.0, "feedback": "tests pass",<b class="mk">5</b></span><span class="ln hl">                     "records": [...]}}</span><span class="ln">}</span></div>
       <div class="capts" style="position:absolute;left:1124px;top:96px;width:480px;gap:22px"><p><i>1</i>The first and the last call of the run; the report names the last one</p><p><i>2</i>The agent and its tools, read from the requests</p><p><i>3</i>A tool call and the tool&rsquo;s output, in one agent step</p><p><i>4</i>Token IDs and log probabilities of each reply, for training</p><p><i>5</i>The reward and feedback of the report, and the calls of the run</p></div>
     </div>
-  </div>
-</section>
-
-<section class="slide" id="loop" data-part="Reef">
-  <h2>Reef runs a continuous loop: inference, sample, train, evaluate</h2>
-  <div class="fig">
-    <img src="assets/loop-animation-light.svg" alt="Reef serves requests, records feedback, produces updates, and commits accepted updates to a version history" style="left:60px;top:30px;width:1544px;height:526px">
-    <p class="txt" style="left:0;top:650px;width:1664px">Each new version that passes evaluation serves the next requests; every version is kept.</p>
   </div>
 </section>
 
