@@ -215,6 +215,13 @@ h2.ol.on i{background:var(--accent);border-color:var(--accent);color:#fff;font-w
 .capts{margin-top:14px;display:flex;flex-direction:column;gap:8px}
 .capts p{font:400 22px/1.3 var(--sans);color:var(--text);display:flex;align-items:center;gap:12px}
 .capts i{flex:none}
+/* numbered markers on a paper figure, and the numbered list beside it */
+.fmk{position:absolute;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;font:700 21px/38px var(--sans);text-align:center;box-shadow:0 0 0 3px #fff}
+.fmk.static{position:static;flex:none;box-shadow:none}
+.flist{display:flex;flex-direction:column;gap:22px}
+.fitem{display:flex;gap:16px;align-items:flex-start}
+.fitem .ft{font:700 26px/1.2 var(--sans);color:var(--ink)}
+.fitem .fd{margin-top:4px;font:400 22px/1.35 var(--sans);color:var(--muted)}
 </style>
 </head>
 <body>
@@ -811,25 +818,23 @@ step 3: commit 8,  loss <span class="g">0.135</span></div>
   </div>
 </section>
 
-<section class="slide" id="gttt-reef" data-part="Results">
-  <h2>On Reef, Guidance-TTT reuses the TTT-Discover recipe; only the guidance call is reported and trained</h2>
+<section class="slide" id="gttt-method" data-part="Results">
+  <h2>One Guidance-TTT iteration: the guidance model proposes a change, the frozen executor writes the program</h2>
   <div class="fig">
-    <div class="card " style="left:0px;top:20px;width:380px;height:200px;padding:18px 24px"><h3 style="font-size:34px">Search harness</h3><p style="font-size:25px">selects a parent solution from the archive</p></div>
-    <div class="card ac" style="left:428px;top:20px;width:380px;height:200px;padding:18px 24px"><h3 style="font-size:34px">Guidance model</h3><p style="font-size:25px">served by Reef; proposes one change to the parent</p></div>
-    <div class="card " style="left:856px;top:20px;width:380px;height:200px;padding:18px 24px"><h3 style="font-size:34px">Frozen executor</h3><p style="font-size:25px">writes the full program with that change</p></div>
-    <div class="card " style="left:1284px;top:20px;width:380px;height:200px;padding:18px 24px"><h3 style="font-size:34px">Judge</h3><p style="font-size:25px">the task&rsquo;s evaluator scores the program</p></div>
-    <div class="card te" style="left:1284px;top:370px;width:380px;height:230px;padding:18px 24px"><h3 style="font-size:34px">Report</h3>
-      <div class="codeb" style="margin-top:14px;font-size:21px;padding:12px 16px">references:
-  guidance receipt
-score: reward</div></div>
-    <div class="card ac" style="left:428px;top:370px;width:808px;height:230px;padding:18px 24px"><h3 style="font-size:34px">Reef: the TTT-Discover recipe</h3>
-      <p style="font-size:25px">trains a rank-32 LoRA of the guidance model on groups of rollouts</p>
-      <div class="tags" style="margin-top:18px"><span class="tag">adaptive entropic advantages</span><span class="tag">KL to the frozen base</span></div></div>
-    <svg class="wire" viewBox="0 0 1664 744">
-      <path d="M384 120H422" marker-end="url(#ah)"/><path d="M812 120H850" marker-end="url(#ah)"/><path d="M1240 120H1278" marker-end="url(#ah)"/>
-      <path d="M1474 224V364" marker-end="url(#ah)"/><path d="M1278 485H1242" marker-end="url(#ah)"/>
-      <path class="sa" d="M618 364V226" marker-end="url(#ahA)"/><text class="s acc" x="638" y="304">new version of the guidance model</text>
-    </svg>
+    <div class="shot flat" style="left:0;top:40px;width:1110px;height:460px;border:0;border-radius:0"><img src="assets/gttt-fig3.png" alt="Figure 3 of the Guidance-TTT paper: the archive selects a parent with PUCT; the guidance policy, Qwen3-8B, proposes a change; the frozen executor, GLM-5.2, writes the child program; the verifier scores it; the reward updates only the guidance policy." style="object-fit:contain"></div>
+    <div class="abs" style="left:0;top:40px;width:1110px;height:460px"><b class="fmk" style="left:397px;top:166px">1</b><b class="fmk" style="left:397px;top:2px">2</b><b class="fmk" style="left:1078px;top:2px">3</b><b class="fmk" style="left:652px;top:337px">4</b><b class="fmk" style="left:88px;top:415px">5</b></div>
+    <p class="src" style="left:0;top:516px;width:1110px">Figure 3 of Jiang, Qu et al., &ldquo;Evolving in Thought Space&rdquo;, 2026</p>
+    <div class="flist" style="left:1154px;top:30px;width:510px"><div class="fitem"><b class="fmk static">1</b><div><p class="ft">Select a parent</p><p class="fd">PUCT search over the archive of solutions found so far</p></div></div><div class="fitem"><b class="fmk static">2</b><div><p class="ft">Propose K changes</p><p class="fd">the guidance model reads the parent&rsquo;s summaries and score</p></div></div><div class="fitem"><b class="fmk static">3</b><div><p class="ft">Write K programs</p><p class="fd">the frozen executor applies each change to the parent</p></div></div><div class="fitem"><b class="fmk static">4</b><div><p class="ft">Score them</p><p class="fd">the task&rsquo;s verifier; good programs join the archive</p></div></div><div class="fitem"><b class="fmk static">5</b><div><p class="ft">Update the guidance model</p><p class="fd">the K rewards of the siblings form one group for RL</p></div></div></div>
+  </div>
+</section>
+
+<section class="slide" id="gttt-reef" data-part="Results">
+  <h2>On Reef, the guidance model is served and trained by Reef; the search and the executor stay in the harness</h2>
+  <div class="fig">
+    <div class="shot flat" style="left:0;top:40px;width:1110px;height:460px;border:0;border-radius:0"><img src="assets/gttt-fig3.png" alt="Figure 3 of the Guidance-TTT paper: the archive selects a parent with PUCT; the guidance policy, Qwen3-8B, proposes a change; the frozen executor, GLM-5.2, writes the child program; the verifier scores it; the reward updates only the guidance policy." style="object-fit:contain"></div>
+    <div class="abs" style="left:0;top:40px;width:1110px;height:460px"><b class="fmk" style="left:397px;top:2px">1</b><b class="fmk" style="left:397px;top:166px">2</b><b class="fmk" style="left:1078px;top:2px">3</b><b class="fmk" style="left:652px;top:337px">4</b><b class="fmk" style="left:88px;top:415px">5</b></div>
+    <p class="src" style="left:0;top:516px;width:1110px">Figure 3 of Jiang, Qu et al., &ldquo;Evolving in Thought Space&rdquo;, 2026</p>
+    <div class="flist" style="left:1154px;top:30px;width:510px"><div class="fitem"><b class="fmk static">1</b><div><p class="ft">Reef inference</p><p class="fd">serves Qwen3-8B with a rank-32 LoRA and records each guidance call</p></div></div><div class="fitem"><b class="fmk static">2</b><div><p class="ft">Search harness</p><p class="fd">keeps the archive and selects the parent</p></div></div><div class="fitem"><b class="fmk static">3</b><div><p class="ft">Frozen executor</p><p class="fd">GLM-5.2, called by the harness, outside Reef</p></div></div><div class="fitem"><b class="fmk static">4</b><div><p class="ft">POST /reef/report</p><p class="fd">the verifier&rsquo;s reward, referencing the guidance call&rsquo;s receipt</p></div></div><div class="fitem"><b class="fmk static">5</b><div><p class="ft">Reef training</p><p class="fd">the TTT-Discover recipe trains each group of K rollouts; inference serves the new version</p></div></div></div>
   </div>
 </section>
 
