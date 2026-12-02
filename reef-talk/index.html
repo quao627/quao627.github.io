@@ -893,16 +893,23 @@ Question: Please check if 42 is an even number.</div>
     divergence: forward</div>
     <div class="term" style="left:0;top:356px;width:800px;font-size:22px"><span class="c">$</span> reef serve -c recipes/sdft/examples/quickstart/serve.yaml</div>
     <p class="lab" style="left:864px;top:0;color:var(--muted)">client.py</p>
-    <div class="codeb" style="left:864px;top:40px;width:800px;font-size:22px"><span class="c"># 1. the served model answers on its own</span>
-_, receipt = ask(f"What is {left} + {right}?")
+    <div class="codeb" style="left:864px;top:40px;width:800px;font-size:21px"><span class="k">from</span> reef_client <span class="k">import</span> ReefClient
+client = ReefClient(REEF_URL, token=REEF_TOKEN)
+
+<span class="c"># 1. the served model answers on its own</span>
+request = {"model": "active", "messages": [
+    {"role": "user", "content": "What is 10 + 30?"}]}
+body, receipt = client.inference_with_record(
+    SCENARIO, "/v1/chat/completions", request)
+
 <span class="c"># 2. the report gives the demonstration for that call</span>
-demonstrate(receipt, f"Answer: {left + right}")
-<span class="c"># 3. Reef trains one step and serves the new version</span>
-while (commit := new_version(n)) is None:
-    time.sleep(10)</div>
-    <div class="term" style="left:864px;top:330px;width:800px;font-size:22px">step 1: commit 2,  loss <span class="k">1.219</span>
-step 2: commit 5,  loss 0.317
-step 3: commit 8,  loss <span class="g">0.135</span></div>
+client.report(SCENARIO,
+    {"metadata": {"teacher_context": "Answer: 40"}},
+    references=[receipt])</div>
+    <p class="lab" style="left:864px;top:536px;color:var(--muted)">training loss of each step</p>
+    <div class="term" style="left:864px;top:576px;width:800px;font-size:22px">step 1: loss <span class="k">1.219</span>
+step 2: loss 0.317
+step 3: loss <span class="g">0.135</span></div>
   </div>
 </section>
 
