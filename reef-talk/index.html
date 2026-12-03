@@ -87,6 +87,13 @@ b,.b{font-weight:600}
 .stat .n{font:700 80px/1 var(--sans);letter-spacing:-1px;color:var(--ink)}
 .stat .n.a{color:var(--accent)}.stat .n.t{color:var(--teal)}
 .stat p{font:400 25px/1.38 var(--sans);color:var(--muted);margin-top:14px}
+.rt{width:100%;border-collapse:collapse;font-family:var(--sans)}
+.rt th{font:400 22px/1.25 var(--sans);color:var(--muted);text-align:right;padding:0 0 14px;vertical-align:bottom}
+.rt th:first-child{text-align:left}
+.rt td{font:400 40px/1 var(--sans);color:var(--ink);text-align:right;padding:20px 0;border-top:1px solid var(--soft);font-variant-numeric:tabular-nums}
+.rt td:first-child{font-size:27px;text-align:left}
+.rt tr.win td{font-weight:700}
+.rt td.a{color:var(--accent)}.rt td.t{color:var(--teal)}
 .rule{background:var(--line);height:1px}
 .vrule{background:var(--line);width:1px}
 .no{font:700 42px/1 var(--sans);color:var(--accent)}
@@ -919,10 +926,13 @@ step 3: loss <span class="g">0.135</span></div>
   <div class="fig">
     <div class="shot flat" style="left:0;top:0;width:1120px;height:623px;border:0"><img src="assets/sdft-tradeoff.png" alt="New skill against prior tasks. From the base model at 34.3 and 78.9, SFT moves to 45.4 and 70.5, SDFT with the standard teacher block to 42.8 and 78.6, and SDFT with the strict teacher block to 47.0 and 79.0." style="object-fit:contain;object-position:left top"></div>
     <p class="src" style="left:0;top:636px;width:1120px">Setup: Qwen2.5-7B-Instruct with a LoRA adapter, ToolAlpaca, 125 gradient steps, mean of 3 seeds; prior tasks: IFEval and HumanEval</p>
-    <div class="stat" style="left:1180px;top:6px;width:484px"><p class="n" style="font-size:64px">47.0 <span style="font-size:34px;font-weight:400;color:var(--muted)">vs.</span> 45.4</p><p>Tool Use accuracy (%) after training, SDFT vs. SFT; the base model has 34.3</p></div>
-    <div class="rule" style="left:1180px;top:226px;width:484px"></div>
-    <div class="stat" style="left:1180px;top:256px;width:484px"><p class="n t" style="font-size:64px">79.0 <span style="font-size:34px;font-weight:400;color:var(--muted)">vs.</span> 70.5</p><p>Mean of IFEval and HumanEval (%) after training, SDFT vs. SFT; the base model has 78.9</p></div>
-    <p class="txt" style="left:1180px;top:520px;width:484px;font-size:25px">In the strict teacher block, the teacher is told to keep the tool calls of the demonstration.</p>
+    <div style="left:1180px;top:20px;width:484px"><table class="rt">
+      <tr><th></th><th>Tool Use<br>(new skill)</th><th>Prior tasks<br>(IFEval, HumanEval)</th></tr>
+      <tr><td>Base model</td><td>34.3</td><td>78.9</td></tr>
+      <tr><td class="t">SFT</td><td>45.4</td><td class="t">70.5</td></tr>
+      <tr class="win"><td class="a">SDFT</td><td class="a">47.0</td><td class="a">79.0</td></tr>
+    </table></div>
+    <p class="txt" style="left:1180px;top:384px;width:484px;font-size:25px">Accuracy in %. SDFT uses the strict teacher block: in it, the teacher is told to keep the tool calls of the demonstration.</p>
   </div>
 </section>
 <!-- ================= PART 4: RECIPES ON REEF ================= -->
