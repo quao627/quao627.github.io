@@ -87,13 +87,6 @@ b,.b{font-weight:600}
 .stat .n{font:700 80px/1 var(--sans);letter-spacing:-1px;color:var(--ink)}
 .stat .n.a{color:var(--accent)}.stat .n.t{color:var(--teal)}
 .stat p{font:400 25px/1.38 var(--sans);color:var(--muted);margin-top:14px}
-.rt{width:100%;border-collapse:collapse;font-family:var(--sans)}
-.rt th{font:400 22px/1.25 var(--sans);color:var(--muted);text-align:right;padding:0 0 14px;vertical-align:bottom}
-.rt th:first-child{text-align:left}
-.rt td{font:400 40px/1 var(--sans);color:var(--ink);text-align:right;padding:20px 0;border-top:1px solid var(--soft);font-variant-numeric:tabular-nums}
-.rt td:first-child{font-size:27px;text-align:left}
-.rt tr.win td{font-weight:700}
-.rt td.a{color:var(--accent)}.rt td.t{color:var(--teal)}
 .rule{background:var(--line);height:1px}
 .vrule{background:var(--line);width:1px}
 .no{font:700 42px/1 var(--sans);color:var(--accent)}
@@ -793,10 +786,10 @@ which takes rules.md, skills/{name}/SKILL.md, &hellip;</span>
     <div class="lane" style="left:1120px"><p style="color:#8b2c6f">training</p></div>
     <div class="lane" style="left:1400px"><p style="color:#4f7a28">evaluation</p></div>
     <div class="sbox" style="left:288px;top:56px;height:58px;border-color:#2f5fa3"><i style="background:#2f5fa3">1</i><b>Stores the call</b><span>done by Reef</span></div>
-    <div class="sbox" style="left:568px;top:130px;height:70px;border-color:#0b7a6e"><i style="background:#0b7a6e">2</i><code style="font-weight:600;font-size:22px;color:#0b7a6e">report</code><code style="color:var(--accent)">ReportBase</code></div>
+    <div class="sbox" style="left:568px;top:130px;height:70px;border-color:#0b7a6e"><i style="background:#0b7a6e">2</i><code style="font-weight:600;font-size:22px;color:#0b7a6e">report</code><code style="color:var(--accent)">Report</code></div>
     <div class="sbox" style="left:848px;top:216px;height:70px;border-color:#9a6212"><i style="background:#9a6212">3</i><code style="font-weight:600;font-size:22px;color:#9a6212">samples</code><code style="color:var(--accent)">ReportSamples</code></div>
     <div class="sbox" style="left:568px;top:302px;height:58px;border-color:#0b7a6e"><i style="background:#0b7a6e">4</i><b>Makes a job</b><span>done by Reef</span></div>
-    <div class="sbox" style="left:1128px;top:376px;height:70px;border-color:#8b2c6f"><i style="background:#8b2c6f">5</i><code style="font-weight:600;font-size:22px;color:#8b2c6f">algorithm</code><code style="color:var(--accent)">Algorithm</code></div>
+    <div class="sbox" style="left:1128px;top:376px;height:70px;border-color:#8b2c6f"><i style="background:#8b2c6f">5</i><code style="font-weight:600;font-size:22px;color:#8b2c6f">algorithm</code><code style="color:var(--accent)">WeightAlgorithm</code></div>
     <div class="sbox" style="left:568px;top:462px;height:58px;border-color:#0b7a6e"><i style="background:#0b7a6e">6</i><b>Commits a version</b><span>done by Reef</span></div>
     <div class="sbox" style="left:1408px;top:536px;height:70px;border-color:#4f7a28"><i style="background:#4f7a28">7</i><code style="font-weight:600;font-size:22px;color:#4f7a28">evaluation</code><code style="color:var(--accent)">Evaluation</code></div>
     <div class="sbox" style="left:288px;top:622px;height:58px;border-color:#2f5fa3"><i style="background:#2f5fa3">8</i><b>Serves it</b><span>done by Reef</span></div>
@@ -871,8 +864,8 @@ Question: Please check if 42 is an even number.</div>
 <section class="slide" id="sdft-code-a" data-part="Recipes">
   <h2>SDFT implementation: the report type and the samples class</h2>
   <div class="fig">
-    <div class="card" style="left:0px;top:0px;width:690px;height:700px;border-color:#0b7a6e;padding:18px 24px"><p class="lab" style="color:#0b7a6e">step 2 &middot; control &middot; report</p><h3 style="margin-top:6px;font:600 28px/1.2 var(--mono)">TeacherContextReport</h3><div class="codeb lines" style="margin-top:14px;font-size:18px"><span class="ln">class TeacherContextReport(ReportBase):</span><span class="ln hl">    teacher_context: str = ""<b class="mk">1</b></span><span class="ln">    score: float | None = None</span><span class="ln"> </span><span class="ln">client.report(</span><span class="ln">    SCENARIO,</span><span class="ln hl">    {"metadata": {"teacher_context": demonstration}},<b class="mk">2</b></span><span class="ln hl">    references=[receipt],<b class="mk">3</b></span><span class="ln">)</span></div><div class="capts"><p><i>1</i>the demonstration</p><p><i>2</i>the client sends it with its report</p><p><i>3</i>the receipt of the call that it answers</p></div></div>
-    <div class="card" style="left:722px;top:0px;width:942px;height:700px;border-color:#9a6212;padding:18px 24px"><p class="lab" style="color:#9a6212">step 3 &middot; samples &middot; samples</p><h3 style="margin-top:6px;font:600 28px/1.2 var(--mono)">SDFTSamples</h3><div class="codeb lines" style="margin-top:14px;font-size:19px"><span class="ln">class SDFTSamples(ReportSamples):</span><span class="ln">    def make_sample(self, context):</span><span class="ln">        report = context.parsed_report</span><span class="ln hl">        sample = student_sample(self.assembly, context, score)<b class="mk">1</b></span><span class="ln">        call = student_call(sample)</span><span class="ln hl">        demonstration = self.settings.context_template.replace(<b class="mk">2</b></span><span class="ln hl">            CONTEXT_PLACEHOLDER, report.teacher_context)</span><span class="ln">        messages = normalize_messages_for_template(call.messages)</span><span class="ln">        question = messages[-1]["content"]</span><span class="ln hl">        messages[-1]["content"] = f"{question}\n\n{demonstration}"</span><span class="ln">        teacher = TeacherRequest(messages, call.tools)</span><span class="ln hl">        return sample.with_metadata(teacher=teacher.as_json())<b class="mk">3</b></span></div><div class="capts"><p><i>1</i>the student&rsquo;s own call is the sample</p><p><i>2</i>the teacher&rsquo;s request: the same request with the demonstration added</p><p><i>3</i>the sample carries the teacher&rsquo;s request to the training</p></div></div>
+    <div class="card" style="left:0px;top:0px;width:690px;height:700px;border-color:#0b7a6e;padding:18px 24px"><p class="lab" style="color:#0b7a6e">step 2 &middot; control &middot; report</p><h3 style="margin-top:6px;font:600 28px/1.2 var(--mono)">TeacherContextReport</h3><div class="codeb lines" style="margin-top:14px;font-size:18px"><span class="ln">class TeacherContextReport(Report):</span><span class="ln hl">    teacher_context: str = ""<b class="mk">1</b></span><span class="ln">    score: float | None = None</span><span class="ln"> </span><span class="ln">client.report(</span><span class="ln">    SCENARIO,</span><span class="ln hl">    {"metadata": {"teacher_context": demonstration}},<b class="mk">2</b></span><span class="ln hl">    references=[receipt],<b class="mk">3</b></span><span class="ln">)</span></div><div class="capts"><p><i>1</i>the demonstration</p><p><i>2</i>the client sends it with its report</p><p><i>3</i>the receipt of the call that it answers</p></div></div>
+    <div class="card" style="left:722px;top:0px;width:942px;height:700px;border-color:#9a6212;padding:18px 24px"><p class="lab" style="color:#9a6212">step 3 &middot; samples &middot; samples</p><h3 style="margin-top:6px;font:600 28px/1.2 var(--mono)">SDFTSamples</h3><div class="codeb lines" style="margin-top:14px;font-size:19px"><span class="ln">class SDFTSamples(DistillSamples):</span><span class="ln">    def make_sample(self, context):</span><span class="ln">        report = context.parsed_report</span><span class="ln hl">        sample = student_sample(self.assembly, context, score)<b class="mk">1</b></span><span class="ln">        call = student_call(sample)</span><span class="ln hl">        demonstration = self.settings.context_template.replace(<b class="mk">2</b></span><span class="ln hl">            CONTEXT_PLACEHOLDER, report.teacher_context)</span><span class="ln">        messages = normalize_messages_for_template(call.messages)</span><span class="ln">        question = messages[-1]["content"]</span><span class="ln hl">        messages[-1]["content"] = f"{question}\n\n{demonstration}"</span><span class="ln">        teacher = TeacherRequest(messages, call.tools)</span><span class="ln hl">        return sample.with_metadata(teacher=teacher.as_json())<b class="mk">3</b></span></div><div class="capts"><p><i>1</i>the student&rsquo;s own call is the sample</p><p><i>2</i>the teacher&rsquo;s request: the same request with the demonstration added</p><p><i>3</i>the sample carries the teacher&rsquo;s request to the training</p></div></div>
   </div>
 </section>
 
@@ -925,13 +918,10 @@ step 3: loss <span class="g">0.135</span></div>
   <div class="fig">
     <div class="shot flat" style="left:0;top:0;width:1120px;height:623px;border:0"><img src="assets/sdft-tradeoff.png" alt="New skill against prior tasks. From the base model at 34.3 and 78.9, SFT moves to 45.4 and 70.5, SDFT with the standard teacher block to 42.8 and 78.6, and SDFT with the strict teacher block to 47.0 and 79.0." style="object-fit:contain;object-position:left top"></div>
     <p class="src" style="left:0;top:636px;width:1120px">Setup: Qwen2.5-7B-Instruct with a LoRA adapter, ToolAlpaca, 125 gradient steps, mean of 3 seeds; prior tasks: IFEval and HumanEval</p>
-    <div style="left:1180px;top:20px;width:484px"><table class="rt">
-      <tr><th></th><th>Tool Use<br>(new skill)</th><th>Prior tasks<br>(IFEval, HumanEval)</th></tr>
-      <tr><td>Base model</td><td>34.3</td><td>78.9</td></tr>
-      <tr><td class="t">SFT</td><td>45.4</td><td class="t">70.5</td></tr>
-      <tr class="win"><td class="a">SDFT</td><td class="a">47.0</td><td class="a">79.0</td></tr>
-    </table></div>
-    <p class="txt" style="left:1180px;top:384px;width:484px;font-size:25px">Accuracy in %. SDFT uses the strict teacher block: in it, the teacher is told to keep the tool calls of the demonstration.</p>
+    <div class="stat" style="left:1180px;top:6px;width:484px"><p class="n" style="font-size:64px">47.0 <span style="font-size:34px;font-weight:400;color:var(--muted)">vs.</span> 45.4</p><p>Tool Use accuracy (%) after training, SDFT vs. SFT; the base model has 34.3</p></div>
+    <div class="rule" style="left:1180px;top:226px;width:484px"></div>
+    <div class="stat" style="left:1180px;top:256px;width:484px"><p class="n t" style="font-size:64px">79.0 <span style="font-size:34px;font-weight:400;color:var(--muted)">vs.</span> 70.5</p><p>Mean of IFEval and HumanEval (%) after training, SDFT vs. SFT; the base model has 78.9</p></div>
+    <p class="txt" style="left:1180px;top:520px;width:484px;font-size:25px">In the strict teacher block, the teacher is told to keep the tool calls of the demonstration.</p>
   </div>
 </section>
 <!-- ================= PART 4: RECIPES ON REEF ================= -->
@@ -1173,10 +1163,8 @@ Write the findings to /app/result.txt.</div></div>
   <div class="fig">
     <img src="assets/qr-github.png" alt="QR code: github.com/Human-Agent-Society/reef" style="left:0;top:60px;width:300px;height:300px;image-rendering:pixelated">
     <div style="left:0;top:384px;width:520px"><p class="sh">Code</p><p class="mono" style="font-size:21px;color:var(--muted);margin-top:8px">github.com/Human-Agent-Society/reef</p></div>
-    <img src="assets/qr-post.png" alt="QR code: the Reef launch post" style="left:600px;top:60px;width:300px;height:300px;image-rendering:pixelated">
-    <div style="left:600px;top:384px;width:560px"><p class="sh">Launch post</p><p class="cap" style="margin-top:8px">Your Inference Server is Secretly a Learner</p></div>
-    <img src="assets/qr-wechat.png" alt="QR code: add Ao Qu on WeChat" style="left:1200px;top:60px;width:300px;height:300px">
-    <div style="left:1200px;top:384px;width:464px"><p class="sh">WeChat</p><p class="cap" style="margin-top:8px">瞿骜 · scan to add me</p></div>
+    <img src="assets/qr-post.png" alt="QR code: the Reef launch post" style="left:640px;top:60px;width:300px;height:300px;image-rendering:pixelated">
+    <div style="left:640px;top:384px;width:700px"><p class="sh">Launch post</p><p class="cap" style="margin-top:8px">Your Inference Server is Secretly a Learner</p></div>
     <div class="rule" style="left:0;top:540px;width:1664px"></div>
     <div class="codeb" style="left:0;top:580px;background:none;padding:0;font-size:26px">$ uv pip install reef-infra
 $ reef serve --inference.model-path Qwen/Qwen2.5-1.5B-Instruct</div>
