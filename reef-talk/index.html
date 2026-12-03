@@ -143,6 +143,8 @@ b,.b{font-weight:600}
 .rv.on{opacity:1;transform:none}
 .fade{opacity:0;transition:opacity .45s ease}
 .fade.on{opacity:1}
+.pop.fade:not(.on){animation:none}
+.pop.fade.on{animation-delay:0s}
 .only{display:none!important}
 .only.on{display:block!important}
 svg .only.on{display:inline!important}
@@ -298,31 +300,31 @@ h2.ol.on.sub{font-size:48px}
   </div>
 </section>
 
-<section class="slide" id="spectrum" data-part="Motivation" data-title="Continual self-improvement, between human-driven training and recursive self-improvement">
+<section class="slide" id="spectrum" data-part="Motivation" data-title="Continual self-improvement, between human-driven training and recursive self-improvement" data-steps="3">
   <h2>Continual self-improvement lies between human-driven training and recursive self-improvement</h2>
   <div class="fig">
     <div class="card " style="left:0px;top:84px;width:500px;height:420px;padding:18px 26px"><h3 style="font-size:32px">Human-driven</h3><p style="position:absolute;left:26px;right:26px;bottom:16px;font-size:24px;margin:0">People make the data and run the training.</p></div>
-    <div class="card ac" style="left:582px;top:84px;width:500px;height:420px;padding:18px 26px"><h3 style="font-size:32px">Continual self-improvement</h3><p style="position:absolute;left:26px;right:26px;bottom:16px;font-size:24px;margin:0">The way it improves is fixed in advance: a recipe that people define. The agent improves from its own experience.</p></div>
-    <div class="card " style="left:1164px;top:84px;width:500px;height:420px;padding:18px 26px"><h3 style="font-size:32px">Recursive self-improvement</h3><p style="position:absolute;left:26px;right:26px;bottom:16px;font-size:24px;margin:0">The agent also defines how it improves, and trains its own successor.</p></div>
-    <svg class="wire icons" viewBox="0 0 1664 744"><path class="axis" d="M0 38H1664"/><path class="axis" d="M14 26L0 38L14 50"/><path class="axis" d="M1650 26L1664 38L1650 50"/><text class="s ink" x="0" y="18" style="font:600 26px var(--sans)">all human</text><text class="s ink end" x="1664" y="18" style="font:600 26px var(--sans)">all AI, by itself</text><circle class="fi" cx="250" cy="38" r="10"/><path d="M250 38V80"/><circle class="fi" cx="1414" cy="38" r="10"/><path d="M1414 38V80"/><g><circle class="fa" cx="832" cy="38" r="12"/><path class="sa" d="M832 38V80"/></g><g transform="translate(120 272) scale(1.2)"><circle cx="0" cy="-34" r="20"/><path d="M-36 38c0-46 72-46 72 0"/></g><path d="M196 266H300" marker-end="url(#ah)"/><g transform="translate(382 272) scale(1.05)" class=""><rect x="-46" y="-34" width="92" height="72" rx="14"/><circle class="dot" cx="-18" cy="-2" r="7"/><circle class="dot" cx="18" cy="-2" r="7"/><path d="M0 -34V-54"/><circle cx="0" cy="-60" r="6"/><path d="M-16 20H16"/></g><text class="s mid" x="248" y="248">data, training</text><g transform="translate(1414 272) scale(1.05)" class=""><rect x="-46" y="-34" width="92" height="72" rx="14"/><circle class="dot" cx="-18" cy="-2" r="7"/><circle class="dot" cx="18" cy="-2" r="7"/><path d="M0 -34V-54"/><circle cx="0" cy="-60" r="6"/><path d="M-16 20H16"/></g><path class=" dash" d="M1502 266A88 88 0 1 1 1414 178" marker-end="url(#ah)"/><g><g transform="translate(650 272) scale(0.9)"><circle cx="0" cy="-34" r="20"/><path d="M-36 38c0-46 72-46 72 0"/></g><path d="M694 266H742" marker-end="url(#ah)"/><g transform="translate(786 266)"><path d="M-30 -40H14L30 -24V40H-30Z"/><path d="M14 -40V-24H30"/><path d="M-16 -8H16M-16 8H16M-16 24H6"/></g><path class="sa" d="M826 266H872" marker-end="url(#ahA)"/><g transform="translate(978 272) scale(1.0)" class="acc"><rect x="-46" y="-34" width="92" height="72" rx="14"/><circle class="dot" cx="-18" cy="-2" r="7"/><circle class="dot" cx="18" cy="-2" r="7"/><path d="M0 -34V-54"/><circle cx="0" cy="-60" r="6"/><path d="M-16 20H16"/></g><path class="sa dash" d="M1064 266A86 86 0 1 1 978 180" marker-end="url(#ahA)"/><text class="s mid" x="786" y="340">recipe</text></g></svg>
-    <div style="left:0px;top:540px;width:500px"><p style="font:600 48px/1.1 var(--serif);color:var(--accent)">Continual</p><p class="txt" style="margin-top:8px;font-size:28px">it keeps going</p></div>
-    <div style="left:582px;top:540px;width:500px"><p style="font:600 48px/1.1 var(--serif);color:var(--accent)">Self</p><p class="txt" style="margin-top:8px;font-size:28px">from experience it generates itself</p></div>
-    <div style="left:1164px;top:540px;width:500px"><p style="font:600 48px/1.1 var(--serif);color:var(--accent)">Improving</p><p class="txt" style="margin-top:8px;font-size:28px">the gains are measurable</p></div>
+    <div class="card ac rv" style="left:582px;top:84px;width:500px;height:420px;padding:18px 26px" data-at="2+"><h3 style="font-size:32px">Continual self-improvement</h3><p style="position:absolute;left:26px;right:26px;bottom:16px;font-size:24px;margin:0">The way it improves is fixed in advance: a recipe that people define. The agent improves from its own experience.</p></div>
+    <div class="card  rv" style="left:1164px;top:84px;width:500px;height:420px;padding:18px 26px" data-at="1+"><h3 style="font-size:32px">Recursive self-improvement</h3><p style="position:absolute;left:26px;right:26px;bottom:16px;font-size:24px;margin:0">The agent also defines how it improves, and trains its own successor.</p></div>
+    <svg class="wire icons" viewBox="0 0 1664 744"><path class="axis" d="M0 38H1664"/><path class="axis" d="M14 26L0 38L14 50"/><path class="axis" d="M1650 26L1664 38L1650 50"/><text class="s ink" x="0" y="18" style="font:600 26px var(--sans)">all human</text><text class="s ink end" x="1664" y="18" style="font:600 26px var(--sans)">all AI, by itself</text><circle class="fi" cx="250" cy="38" r="10"/><path d="M250 38V80"/><circle class="fi fade" cx="1414" cy="38" r="10" data-at="1+"/><path class="fade" d="M1414 38V80" data-at="1+"/><g class="fade" data-at="2+"><circle class="fa" cx="832" cy="38" r="12"/><path class="sa" d="M832 38V80"/></g><g transform="translate(120 272) scale(1.2)"><circle cx="0" cy="-34" r="20"/><path d="M-36 38c0-46 72-46 72 0"/></g><path d="M196 266H300" marker-end="url(#ah)"/><g transform="translate(382 272) scale(1.05)" class=""><rect x="-46" y="-34" width="92" height="72" rx="14"/><circle class="dot" cx="-18" cy="-2" r="7"/><circle class="dot" cx="18" cy="-2" r="7"/><path d="M0 -34V-54"/><circle cx="0" cy="-60" r="6"/><path d="M-16 20H16"/></g><text class="s mid" x="248" y="248">data, training</text><g transform="translate(1414 272) scale(1.05)" class="fade" data-at="1+"><rect x="-46" y="-34" width="92" height="72" rx="14"/><circle class="dot" cx="-18" cy="-2" r="7"/><circle class="dot" cx="18" cy="-2" r="7"/><path d="M0 -34V-54"/><circle cx="0" cy="-60" r="6"/><path d="M-16 20H16"/></g><path class="dash fade" d="M1502 266A88 88 0 1 1 1414 178" marker-end="url(#ah)" data-at="1+"/><g class="fade" data-at="2+"><g transform="translate(650 272) scale(0.9)"><circle cx="0" cy="-34" r="20"/><path d="M-36 38c0-46 72-46 72 0"/></g><path d="M694 266H742" marker-end="url(#ah)"/><g transform="translate(786 266)"><path d="M-30 -40H14L30 -24V40H-30Z"/><path d="M14 -40V-24H30"/><path d="M-16 -8H16M-16 8H16M-16 24H6"/></g><path class="sa" d="M826 266H872" marker-end="url(#ahA)"/><g transform="translate(978 272) scale(1.0)" class="acc"><rect x="-46" y="-34" width="92" height="72" rx="14"/><circle class="dot" cx="-18" cy="-2" r="7"/><circle class="dot" cx="18" cy="-2" r="7"/><path d="M0 -34V-54"/><circle cx="0" cy="-60" r="6"/><path d="M-16 20H16"/></g><path class="sa dash" d="M1064 266A86 86 0 1 1 978 180" marker-end="url(#ahA)"/><text class="s mid" x="786" y="340">recipe</text></g></svg>
+    <div class="rv" style="left:0px;top:540px;width:500px" data-at="3+"><p style="font:600 48px/1.1 var(--serif);color:var(--accent)">Continual</p><p class="txt" style="margin-top:8px;font-size:28px">it keeps going</p></div>
+    <div class="rv" style="left:582px;top:540px;width:500px" data-at="3+"><p style="font:600 48px/1.1 var(--serif);color:var(--accent)">Self</p><p class="txt" style="margin-top:8px;font-size:28px">from experience it generates itself</p></div>
+    <div class="rv" style="left:1164px;top:540px;width:500px" data-at="3+"><p style="font:600 48px/1.1 var(--serif);color:var(--accent)">Improving</p><p class="txt" style="margin-top:8px;font-size:28px">the gains are measurable</p></div>
   </div>
 </section>
 
 <!-- ================= WHY ================= -->
-<section class="slide" id="horizon" data-part="Motivation">
+<section class="slide" id="horizon" data-part="Motivation" data-steps="3">
   <h2>Continual self-improving agents target increasingly long task horizons</h2>
   <div class="fig">
     <div class="shot flat" style="left:0;top:0;width:1130px;height:666px"><img src="assets/horizon-cai.jpg" alt="METR's chart of the task length that frontier models complete, from seconds in 2019 to hours in 2026, with S-curves labelled pretrain, SFT, RL and context management, and an arrow labelled continual learning" style="object-fit:contain"></div>
     <p class="src" style="left:0;top:686px;width:1130px">Figure: Tianle Cai, &ldquo;Dario Says Continual Learning Is Solved. Is It?&rdquo;, April 2026, drawn on METR's time-horizon chart</p>
-    <p class="quote" style="left:1190px;top:6px;width:474px;font-size:31px">&ldquo;The set of efforts aimed at breaking past the feasible horizon of current techniques.&rdquo;</p>
-    <p class="src" style="left:1220px;top:176px">Tianle Cai&rsquo;s definition of continual learning</p>
-    <div class="rule" style="left:1190px;top:250px;width:474px"></div>
-    <div style="left:1190px;top:284px;width:474px"><p class="sh" style="font-size:34px">Within one task</p><p class="cap" style="margin-top:8px">the horizon grew from seconds (2019) to hours (2026)</p></div>
-    <div class="rule" style="left:1190px;top:430px;width:474px"></div>
-    <div style="left:1190px;top:464px;width:474px"><p class="sh a" style="font-size:34px">Across tasks</p><p class="cap" style="margin-top:8px">a deployed model serves thousands of tasks in sequence, which is an even longer horizon</p></div>
+    <p class="quote rv" style="left:1190px;top:6px;width:474px;font-size:31px" data-at="1+">&ldquo;The set of efforts aimed at breaking past the feasible horizon of current techniques.&rdquo;</p>
+    <p class="src rv" style="left:1220px;top:176px" data-at="1+">Tianle Cai&rsquo;s definition of continual learning</p>
+    <div class="rule rv" style="left:1190px;top:250px;width:474px" data-at="2+"></div>
+    <div class="rv" style="left:1190px;top:284px;width:474px" data-at="2+"><p class="sh" style="font-size:34px">Within one task</p><p class="cap" style="margin-top:8px">the horizon grew from seconds (2019) to hours (2026)</p></div>
+    <div class="rule rv" style="left:1190px;top:430px;width:474px" data-at="3+"></div>
+    <div class="rv" style="left:1190px;top:464px;width:474px" data-at="3+"><p class="sh a" style="font-size:34px">Across tasks</p><p class="cap" style="margin-top:8px">a deployed model serves thousands of tasks in sequence, which is an even longer horizon</p></div>
   </div>
 </section>
 
@@ -351,17 +353,17 @@ h2.ol.on.sub{font-size:48px}
   </div>
 </section>
 
-<section class="slide" id="papers" data-part="Motivation">
+<section class="slide" id="papers" data-part="Motivation" data-steps="3">
   <h2>Many recent works enable agents to learn from experience</h2>
   <div class="fig">
     <div class="shot cut pop" style="left:10px;top:0px;width:740px;height:172px;--r:-1.2deg;--d:0.0s"><img src="assets/paper-openclawrl.png" alt="arXiv: OpenClaw-RL: Train Any Agent Simply by Talking"></div>
     <div class="shot cut pop" style="left:872px;top:6px;width:740px;height:172px;--r:1.0deg;--d:0.1s"><img src="assets/paper-sdpo.png" alt="arXiv: Reinforcement Learning via Self-Distillation"></div>
-    <div class="shot cut pop" style="left:60px;top:186px;width:740px;height:172px;--r:0.8deg;--d:0.2s"><img src="assets/paper-gepa.png" alt="arXiv: GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning"></div>
-    <div class="shot cut pop" style="left:850px;top:192px;width:740px;height:172px;--r:-0.8deg;--d:0.3s"><img src="assets/paper-rb.png" alt="arXiv: ReasoningBank: Scaling Agent Self-Evolving with Reasoning Memory"></div>
-    <div class="shot cut pop" style="left:18px;top:372px;width:740px;height:172px;--r:-0.7deg;--d:0.4s"><img src="assets/paper-sdft.png" alt="arXiv: Self-Distillation Enables Continual Learning"></div>
-    <div class="shot cut pop" style="left:884px;top:378px;width:740px;height:172px;--r:1.2deg;--d:0.5s"><img src="assets/paper-tttd.png" alt="arXiv: Learning to Discover at Test Time"></div>
-    <div class="shot cut pop" style="left:48px;top:558px;width:740px;height:172px;--r:1.0deg;--d:0.6s"><img src="assets/paper-ace.png" alt="arXiv: Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models"></div>
-    <div class="shot cut pop" style="left:858px;top:562px;width:740px;height:172px;--r:-1.0deg;--d:0.7s"><img src="assets/paper-sao.png" alt="arXiv: Single-Rollout Asynchronous Optimization for Agentic Reinforcement Learning"></div>
+    <div class="shot cut pop fade" style="left:60px;top:186px;width:740px;height:172px;--r:0.8deg;--d:0.2s" data-at="1+"><img src="assets/paper-gepa.png" alt="arXiv: GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning"></div>
+    <div class="shot cut pop fade" style="left:850px;top:192px;width:740px;height:172px;--r:-0.8deg;--d:0.3s" data-at="1+"><img src="assets/paper-rb.png" alt="arXiv: ReasoningBank: Scaling Agent Self-Evolving with Reasoning Memory"></div>
+    <div class="shot cut pop fade" style="left:18px;top:372px;width:740px;height:172px;--r:-0.7deg;--d:0.4s" data-at="2+"><img src="assets/paper-sdft.png" alt="arXiv: Self-Distillation Enables Continual Learning"></div>
+    <div class="shot cut pop fade" style="left:884px;top:378px;width:740px;height:172px;--r:1.2deg;--d:0.5s" data-at="2+"><img src="assets/paper-tttd.png" alt="arXiv: Learning to Discover at Test Time"></div>
+    <div class="shot cut pop fade" style="left:48px;top:558px;width:740px;height:172px;--r:1.0deg;--d:0.6s" data-at="3+"><img src="assets/paper-ace.png" alt="arXiv: Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models"></div>
+    <div class="shot cut pop fade" style="left:858px;top:562px;width:740px;height:172px;--r:-1.0deg;--d:0.7s" data-at="3+"><img src="assets/paper-sao.png" alt="arXiv: Single-Rollout Asynchronous Optimization for Agentic Reinforcement Learning"></div>
   </div>
 </section>
 
@@ -430,17 +432,17 @@ extract  strategy or lesson</div></div>
   </div>
 </section>
 
-<section class="slide" id="industry" data-part="Motivation" data-title="Companies are merging inference and training into one loop">
+<section class="slide" id="industry" data-part="Motivation" data-title="Companies are merging inference and training into one loop" data-steps="3">
   <h2>Companies are also merging inference and training into one loop</h2>
   <div class="fig">
     <p class="h" style="left:0px;top:0px">Cursor</p>
-    <p class="h" style="left:884px;top:0px">Prime Intellect</p>
-    <p class="h" style="left:60px;top:366px">Trajectory</p>
-    <p class="h" style="left:864px;top:476px">Noeri</p>
+    <p class="h rv" style="left:884px;top:0px" data-at="1+">Prime Intellect</p>
+    <p class="h rv" style="left:60px;top:366px" data-at="2+">Trajectory</p>
+    <p class="h rv" style="left:864px;top:476px" data-at="3+">Noeri</p>
     <div class="shot pop" style="left:0px;top:48px;width:800px;height:273px;--r:-1.0deg;--d:0.0s"><img src="assets/ind-cursor.png" alt="Cursor blog, Mar 26, 2026: Improving Composer through real-time RL"></div>
-    <div class="shot pop" style="left:884px;top:48px;width:760px;height:363px;--r:1.0deg;--d:0.15s"><img src="assets/ind-prime.png" alt="Prime Intellect blog, Feb 10, 2026: The future is models that learn in production. Training and inference collapse into a single, continuous loop"></div>
-    <div class="shot pop" style="left:60px;top:414px;width:620px;height:330px;--r:0.8deg;--d:0.3s"><img src="assets/ind-trajectory.png" alt="Ronak Malde on X, May 27, 2026: announcing Trajectory, the platform for continual learning"></div>
-    <div class="shot pop" style="left:864px;top:524px;width:800px;height:183px;--r:-0.8deg;--d:0.45s"><img src="assets/ind-noeri.png" alt="Noeri blog, Nov 23, 2026: A New Frontier of Self-Improving AIs"></div>
+    <div class="shot pop fade" style="left:884px;top:48px;width:760px;height:363px;--r:1.0deg;--d:0.15s" data-at="1+"><img src="assets/ind-prime.png" alt="Prime Intellect blog, Feb 10, 2026: The future is models that learn in production. Training and inference collapse into a single, continuous loop"></div>
+    <div class="shot pop fade" style="left:60px;top:414px;width:620px;height:330px;--r:0.8deg;--d:0.3s" data-at="2+"><img src="assets/ind-trajectory.png" alt="Ronak Malde on X, May 27, 2026: announcing Trajectory, the platform for continual learning"></div>
+    <div class="shot pop fade" style="left:864px;top:524px;width:800px;height:183px;--r:-0.8deg;--d:0.45s" data-at="3+"><img src="assets/ind-noeri.png" alt="Noeri blog, Nov 23, 2026: A New Frontier of Self-Improving AIs"></div>
   </div>
 </section>
 <!-- ================= PART 2: REEF ================= -->
@@ -601,30 +603,30 @@ extract  strategy or lesson</div></div>
   </div>
 </section>
 
-<section class="slide" id="report" data-part="Reef">
+<section class="slide" id="report" data-part="Reef" data-steps="3">
   <h2>Reef collects feedback through an additional report API</h2>
   <div class="fig">
     <p class="lab" style="left:0;top:12px;color:var(--muted)">One agent run</p>
     <div class="card plain" style="left:0px;top:56px;width:200px;height:92px;padding:12px 16px"><p style="margin:0;font:700 24px/1.2 var(--sans);color:var(--ink)">call 1</p><p style="margin:6px 0 0;font:400 19px/1.2 var(--mono);color:var(--muted)">receipt r1</p></div><div class="card plain" style="left:240px;top:56px;width:200px;height:92px;padding:12px 16px"><p style="margin:0;font:700 24px/1.2 var(--sans);color:var(--ink)">call 2</p><p style="margin:6px 0 0;font:400 19px/1.2 var(--mono);color:var(--muted)">receipt r2</p></div><div class="card plain" style="left:480px;top:56px;width:200px;height:92px;padding:12px 16px"><p style="margin:0;font:700 24px/1.2 var(--sans);color:var(--ink)">call 3</p><p style="margin:6px 0 0;font:400 19px/1.2 var(--mono);color:var(--muted)">receipt r3</p></div>
-    <p class="lab" style="left:760px;top:12px;color:var(--muted)">Feedback, after the run</p>
-    <div class="card ac" style="left:740px;top:240px;width:260px;height:110px;padding:12px 18px"><p style="margin:0;font:700 24px/1.2 var(--sans);color:var(--ink)">report</p>
+    <p class="lab rv" style="left:760px;top:12px;color:var(--muted)" data-at="1+">Feedback, after the run</p>
+    <div class="card ac rv" style="left:740px;top:240px;width:260px;height:110px;padding:12px 18px" data-at="1+"><p style="margin:0;font:700 24px/1.2 var(--sans);color:var(--ink)">report</p>
       <p style="margin:6px 0 0;font:400 19px/1.3 var(--mono);color:var(--muted)">references: [r3]</p></div>
     <svg class="wire" viewBox="0 0 1664 744">
       <path d="M204 102H234" marker-end="url(#ah)"/><path d="M444 102H474" marker-end="url(#ah)"/>
-      <path class="sm" d="M0 170H680"/><text class="s" x="0" y="204" style="font-size:22px">Reef follows the links from the last call back to the first</text>
-      <path class="sa" d="M870 60V232" marker-end="url(#ahA)"/>
-      <path class="sa dash" d="M736 300H580V154" marker-end="url(#ahA)"/>
+      <path class="sm fade" d="M0 170H680" data-at="2+"/><text class="s fade" x="0" y="204" style="font-size:22px" data-at="2+">Reef follows the links from the last call back to the first</text>
+      <path class="sa fade" d="M870 60V232" marker-end="url(#ahA)" data-at="1+"/>
+      <path class="sa dash fade" d="M736 300H580V154" marker-end="url(#ahA)" data-at="2+"/>
       <path class="sm w2" d="M0 400H1000" marker-end="url(#ahM)"/><text class="s" x="1000" y="436" style="font-size:22px;text-anchor:end">time</text>
     </svg>
-    <p class="txt" style="left:0;top:480px;width:1000px;font-size:28px">A report carries a score, text feedback, a demonstration, or feedback from the environment such as errors and test output.</p>
-    <div style="left:1060px;top:0;width:604px">
+    <p class="txt rv" style="left:0;top:480px;width:1000px;font-size:28px" data-at="3+">A report carries a score, text feedback, a demonstration, or feedback from the environment such as errors and test output.</p>
+    <div class="rv" style="left:1060px;top:0;width:604px" data-at="3+">
       <div class="codeb lines" style="font-size:18px"><span class="ln">client.post("/reef/report", json={</span><span class="ln hl">    "references": [receipt],<b class="mk">1</b></span><span class="ln hl">    "score": 0,<b class="mk">2</b></span><span class="ln hl">    "feedback": "wrong answer",</span><span class="ln hl">    "metadata": {"teacher_context": demo},<b class="mk">3</b></span><span class="ln">})</span></div>
       <div class="capts"><p><i>1</i>the receipt of the last call of the run</p><p><i>2</i>a score, text feedback, or both</p><p><i>3</i>fields that the recipe&rsquo;s report type defines</p></div>
     </div>
   </div>
 </section>
 
-<section class="slide" id="evolve" data-part="Reef">
+<section class="slide" id="evolve" data-part="Reef" data-steps="1">
   <h2>A new model version is loaded into the running engine;<br>a new harness version is installed in the agent as a plugin</h2>
   <div class="fig">
     <div class="card" style="left:0;top:0;width:808px;height:540px">
@@ -636,7 +638,7 @@ extract  strategy or lesson</div></div>
       <p style="position:absolute;left:26px;top:390px;margin:0;font-size:26px;color:var(--ink)">With checkpoint slots, the new version loads into spare</p><p style="position:absolute;left:26px;top:428px;margin:0;font-size:26px;color:var(--ink)">engines while the current one serves: no pause.</p>
       <p style="position:absolute;left:26px;top:476px;margin:0;font-size:26px;color:var(--ink)">Agents keep calling the same endpoint.</p>
     </div>
-    <div class="card ac" style="left:856px;top:0;width:808px;height:540px">
+    <div class="card ac rv" style="left:856px;top:0;width:808px;height:540px" data-at="1+">
       <h3>Harness</h3>
       <div style="position:absolute;left:26px;top:166px;width:176px;height:140px;border:2px solid var(--accent);border-radius:10px;padding:16px 8px"><p style="margin:0;font:700 26px/1.2 var(--sans);color:var(--ink);font-size:22px;text-align:center">Harness tree</p></div>
       <div style="position:absolute;left:44px;top:232px;width:140px;height:52px;background:var(--accent);color:#fff;border:2px solid var(--accent);border-radius:8px;font:600 22px/48px var(--sans);text-align:center">v4</div>
@@ -648,11 +650,11 @@ extract  strategy or lesson</div></div>
       <p style="position:absolute;left:26px;top:390px;margin:0;font-size:26px;color:var(--ink)">Installed as the agent&rsquo;s own plugin.</p>
       <p style="position:absolute;left:26px;top:438px;margin:0;font-size:26px;color:var(--ink)">Before each session, reef-client checks for a new</p><p style="position:absolute;left:26px;top:476px;margin:0;font-size:26px;color:var(--ink)">version and pulls the new plugin.</p>
     </div>
-    <svg class="wire" viewBox="0 0 1664 744"><path d="M170 236H310" marker-end="url(#ah)"/><text class="mid" x="240" y="222" style="font-size:20px">same endpoint</text><path class="st w2" d="M510 256H570" marker-end="url(#ah)"/><text class="mid" x="426" y="312" style="font-size:19px">slot 1</text><text class="mid" x="664" y="312" style="font-size:19px">slot 2</text><text class="mid" x="540" y="244" style="font-size:19px">switch</text><path class="sa" d="M1062 236H1088" marker-end="url(#ahA)"/><path class="sa" d="M1216 236H1242" marker-end="url(#ahA)"/></svg>
+    <svg class="wire" viewBox="0 0 1664 744"><path d="M170 236H310" marker-end="url(#ah)"/><text class="mid" x="240" y="222" style="font-size:20px">same endpoint</text><path class="st w2" d="M510 256H570" marker-end="url(#ah)"/><text class="mid" x="426" y="312" style="font-size:19px">slot 1</text><text class="mid" x="664" y="312" style="font-size:19px">slot 2</text><text class="mid" x="540" y="244" style="font-size:19px">switch</text><path class="sa fade" d="M1062 236H1088" marker-end="url(#ahA)" data-at="1+"/><path class="sa fade" d="M1216 236H1242" marker-end="url(#ahA)" data-at="1+"/></svg>
   </div>
 </section>
 
-<section class="slide" id="harness-tree" data-part="Reef">
+<section class="slide" id="harness-tree" data-part="Reef" data-steps="3">
   <h2>Reef represents a harness as a file tree; an adapter packs it as each agent&rsquo;s own plugin</h2>
   <div class="fig">
     <div class="card" style="left:0;top:0;width:500px;height:500px"><h3>Harness tree</h3>
@@ -665,22 +667,22 @@ extract  strategy or lesson</div></div>
 ├─ commands/
 ├─ extensions/
 └─ config/</div></div>
-    <div class="card ac" style="left:590px;top:170px;width:500px;height:160px;border-style:dashed"><h3>Adapter</h3>
+    <div class="card ac rv" style="left:590px;top:170px;width:500px;height:160px;border-style:dashed" data-at="1+"><h3>Adapter</h3>
       <p>writes the tree in the agent&rsquo;s plugin format</p></div>
-    <div class="card plain" style="left:1180px;top:0px;width:484px;height:84px;padding:8px 24px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start"><h3 style="font-size:30px">Claude Code</h3><code style="font:400 18px/1.3 var(--mono);color:var(--muted);margin-top:2px">claude plugin install reef@reef</code></div>
-    <div class="card plain" style="left:1180px;top:104px;width:484px;height:84px;padding:8px 24px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start"><h3 style="font-size:30px">Codex</h3><code style="font:400 18px/1.3 var(--mono);color:var(--muted);margin-top:2px">codex plugin add reef@reef</code></div>
-    <div class="card plain" style="left:1180px;top:208px;width:484px;height:84px;padding:8px 24px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start"><h3 style="font-size:30px">OpenCode</h3><code style="font:400 18px/1.3 var(--mono);color:var(--muted);margin-top:2px">opencode plugin -g &lt;install&gt;/plugin</code></div>
-    <div class="card plain" style="left:1180px;top:312px;width:484px;height:84px;padding:8px 24px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start"><h3 style="font-size:30px">pi</h3><code style="font:400 18px/1.3 var(--mono);color:var(--muted);margin-top:2px">pi install &lt;install&gt;/plugin</code></div>
-    <div class="card plain" style="left:1180px;top:416px;width:484px;height:84px;padding:18px 24px;display:flex;align-items:center"><h3 style="font-size:32px">other agents</h3></div>
-    <svg class="wire" viewBox="0 0 1664 744"><path d="M506 250H584" marker-end="url(#ah)"/>
-      <path class="sa" d="M1096 250H1130V42H1174" marker-end="url(#ahA)"/><path class="sa" d="M1130 146H1174" marker-end="url(#ahA)"/><path class="sa" d="M1130 250H1174" marker-end="url(#ahA)"/><path class="sa" d="M1130 250V354H1174" marker-end="url(#ahA)"/><path class="sa" d="M1130 354V458H1174" marker-end="url(#ahA)"/></svg>
-    <div style="left:0px;top:560px;width:500px"><p style="font:600 34px/1.2 var(--serif);color:var(--accent)">Versioned</p><p class="txt" style="margin-top:8px;font-size:26px">Every tree is a Git snapshot.</p></div>
-    <div style="left:582px;top:560px;width:500px"><p style="font:600 34px/1.2 var(--serif);color:var(--accent)">Editable</p><p class="txt" style="margin-top:8px;font-size:26px">A method improves it by editing files.</p></div>
-    <div style="left:1164px;top:560px;width:500px"><p style="font:600 34px/1.2 var(--serif);color:var(--accent)">Pluggable</p><p class="txt" style="margin-top:8px;font-size:26px">Installed and removed as a plugin.</p></div>
+    <div class="card plain rv" style="left:1180px;top:0px;width:484px;height:84px;padding:8px 24px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start" data-at="2+"><h3 style="font-size:30px">Claude Code</h3><code style="font:400 18px/1.3 var(--mono);color:var(--muted);margin-top:2px">claude plugin install reef@reef</code></div>
+    <div class="card plain rv" style="left:1180px;top:104px;width:484px;height:84px;padding:8px 24px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start" data-at="2+"><h3 style="font-size:30px">Codex</h3><code style="font:400 18px/1.3 var(--mono);color:var(--muted);margin-top:2px">codex plugin add reef@reef</code></div>
+    <div class="card plain rv" style="left:1180px;top:208px;width:484px;height:84px;padding:8px 24px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start" data-at="2+"><h3 style="font-size:30px">OpenCode</h3><code style="font:400 18px/1.3 var(--mono);color:var(--muted);margin-top:2px">opencode plugin -g &lt;install&gt;/plugin</code></div>
+    <div class="card plain rv" style="left:1180px;top:312px;width:484px;height:84px;padding:8px 24px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start" data-at="2+"><h3 style="font-size:30px">pi</h3><code style="font:400 18px/1.3 var(--mono);color:var(--muted);margin-top:2px">pi install &lt;install&gt;/plugin</code></div>
+    <div class="card plain rv" style="left:1180px;top:416px;width:484px;height:84px;padding:18px 24px;display:flex;align-items:center" data-at="2+"><h3 style="font-size:32px">other agents</h3></div>
+    <svg class="wire" viewBox="0 0 1664 744"><path class="fade" d="M506 250H584" marker-end="url(#ah)" data-at="1+"/>
+      <path class="sa fade" d="M1096 250H1130V42H1174" marker-end="url(#ahA)" data-at="2+"/><path class="sa fade" d="M1130 146H1174" marker-end="url(#ahA)" data-at="2+"/><path class="sa fade" d="M1130 250H1174" marker-end="url(#ahA)" data-at="2+"/><path class="sa fade" d="M1130 250V354H1174" marker-end="url(#ahA)" data-at="2+"/><path class="sa fade" d="M1130 354V458H1174" marker-end="url(#ahA)" data-at="2+"/></svg>
+    <div class="rv" style="left:0px;top:560px;width:500px" data-at="3+"><p style="font:600 34px/1.2 var(--serif);color:var(--accent)">Versioned</p><p class="txt" style="margin-top:8px;font-size:26px">Every tree is a Git snapshot.</p></div>
+    <div class="rv" style="left:582px;top:560px;width:500px" data-at="3+"><p style="font:600 34px/1.2 var(--serif);color:var(--accent)">Editable</p><p class="txt" style="margin-top:8px;font-size:26px">A method improves it by editing files.</p></div>
+    <div class="rv" style="left:1164px;top:560px;width:500px" data-at="3+"><p style="font:600 34px/1.2 var(--serif);color:var(--accent)">Pluggable</p><p class="txt" style="margin-top:8px;font-size:26px">Installed and removed as a plugin.</p></div>
   </div>
 </section>
 
-<section class="slide" id="adapter-example" data-part="Reef">
+<section class="slide" id="adapter-example" data-part="Reef" data-steps="5">
   <h2>Example: the OpenCode adapter is one YAML file that says how Reef installs, configures and runs the agent</h2>
   <div class="fig">
     <div class="codeb" style="left:0;top:0;width:900px;font-size:20px;line-height:1.5;padding:14px 18px"><span class="c"># reef/harness/adapters/opencode/adapter.yaml</span>
@@ -703,31 +705,31 @@ name: opencode
 <span class="k">run</span>:
   task:
     argv: ["run", "--format", "json", "--auto", "--", "{task}"]</div>
-    <p class="note" style="font-size:24px;left:960px;top:74px;width:704px;border-color:var(--accent)"><b>install</b> &nbsp;The agent and its pinned version.</p>
-    <p class="note" style="font-size:24px;left:960px;top:194px;width:704px;border-color:var(--accent)"><b>evolve</b> &nbsp;Where each part of the harness tree is written for this agent.</p>
-    <p class="note" style="font-size:24px;left:960px;top:308px;width:704px;border-color:var(--accent)"><b>sessions</b> &nbsp;Where the agent stores its transcripts.</p>
-    <p class="note" style="font-size:24px;left:960px;top:392px;width:704px;border-color:var(--accent)"><b>model</b> &nbsp;How the agent&rsquo;s own config points at Reef&rsquo;s model endpoint.</p>
-    <p class="note" style="font-size:24px;left:960px;top:524px;width:704px;border-color:var(--accent)"><b>run</b> &nbsp;The command that starts the agent on one task.</p>
+    <p class="note rv" style="font-size:24px;left:960px;top:74px;width:704px;border-color:var(--accent)" data-at="1+"><b>install</b> &nbsp;The agent and its pinned version.</p>
+    <p class="note rv" style="font-size:24px;left:960px;top:194px;width:704px;border-color:var(--accent)" data-at="2+"><b>evolve</b> &nbsp;Where each part of the harness tree is written for this agent.</p>
+    <p class="note rv" style="font-size:24px;left:960px;top:308px;width:704px;border-color:var(--accent)" data-at="3+"><b>sessions</b> &nbsp;Where the agent stores its transcripts.</p>
+    <p class="note rv" style="font-size:24px;left:960px;top:392px;width:704px;border-color:var(--accent)" data-at="4+"><b>model</b> &nbsp;How the agent&rsquo;s own config points at Reef&rsquo;s model endpoint.</p>
+    <p class="note rv" style="font-size:24px;left:960px;top:524px;width:704px;border-color:var(--accent)" data-at="5+"><b>run</b> &nbsp;The command that starts the agent on one task.</p>
   </div>
 </section>
 
-<section class="slide" id="harness-train" data-part="Reef">
+<section class="slide" id="harness-train" data-part="Reef" data-steps="2">
   <h2>Harness training: a method edits the tree, and Reef validates the tree for the agent</h2>
   <div class="fig">
     <div class="card ac" style="left:0px;top:0;width:808px;height:420px;padding:22px 28px"><p class="lab" style="color:var(--muted)">1</p><h3 style="margin-top:4px;font-size:36px">Edit the tree</h3><p style="margin-top:10px;font-size:25px">A method reads the scored runs and edits files of the tree in a workspace.</p><div class="codeb" style="position:relative;margin-top:24px;font-size:24px"><span class="c">  harness/rules.md</span>
 <span class="g">+ Check the units before you answer.</span>
 <span class="c">  harness/skills/</span>
 <span class="g">+   unit-check/SKILL.md</span></div></div>
-    <div class="card te" style="left:856px;top:0;width:808px;height:420px;padding:22px 28px"><p class="lab" style="color:var(--muted)">2</p><h3 style="margin-top:4px;font-size:36px">Validate the tree</h3><p style="margin-top:10px;font-size:25px">Every file must belong to a part of the agent&rsquo;s adapter and pass its format&rsquo;s checks, and the tree must render as the agent&rsquo;s plugin.</p><div class="codeb" style="position:relative;margin-top:24px;font-size:21px;white-space:pre-wrap"><span class="c">&gt;&gt;&gt; services.check(tree).problems</span>
+    <div class="card te rv" style="left:856px;top:0;width:808px;height:420px;padding:22px 28px" data-at="1+"><p class="lab" style="color:var(--muted)">2</p><h3 style="margin-top:4px;font-size:36px">Validate the tree</h3><p style="margin-top:10px;font-size:25px">Every file must belong to a part of the agent&rsquo;s adapter and pass its format&rsquo;s checks, and the tree must render as the agent&rsquo;s plugin.</p><div class="codeb" style="position:relative;margin-top:24px;font-size:21px;white-space:pre-wrap"><span class="c">&gt;&gt;&gt; services.check(tree).problems</span>
 <span class="k">notes.txt: not a path of the claude harness tree,
 which takes rules.md, skills/{name}/SKILL.md, &hellip;</span>
 <span class="k">skills/unit-check/SKILL.md: the file is empty</span></div></div>
-    <svg class="wire" viewBox="0 0 1664 744"><path d="M812 210H850" marker-end="url(#ah)"/></svg>
-    <p class="txt" style="left:0;top:462px;width:1664px;font-size:26px;color:var(--muted)">A valid tree is then evaluated on tasks; a better one becomes the version that agents pull.</p>
+    <svg class="wire" viewBox="0 0 1664 744"><path class="fade" d="M812 210H850" marker-end="url(#ah)" data-at="1+"/></svg>
+    <p class="txt rv" style="left:0;top:462px;width:1664px;font-size:26px;color:var(--muted)" data-at="2+">A valid tree is then evaluated on tasks; a better one becomes the version that agents pull.</p>
   </div>
 </section>
 
-<section class="slide" id="flow" data-part="Reef">
+<section class="slide" id="flow" data-part="Reef" data-steps="9">
   <style>#flow .sbox{display:flex;align-items:center}</style>
   <h2>Reef architecture: the services that turn a model call and its report into a new version</h2>
   <div class="fig">
@@ -737,54 +739,54 @@ which takes rules.md, skills/{name}/SKILL.md, &hellip;</span>
     <div class="lane" style="left:840px"><p style="color:#9a6212">samples</p></div>
     <div class="lane" style="left:1120px"><p style="color:#8b2c6f">training</p></div>
     <div class="lane" style="left:1400px"><p style="color:#4f7a28">evaluation</p></div>
-    <div class="sbox" style="left:288px;top:56px;height:62px;border-color:#2f5fa3"><i style="background:#2f5fa3">1</i><b>Answers the call</b></div>
-    <div class="sbox" style="left:568px;top:132px;height:62px;border-color:#0b7a6e"><i style="background:#0b7a6e">2</i><b>Checks the report</b></div>
-    <div class="sbox" style="left:848px;top:208px;height:62px;border-color:#9a6212"><i style="background:#9a6212">3</i><b>Makes samples</b></div>
-    <div class="sbox" style="left:568px;top:284px;height:62px;border-color:#0b7a6e"><i style="background:#0b7a6e">4</i><b>Makes a job</b></div>
-    <div class="sbox" style="left:1128px;top:360px;height:62px;border-color:#8b2c6f"><i style="background:#8b2c6f">5</i><b>Trains the job</b></div>
-    <div class="sbox" style="left:568px;top:436px;height:62px;border-color:#0b7a6e"><i style="background:#0b7a6e">6</i><b>Commits a version</b></div>
-    <div class="sbox" style="left:1408px;top:512px;height:62px;border-color:#4f7a28"><i style="background:#4f7a28">7</i><b>Scores it on tasks</b></div>
-    <div class="sbox" style="left:568px;top:588px;height:62px;border-color:#0b7a6e"><i style="background:#0b7a6e">8</i><b>Activates it</b></div>
-    <div class="sbox" style="left:288px;top:664px;height:62px;border-color:#2f5fa3"><i style="background:#2f5fa3">9</i><b>Serves it</b></div>
+    <div class="sbox rv" style="left:288px;top:56px;height:62px;border-color:#2f5fa3" data-at="1+"><i style="background:#2f5fa3">1</i><b>Answers the call</b></div>
+    <div class="sbox rv" style="left:568px;top:132px;height:62px;border-color:#0b7a6e" data-at="2+"><i style="background:#0b7a6e">2</i><b>Checks the report</b></div>
+    <div class="sbox rv" style="left:848px;top:208px;height:62px;border-color:#9a6212" data-at="3+"><i style="background:#9a6212">3</i><b>Makes samples</b></div>
+    <div class="sbox rv" style="left:568px;top:284px;height:62px;border-color:#0b7a6e" data-at="4+"><i style="background:#0b7a6e">4</i><b>Makes a job</b></div>
+    <div class="sbox rv" style="left:1128px;top:360px;height:62px;border-color:#8b2c6f" data-at="5+"><i style="background:#8b2c6f">5</i><b>Trains the job</b></div>
+    <div class="sbox rv" style="left:568px;top:436px;height:62px;border-color:#0b7a6e" data-at="6+"><i style="background:#0b7a6e">6</i><b>Commits a version</b></div>
+    <div class="sbox rv" style="left:1408px;top:512px;height:62px;border-color:#4f7a28" data-at="7+"><i style="background:#4f7a28">7</i><b>Scores it on tasks</b></div>
+    <div class="sbox rv" style="left:568px;top:588px;height:62px;border-color:#0b7a6e" data-at="8+"><i style="background:#0b7a6e">8</i><b>Activates it</b></div>
+    <div class="sbox rv" style="left:288px;top:664px;height:62px;border-color:#2f5fa3" data-at="9+"><i style="background:#2f5fa3">9</i><b>Serves it</b></div>
     <div class="sbox you" style="left:8px;top:56px;height:62px"><b>Calls the model</b></div>
-    <div class="sbox you" style="left:8px;top:132px;height:62px"><b>Reports the run</b></div>
-    <div class="sbox you" style="left:8px;top:664px;height:62px"><b>Calls again</b></div>
-    <svg class="wire" viewBox="0 0 1664 744"><path d="M256 87H282" marker-end="url(#ah)"/><path d="M256 163H562" marker-end="url(#ah)"/><path d="M286 695H260" marker-end="url(#ah)"/><path d="M816 163H971V202" marker-end="url(#ah)"/><path d="M846 239H691V278" marker-end="url(#ah)"/><path d="M816 315H1251V354" marker-end="url(#ah)"/><path d="M1126 391H691V430" marker-end="url(#ah)"/><path d="M816 467H1531V506" marker-end="url(#ah)"/><path d="M1406 543H691V582" marker-end="url(#ah)"/><path d="M566 619H411V658" marker-end="url(#ah)"/><path d="M651 500V582" marker-end="url(#ah)"/></svg>
+    <div class="sbox you rv" style="left:8px;top:132px;height:62px" data-at="2+"><b>Reports the run</b></div>
+    <div class="sbox you rv" style="left:8px;top:664px;height:62px" data-at="9+"><b>Calls again</b></div>
+    <svg class="wire" viewBox="0 0 1664 744"><path class="fade" d="M256 87H282" marker-end="url(#ah)" data-at="1+"/><path class="fade" d="M256 163H562" marker-end="url(#ah)" data-at="2+"/><path class="fade" d="M286 695H260" marker-end="url(#ah)" data-at="9+"/><path class="fade" d="M816 163H971V202" marker-end="url(#ah)" data-at="3+"/><path class="fade" d="M846 239H691V278" marker-end="url(#ah)" data-at="4+"/><path class="fade" d="M816 315H1251V354" marker-end="url(#ah)" data-at="5+"/><path class="fade" d="M1126 391H691V430" marker-end="url(#ah)" data-at="6+"/><path class="fade" d="M816 467H1531V506" marker-end="url(#ah)" data-at="7+"/><path class="fade" d="M1406 543H691V582" marker-end="url(#ah)" data-at="8+"/><path class="fade" d="M566 619H411V658" marker-end="url(#ah)" data-at="9+"/><path class="fade" d="M651 500V582" marker-end="url(#ah)" data-at="8+"/></svg>
   </div>
 </section>
 
-<section class="slide" id="services" data-part="Reef">
+<section class="slide" id="services" data-part="Reef" data-steps="3">
   <h2>Six services run the loop; the control service assigns work through queues in a shared store</h2>
   <div class="fig">
     <div class="abs layer" style="left:310px;top:0;width:1354px;height:744px">
     <p class="lab" style="left:0;top:136px;color:var(--muted)">Request path</p>
-    <p class="lab a" style="left:744px;top:0">Learning path</p>
+    <p class="lab a rv" style="left:744px;top:0" data-at="2+">Learning path</p>
     <div class="card " style="left:0px;top:180px;width:300px;height:124px;padding:14px 20px"><h3 style="font-size:30px">inference</h3><p style="font-size:21px;line-height:1.35">answers model calls and stores each call</p></div>
     <div class="card " style="left:0px;top:320px;width:300px;height:124px;padding:14px 20px"><h3 style="font-size:30px">harness</h3><p style="font-size:21px;line-height:1.35">gives agents the current harness</p></div>
-        <div class="card ac" style="left:744px;top:40px;width:300px;height:124px;padding:14px 20px"><h3 style="font-size:30px">control</h3><p style="font-size:21px;line-height:1.35">owns the loop: reports, jobs, versions</p></div>
-    <div class="card ac" style="left:744px;top:180px;width:300px;height:124px;padding:14px 20px"><h3 style="font-size:30px">samples</h3><p style="font-size:21px;line-height:1.35">turns reports into samples</p></div>
-    <div class="card ac" style="left:744px;top:320px;width:300px;height:124px;padding:14px 20px"><h3 style="font-size:30px">training</h3><p style="font-size:21px;line-height:1.35">runs each training job</p></div>
-    <div class="card ac" style="left:744px;top:460px;width:300px;height:124px;padding:14px 20px"><h3 style="font-size:30px">evaluation</h3><p style="font-size:21px;line-height:1.35">scores a version on tasks</p></div>
-    <div class="card te" style="left:372px;top:40px;width:300px;height:544px;padding:0;text-align:center">
+        <div class="card ac rv" style="left:744px;top:40px;width:300px;height:124px;padding:14px 20px" data-at="2+"><h3 style="font-size:30px">control</h3><p style="font-size:21px;line-height:1.35">owns the loop: reports, jobs, versions</p></div>
+    <div class="card ac rv" style="left:744px;top:180px;width:300px;height:124px;padding:14px 20px" data-at="2+"><h3 style="font-size:30px">samples</h3><p style="font-size:21px;line-height:1.35">turns reports into samples</p></div>
+    <div class="card ac rv" style="left:744px;top:320px;width:300px;height:124px;padding:14px 20px" data-at="2+"><h3 style="font-size:30px">training</h3><p style="font-size:21px;line-height:1.35">runs each training job</p></div>
+    <div class="card ac rv" style="left:744px;top:460px;width:300px;height:124px;padding:14px 20px" data-at="2+"><h3 style="font-size:30px">evaluation</h3><p style="font-size:21px;line-height:1.35">scores a version on tasks</p></div>
+    <div class="card te rv" style="left:372px;top:40px;width:300px;height:544px;padding:0;text-align:center" data-at="1+">
       <h3 style="position:absolute;left:0;right:0;top:22px;font-size:32px">Shared store</h3>
       <div style="position:absolute;left:20px;right:20px;top:84px;height:118px;border:1.5px solid var(--teal);border-radius:8px;padding:0 16px;display:flex;align-items:center;justify-content:center"><p style="margin:0;font:700 26px/1.2 var(--sans);color:var(--ink)">Data store</p></div>
       <div style="position:absolute;left:20px;right:20px;top:218px;height:118px;border:1.5px solid var(--teal);border-radius:8px;padding:0 16px;display:flex;align-items:center;justify-content:center"><p style="margin:0;font:700 26px/1.2 var(--sans);color:var(--ink)">Work queues</p></div>
       <div style="position:absolute;left:20px;right:20px;top:352px;height:118px;border:1.5px solid var(--teal);border-radius:8px;padding:0 16px;display:flex;align-items:center;justify-content:center"><p style="margin:0;font:700 26px/1.2 var(--sans);color:var(--ink)">Versions</p></div>
       <p class="src" style="position:absolute;left:0;right:0;top:494px;margin:0">SQLite or PostgreSQL</p>
     </div>
-    <svg class="wire" viewBox="0 0 1664 744" style="width:1664px;height:744px"><path d="M306 242H366" marker-start="url(#ah)" marker-end="url(#ah)"/><path d="M306 382H366" marker-start="url(#ah)" marker-end="url(#ah)"/><path class="sa" d="M678 102H738" marker-start="url(#ahA)" marker-end="url(#ahA)"/><path class="sa" d="M678 242H738" marker-start="url(#ahA)" marker-end="url(#ahA)"/><path class="sa" d="M678 382H738" marker-start="url(#ahA)" marker-end="url(#ahA)"/><path class="sa" d="M678 522H738" marker-start="url(#ahA)" marker-end="url(#ahA)"/></svg>
+    <svg class="wire" viewBox="0 0 1664 744" style="width:1664px;height:744px"><path class="fade" d="M306 242H366" marker-start="url(#ah)" marker-end="url(#ah)" data-at="1+"/><path class="fade" d="M306 382H366" marker-start="url(#ah)" marker-end="url(#ah)" data-at="1+"/><path class="sa fade" d="M678 102H738" marker-start="url(#ahA)" marker-end="url(#ahA)" data-at="2+"/><path class="sa fade" d="M678 242H738" marker-start="url(#ahA)" marker-end="url(#ahA)" data-at="2+"/><path class="sa fade" d="M678 382H738" marker-start="url(#ahA)" marker-end="url(#ahA)" data-at="2+"/><path class="sa fade" d="M678 522H738" marker-start="url(#ahA)" marker-end="url(#ahA)" data-at="2+"/></svg>
     </div>
-    <p class="txt" style="left:0;top:640px;width:1664px;font-size:30px">Reef uses a microservice architecture: the services work together through the shared store.</p>
+    <p class="txt rv" style="left:0;top:640px;width:1664px;font-size:30px" data-at="3+">Reef uses a microservice architecture: the services work together through the shared store.</p>
   </div>
 </section>
 
-<section class="slide" id="production" data-part="Reef">
+<section class="slide" id="production" data-part="Reef" data-steps="2">
   <h2>Separate services let inference and training run on different resources, and scale on their own</h2>
   <div class="fig">
     <div class="card" style="left:0px;top:0;width:520px;height:420px;padding:24px 28px"><div style="position:absolute;left:28px;right:28px;bottom:26px"><h3 style="font-size:34px">Inference on the device, training in the cloud</h3></div></div>
-    <div class="card" style="left:572px;top:0;width:520px;height:420px;padding:24px 28px"><div style="position:absolute;left:28px;right:28px;bottom:26px"><h3 style="font-size:34px">A stopped job resumes on another worker</h3></div></div>
-    <div class="card" style="left:1144px;top:0;width:520px;height:420px;padding:24px 28px"><div style="position:absolute;left:28px;right:28px;bottom:26px"><h3 style="font-size:34px">Each service scales by adding replicas</h3></div></div>
-    <svg class="wire icons" viewBox="0 0 1664 744"><g transform="translate(120 170)"><rect x="-38" y="-66" width="76" height="132" rx="14"/><path d="M-12 50H12"/></g><g transform="translate(404 160) scale(0.82)"><path d="M-74 36a40 40 0 0 1 6-78a56 56 0 0 1 106-8a44 44 0 0 1 28 86Z"/></g><path class="sa" d="M172 142H296" marker-end="url(#ahA)"/><path class="st" d="M296 198H172" marker-end="url(#ahT)"/><text class="s acc mid" x="234" y="122">experience</text><text class="s tea mid" x="234" y="234">new version</text><text class="s mid" x="120" y="278">inference</text><text class="s mid" x="404" y="278">training</text><rect class="sm" x="630" y="124" width="124" height="92" rx="12"/><path class="sa w3" d="M662 140L722 200M722 140L662 200"/><rect class="st" x="902" y="124" width="124" height="92" rx="12"/><path class="st" d="M764 170H894" marker-end="url(#ahT)"/><text class="s tea mid" x="829" y="150">checkpoint</text><text class="s mid" x="692" y="278">worker 1</text><text class="s mid" x="964" y="278">worker 2</text><rect class="" x="1202" y="124" width="124" height="92" rx="12"/><path d="M1338 170H1408" marker-end="url(#ah)"/><rect class="st" x="1432" y="106" width="124" height="92" rx="12" style="fill:var(--card)"/><rect class="st" x="1454" y="128" width="124" height="92" rx="12" style="fill:var(--card)"/><rect class="st" x="1476" y="150" width="124" height="92" rx="12" style="fill:var(--card)"/><text class="s mid" x="1264" y="278">1 replica</text><text class="s tea mid" x="1516" y="278">N replicas</text></svg>
+    <div class="card rv" style="left:572px;top:0;width:520px;height:420px;padding:24px 28px" data-at="1+"><div style="position:absolute;left:28px;right:28px;bottom:26px"><h3 style="font-size:34px">A stopped job resumes on another worker</h3></div></div>
+    <div class="card rv" style="left:1144px;top:0;width:520px;height:420px;padding:24px 28px" data-at="2+"><div style="position:absolute;left:28px;right:28px;bottom:26px"><h3 style="font-size:34px">Each service scales by adding replicas</h3></div></div>
+    <svg class="wire icons" viewBox="0 0 1664 744"><g transform="translate(120 170)"><rect x="-38" y="-66" width="76" height="132" rx="14"/><path d="M-12 50H12"/></g><g transform="translate(404 160) scale(0.82)"><path d="M-74 36a40 40 0 0 1 6-78a56 56 0 0 1 106-8a44 44 0 0 1 28 86Z"/></g><path class="sa" d="M172 142H296" marker-end="url(#ahA)"/><path class="st" d="M296 198H172" marker-end="url(#ahT)"/><text class="s acc mid" x="234" y="122">experience</text><text class="s tea mid" x="234" y="234">new version</text><text class="s mid" x="120" y="278">inference</text><text class="s mid" x="404" y="278">training</text><rect class="sm fade" x="630" y="124" width="124" height="92" rx="12" data-at="1+"/><path class="sa w3 fade" d="M662 140L722 200M722 140L662 200" data-at="1+"/><rect class="st fade" x="902" y="124" width="124" height="92" rx="12" data-at="1+"/><path class="st fade" d="M764 170H894" marker-end="url(#ahT)" data-at="1+"/><text class="s tea mid fade" x="829" y="150" data-at="1+">checkpoint</text><text class="s mid fade" x="692" y="278" data-at="1+">worker 1</text><text class="s mid fade" x="964" y="278" data-at="1+">worker 2</text><rect class="fade" x="1202" y="124" width="124" height="92" rx="12" data-at="2+"/><path class="fade" d="M1338 170H1408" marker-end="url(#ah)" data-at="2+"/><rect class="st fade" x="1432" y="106" width="124" height="92" rx="12" style="fill:var(--card)" data-at="2+"/><rect class="st fade" x="1454" y="128" width="124" height="92" rx="12" style="fill:var(--card)" data-at="2+"/><rect class="st fade" x="1476" y="150" width="124" height="92" rx="12" style="fill:var(--card)" data-at="2+"/><text class="s mid fade" x="1264" y="278" data-at="2+">1 replica</text><text class="s tea mid fade" x="1516" y="278" data-at="2+">N replicas</text></svg>
   </div>
 </section>
 <!-- ================= PART 3: RECIPES ================= -->
@@ -798,7 +800,7 @@ which takes rules.md, skills/{name}/SKILL.md, &hellip;</span>
   </div>
 </section>
 
-<section class="slide" id="recipe-classes" data-part="Recipes">
+<section class="slide" id="recipe-classes" data-part="Recipes" data-steps="8">
   <h2>A recipe defines four classes; Reef calls each one at one step of this loop</h2>
   <div class="fig">
     <div class="lane" style="left:0px"><p style="color:#5a616d">Agent</p></div>
@@ -807,22 +809,22 @@ which takes rules.md, skills/{name}/SKILL.md, &hellip;</span>
     <div class="lane" style="left:840px"><p style="color:#9a6212">samples</p></div>
     <div class="lane" style="left:1120px"><p style="color:#8b2c6f">training</p></div>
     <div class="lane" style="left:1400px"><p style="color:#4f7a28">evaluation</p></div>
-    <div class="sbox" style="left:288px;top:56px;height:58px;border-color:#2f5fa3"><i style="background:#2f5fa3">1</i><b>Stores the call</b><span>done by Reef</span></div>
-    <div class="sbox" style="left:568px;top:130px;height:70px;border-color:#0b7a6e"><i style="background:#0b7a6e">2</i><code style="font-weight:600;font-size:22px;color:#0b7a6e">report</code><code style="color:var(--accent)">Report</code></div>
-    <div class="sbox" style="left:848px;top:216px;height:70px;border-color:#9a6212"><i style="background:#9a6212">3</i><code style="font-weight:600;font-size:22px;color:#9a6212">samples</code><code style="color:var(--accent)">ReportSamples</code></div>
-    <div class="sbox" style="left:568px;top:302px;height:58px;border-color:#0b7a6e"><i style="background:#0b7a6e">4</i><b>Makes a job</b><span>done by Reef</span></div>
-    <div class="sbox" style="left:1128px;top:376px;height:70px;border-color:#8b2c6f"><i style="background:#8b2c6f">5</i><code style="font-weight:600;font-size:22px;color:#8b2c6f">algorithm</code><code style="color:var(--accent)">WeightAlgorithm</code></div>
-    <div class="sbox" style="left:568px;top:462px;height:58px;border-color:#0b7a6e"><i style="background:#0b7a6e">6</i><b>Commits a version</b><span>done by Reef</span></div>
-    <div class="sbox" style="left:1408px;top:536px;height:70px;border-color:#4f7a28"><i style="background:#4f7a28">7</i><code style="font-weight:600;font-size:22px;color:#4f7a28">evaluation</code><code style="color:var(--accent)">Evaluation</code></div>
-    <div class="sbox" style="left:288px;top:622px;height:58px;border-color:#2f5fa3"><i style="background:#2f5fa3">8</i><b>Serves it</b><span>done by Reef</span></div>
+    <div class="sbox rv" style="left:288px;top:56px;height:58px;border-color:#2f5fa3" data-at="1+"><i style="background:#2f5fa3">1</i><b>Stores the call</b><span>done by Reef</span></div>
+    <div class="sbox rv" style="left:568px;top:130px;height:70px;border-color:#0b7a6e" data-at="2+"><i style="background:#0b7a6e">2</i><code style="font-weight:600;font-size:22px;color:#0b7a6e">report</code><code style="color:var(--accent)">Report</code></div>
+    <div class="sbox rv" style="left:848px;top:216px;height:70px;border-color:#9a6212" data-at="3+"><i style="background:#9a6212">3</i><code style="font-weight:600;font-size:22px;color:#9a6212">samples</code><code style="color:var(--accent)">ReportSamples</code></div>
+    <div class="sbox rv" style="left:568px;top:302px;height:58px;border-color:#0b7a6e" data-at="4+"><i style="background:#0b7a6e">4</i><b>Makes a job</b><span>done by Reef</span></div>
+    <div class="sbox rv" style="left:1128px;top:376px;height:70px;border-color:#8b2c6f" data-at="5+"><i style="background:#8b2c6f">5</i><code style="font-weight:600;font-size:22px;color:#8b2c6f">algorithm</code><code style="color:var(--accent)">WeightAlgorithm</code></div>
+    <div class="sbox rv" style="left:568px;top:462px;height:58px;border-color:#0b7a6e" data-at="6+"><i style="background:#0b7a6e">6</i><b>Commits a version</b><span>done by Reef</span></div>
+    <div class="sbox rv" style="left:1408px;top:536px;height:70px;border-color:#4f7a28" data-at="7+"><i style="background:#4f7a28">7</i><code style="font-weight:600;font-size:22px;color:#4f7a28">evaluation</code><code style="color:var(--accent)">Evaluation</code></div>
+    <div class="sbox rv" style="left:288px;top:622px;height:58px;border-color:#2f5fa3" data-at="8+"><i style="background:#2f5fa3">8</i><b>Serves it</b><span>done by Reef</span></div>
     <div class="sbox you" style="left:8px;top:56px;height:58px"><b>Calls the model</b><span>through Reef</span></div>
-    <div class="sbox you" style="left:8px;top:130px;height:70px"><b>Reports the run</b><span>a receipt and feedback</span></div>
-    <div class="sbox you" style="left:8px;top:622px;height:58px"><b>Calls again</b><span>gets the new version</span></div>
-    <svg class="wire" viewBox="0 0 1664 744"><path d="M256 85H282" marker-end="url(#ah)"/><path d="M256 165H562" marker-end="url(#ah)"/><path d="M286 651H260" marker-end="url(#ah)"/><path d="M816 165H971V210" marker-end="url(#ah)"/><path d="M846 251H691V296" marker-end="url(#ah)"/><path d="M816 331H1251V370" marker-end="url(#ah)"/><path d="M1126 411H691V456" marker-end="url(#ah)"/><path d="M816 491H1531V530" marker-end="url(#ah)"/><path d="M1406 571H411V616" marker-end="url(#ah)"/><path d="M998 146H822" style="stroke:#0b7a6e" marker-end="url(#ahG)"/><path d="M1122 246H1102" style="stroke:#9a6212" marker-end="url(#ahG)"/><path d="M1392 392H1380" style="stroke:#8b2c6f" marker-end="url(#ahG)"/><path d="M1386 550H1400" style="stroke:#4f7a28" marker-end="url(#ahG)"/></svg>
-    <p class="note" style="left:1004px;top:124px;width:590px;text-align:left;border-color:#0b7a6e"><b>What a report holds</b> &nbsp;<code>its fields</code></p>
-    <p class="note" style="left:1128px;top:220px;width:500px;text-align:left;border-color:#9a6212"><b>What a report becomes for the training</b> &nbsp;<code>make_sample(context)</code></p>
-    <p class="note" style="left:1396px;top:368px;width:262px;text-align:left;border-color:#8b2c6f"><b>How a job trains</b> &nbsp;<code>prepare_job</code>, <code>loss</code></p>
-    <p class="note" style="left:842px;top:522px;width:540px;text-align:right;border-color:#4f7a28"><b>Whether Reef accepts the new version</b> &nbsp;<code>accepts(scores)</code></p>
+    <div class="sbox you rv" style="left:8px;top:130px;height:70px" data-at="2+"><b>Reports the run</b><span>a receipt and feedback</span></div>
+    <div class="sbox you rv" style="left:8px;top:622px;height:58px" data-at="8+"><b>Calls again</b><span>gets the new version</span></div>
+    <svg class="wire" viewBox="0 0 1664 744"><path class="fade" d="M256 85H282" marker-end="url(#ah)" data-at="1+"/><path class="fade" d="M256 165H562" marker-end="url(#ah)" data-at="2+"/><path class="fade" d="M286 651H260" marker-end="url(#ah)" data-at="8+"/><path class="fade" d="M816 165H971V210" marker-end="url(#ah)" data-at="3+"/><path class="fade" d="M846 251H691V296" marker-end="url(#ah)" data-at="4+"/><path class="fade" d="M816 331H1251V370" marker-end="url(#ah)" data-at="5+"/><path class="fade" d="M1126 411H691V456" marker-end="url(#ah)" data-at="6+"/><path class="fade" d="M816 491H1531V530" marker-end="url(#ah)" data-at="7+"/><path class="fade" d="M1406 571H411V616" marker-end="url(#ah)" data-at="8+"/><path class="fade" d="M998 146H822" style="stroke:#0b7a6e" marker-end="url(#ahG)" data-at="2+"/><path class="fade" d="M1122 246H1102" style="stroke:#9a6212" marker-end="url(#ahG)" data-at="3+"/><path class="fade" d="M1392 392H1380" style="stroke:#8b2c6f" marker-end="url(#ahG)" data-at="5+"/><path class="fade" d="M1386 550H1400" style="stroke:#4f7a28" marker-end="url(#ahG)" data-at="7+"/></svg>
+    <p class="note rv" style="left:1004px;top:124px;width:590px;text-align:left;border-color:#0b7a6e" data-at="2+"><b>What a report holds</b> &nbsp;<code>its fields</code></p>
+    <p class="note rv" style="left:1128px;top:220px;width:500px;text-align:left;border-color:#9a6212" data-at="3+"><b>What a report becomes for the training</b> &nbsp;<code>make_sample(context)</code></p>
+    <p class="note rv" style="left:1396px;top:368px;width:262px;text-align:left;border-color:#8b2c6f" data-at="5+"><b>How a job trains</b> &nbsp;<code>prepare_job</code>, <code>loss</code></p>
+    <p class="note rv" style="left:842px;top:522px;width:540px;text-align:right;border-color:#4f7a28" data-at="7+"><b>Whether Reef accepts the new version</b> &nbsp;<code>accepts(scores)</code></p>
   </div>
 </section>
 
@@ -859,7 +861,7 @@ Question: Please check if 42 is an even number.</div>
   </div>
 </section>
 
-<section class="slide" id="sdft-impl" data-part="Recipes">
+<section class="slide" id="sdft-impl" data-part="Recipes" data-steps="4">
   <h2>SDFT implements the four classes: it writes samples and algorithm, and takes the other two from Reef</h2>
   <div class="fig">
     <div class="lane" style="left:0px"><p style="color:#5a616d">Agent</p></div>
@@ -868,40 +870,40 @@ Question: Please check if 42 is an even number.</div>
     <div class="lane" style="left:840px"><p style="color:#9a6212">samples</p></div>
     <div class="lane" style="left:1120px"><p style="color:#8b2c6f">training</p></div>
     <div class="lane" style="left:1400px"><p style="color:#4f7a28">evaluation</p></div>
-    <div class="sbox" style="left:288px;top:56px;height:58px;border-color:#2f5fa3"><i style="background:#2f5fa3">1</i><b>Answers the call</b><span>no demonstration yet</span></div>
-    <div class="sbox" style="left:568px;top:126px;height:84px;border-color:#0b7a6e"><i style="background:#0b7a6e">2</i><code style="font-weight:600;font-size:22px;color:#0b7a6e">report</code><code style="color:var(--accent)">TeacherContextReport</code><span>holds the demonstration</span></div>
-    <div class="sbox" style="left:848px;top:222px;height:84px;border-color:#9a6212"><i style="background:#9a6212">3</i><code style="font-weight:600;font-size:22px;color:#9a6212">samples</code><code style="color:var(--accent)">SDFTSamples</code><span>the teacher&rsquo;s request</span></div>
-    <div class="sbox" style="left:568px;top:318px;height:58px;border-color:#0b7a6e"><i style="background:#0b7a6e">4</i><b>Makes a job</b><span>the samples as they come</span></div>
-    <div class="sbox" style="left:1128px;top:388px;height:84px;border-color:#8b2c6f"><i style="background:#8b2c6f">5</i><code style="font-weight:600;font-size:22px;color:#8b2c6f">algorithm</code><code style="color:var(--accent)">SdftAlgorithm</code><span>teacher pass, KL loss</span></div>
-    <div class="sbox" style="left:568px;top:484px;height:58px;border-color:#0b7a6e"><i style="background:#0b7a6e">6</i><b>Commits a version</b><span>done by Reef</span></div>
-    <div class="sbox" style="left:1408px;top:554px;height:84px;border-color:#4f7a28"><i style="background:#4f7a28">7</i><code style="font-weight:600;font-size:22px;color:#4f7a28">evaluation</code><code style="color:var(--accent)">AlwaysActivate</code><span>every version serves</span></div>
-    <div class="sbox" style="left:288px;top:650px;height:58px;border-color:#2f5fa3"><i style="background:#2f5fa3">8</i><b>Serves it</b><span>done by Reef</span></div>
+    <div class="sbox rv" style="left:288px;top:56px;height:58px;border-color:#2f5fa3" data-at="1+"><i style="background:#2f5fa3">1</i><b>Answers the call</b><span>no demonstration yet</span></div>
+    <div class="sbox rv" style="left:568px;top:126px;height:84px;border-color:#0b7a6e" data-at="1+"><i style="background:#0b7a6e">2</i><code style="font-weight:600;font-size:22px;color:#0b7a6e">report</code><code style="color:var(--accent)">TeacherContextReport</code><span>holds the demonstration</span></div>
+    <div class="sbox rv" style="left:848px;top:222px;height:84px;border-color:#9a6212" data-at="2+"><i style="background:#9a6212">3</i><code style="font-weight:600;font-size:22px;color:#9a6212">samples</code><code style="color:var(--accent)">SDFTSamples</code><span>the teacher&rsquo;s request</span></div>
+    <div class="sbox rv" style="left:568px;top:318px;height:58px;border-color:#0b7a6e" data-at="2+"><i style="background:#0b7a6e">4</i><b>Makes a job</b><span>the samples as they come</span></div>
+    <div class="sbox rv" style="left:1128px;top:388px;height:84px;border-color:#8b2c6f" data-at="3+"><i style="background:#8b2c6f">5</i><code style="font-weight:600;font-size:22px;color:#8b2c6f">algorithm</code><code style="color:var(--accent)">SdftAlgorithm</code><span>teacher pass, KL loss</span></div>
+    <div class="sbox rv" style="left:568px;top:484px;height:58px;border-color:#0b7a6e" data-at="3+"><i style="background:#0b7a6e">6</i><b>Commits a version</b><span>done by Reef</span></div>
+    <div class="sbox rv" style="left:1408px;top:554px;height:84px;border-color:#4f7a28" data-at="4+"><i style="background:#4f7a28">7</i><code style="font-weight:600;font-size:22px;color:#4f7a28">evaluation</code><code style="color:var(--accent)">AlwaysActivate</code><span>every version serves</span></div>
+    <div class="sbox rv" style="left:288px;top:650px;height:58px;border-color:#2f5fa3" data-at="4+"><i style="background:#2f5fa3">8</i><b>Serves it</b><span>done by Reef</span></div>
     <div class="sbox you" style="left:8px;top:56px;height:58px"><b>Calls the model</b><span>through Reef</span></div>
-    <div class="sbox you" style="left:8px;top:126px;height:84px"><b>Reports the call</b><span>with a demonstration</span></div>
-    <div class="sbox you" style="left:8px;top:650px;height:58px"><b>Calls again</b><span>gets the new version</span></div>
-    <svg class="wire" viewBox="0 0 1664 744"><path d="M256 85H282" marker-end="url(#ah)"/><path d="M256 168H562" marker-end="url(#ah)"/><path d="M286 679H260" marker-end="url(#ah)"/><path d="M816 168H971V216" marker-end="url(#ah)"/><path d="M846 264H691V312" marker-end="url(#ah)"/><path d="M816 347H1251V382" marker-end="url(#ah)"/><path d="M1126 430H691V478" marker-end="url(#ah)"/><path d="M816 513H1531V548" marker-end="url(#ah)"/><path d="M1406 596H411V644" marker-end="url(#ah)"/></svg>
+    <div class="sbox you rv" style="left:8px;top:126px;height:84px" data-at="1+"><b>Reports the call</b><span>with a demonstration</span></div>
+    <div class="sbox you rv" style="left:8px;top:650px;height:58px" data-at="4+"><b>Calls again</b><span>gets the new version</span></div>
+    <svg class="wire" viewBox="0 0 1664 744"><path class="fade" d="M256 85H282" marker-end="url(#ah)" data-at="1+"/><path class="fade" d="M256 168H562" marker-end="url(#ah)" data-at="1+"/><path class="fade" d="M286 679H260" marker-end="url(#ah)" data-at="4+"/><path class="fade" d="M816 168H971V216" marker-end="url(#ah)" data-at="2+"/><path class="fade" d="M846 264H691V312" marker-end="url(#ah)" data-at="2+"/><path class="fade" d="M816 347H1251V382" marker-end="url(#ah)" data-at="3+"/><path class="fade" d="M1126 430H691V478" marker-end="url(#ah)" data-at="3+"/><path class="fade" d="M816 513H1531V548" marker-end="url(#ah)" data-at="4+"/><path class="fade" d="M1406 596H411V644" marker-end="url(#ah)" data-at="4+"/></svg>
   </div>
 </section>
 
-<section class="slide" id="sdft-code-a" data-part="Recipes">
+<section class="slide" id="sdft-code-a" data-part="Recipes" data-steps="1">
   <h2>SDFT implementation: the report type and the samples class</h2>
   <div class="fig">
     <div class="card" style="left:0px;top:0px;width:690px;height:700px;border-color:#0b7a6e;padding:18px 24px"><p class="lab" style="color:#0b7a6e">step 2 &middot; control &middot; report</p><h3 style="margin-top:6px;font:600 28px/1.2 var(--mono)">TeacherContextReport</h3><div class="codeb lines" style="margin-top:14px;font-size:18px"><span class="ln">class TeacherContextReport(Report):</span><span class="ln hl">    teacher_context: str = ""<b class="mk">1</b></span><span class="ln">    score: float | None = None</span><span class="ln"> </span><span class="ln">client.report(</span><span class="ln">    SCENARIO,</span><span class="ln hl">    {"metadata": {"teacher_context": demonstration}},<b class="mk">2</b></span><span class="ln hl">    references=[receipt],<b class="mk">3</b></span><span class="ln">)</span></div><div class="capts"><p><i>1</i>the demonstration</p><p><i>2</i>the client sends it with its report</p><p><i>3</i>the receipt of the call that it answers</p></div></div>
-    <div class="card" style="left:722px;top:0px;width:942px;height:700px;border-color:#9a6212;padding:18px 24px"><p class="lab" style="color:#9a6212">step 3 &middot; samples &middot; samples</p><h3 style="margin-top:6px;font:600 28px/1.2 var(--mono)">SDFTSamples</h3><div class="codeb lines" style="margin-top:14px;font-size:19px"><span class="ln">class SDFTSamples(DistillSamples):</span><span class="ln">    def make_sample(self, context):</span><span class="ln">        report = context.parsed_report</span><span class="ln hl">        sample = student_sample(self.assembly, context, score)<b class="mk">1</b></span><span class="ln">        call = student_call(sample)</span><span class="ln hl">        demonstration = self.settings.context_template.replace(<b class="mk">2</b></span><span class="ln hl">            CONTEXT_PLACEHOLDER, report.teacher_context)</span><span class="ln">        messages = normalize_messages_for_template(call.messages)</span><span class="ln">        question = messages[-1]["content"]</span><span class="ln hl">        messages[-1]["content"] = f"{question}\n\n{demonstration}"</span><span class="ln">        teacher = TeacherRequest(messages, call.tools)</span><span class="ln hl">        return sample.with_metadata(teacher=teacher.as_json())<b class="mk">3</b></span></div><div class="capts"><p><i>1</i>the student&rsquo;s own call is the sample</p><p><i>2</i>the teacher&rsquo;s request: the same request with the demonstration added</p><p><i>3</i>the sample carries the teacher&rsquo;s request to the training</p></div></div>
+    <div class="card rv" style="left:722px;top:0px;width:942px;height:700px;border-color:#9a6212;padding:18px 24px" data-at="1+"><p class="lab" style="color:#9a6212">step 3 &middot; samples &middot; samples</p><h3 style="margin-top:6px;font:600 28px/1.2 var(--mono)">SDFTSamples</h3><div class="codeb lines" style="margin-top:14px;font-size:19px"><span class="ln">class SDFTSamples(DistillSamples):</span><span class="ln">    def make_sample(self, context):</span><span class="ln">        report = context.parsed_report</span><span class="ln hl">        sample = student_sample(self.assembly, context, score)<b class="mk">1</b></span><span class="ln">        call = student_call(sample)</span><span class="ln hl">        demonstration = self.settings.context_template.replace(<b class="mk">2</b></span><span class="ln hl">            CONTEXT_PLACEHOLDER, report.teacher_context)</span><span class="ln">        messages = normalize_messages_for_template(call.messages)</span><span class="ln">        question = messages[-1]["content"]</span><span class="ln hl">        messages[-1]["content"] = f"{question}\n\n{demonstration}"</span><span class="ln">        teacher = TeacherRequest(messages, call.tools)</span><span class="ln hl">        return sample.with_metadata(teacher=teacher.as_json())<b class="mk">3</b></span></div><div class="capts"><p><i>1</i>the student&rsquo;s own call is the sample</p><p><i>2</i>the teacher&rsquo;s request: the same request with the demonstration added</p><p><i>3</i>the sample carries the teacher&rsquo;s request to the training</p></div></div>
   </div>
 </section>
 
-<section class="slide" id="sdft-code-b" data-part="Recipes">
+<section class="slide" id="sdft-code-b" data-part="Recipes" data-steps="2">
   <h2>SDFT implementation: the algorithm class names the function that runs before training and the loss</h2>
   <div class="fig">
     <div class="card" style="left:0px;top:0px;width:1060px;height:304px;border-color:#8b2c6f;padding:18px 24px"><p class="lab" style="color:#8b2c6f">step 5 &middot; training &middot; in the training service</p><h3 style="margin-top:6px;font:600 28px/1.2 var(--mono)">SdftAlgorithm</h3><div class="codeb lines" style="margin-top:14px;font-size:19px"><span class="ln">class SdftAlgorithm(DistillAlgorithm):</span><span class="ln">    name = "sdft"</span><span class="ln">    settings_type = SdftSettings</span><span class="ln hl">    before_train = "recipes.sdft.slime.worker:sdft_actor_pre_train"<b class="mk">1</b></span><span class="ln hl">    loss = "recipes.sdft.slime.worker:sdft_loss"<b class="mk">2</b></span></div></div>
-    <div class="card" style="left:1092px;top:0px;width:572px;height:304px;border-color:#4f7a28;padding:18px 24px"><p class="lab" style="color:#4f7a28">step 7 &middot; evaluation</p><h3 style="margin-top:6px;font:600 28px/1.2 var(--mono)">AlwaysActivate</h3><div class="codeb lines" style="margin-top:14px;font-size:19px"><span class="ln">evaluation = AlwaysActivate</span></div><p class="cap" style="margin-top:14px;font-size:22px">It reads no scores: every new version serves.</p></div>
-    <div class="card" style="left:0px;top:344px;width:1664px;height:400px;border-color:#8b2c6f;padding:18px 24px"><p class="lab" style="color:#8b2c6f">step 5 &middot; training &middot; on the GPU workers</p><h3 style="margin-top:6px;font:600 28px/1.2 var(--mono)">recipes/sdft/slime/worker.py</h3><div style="display:flex;gap:22px;margin-top:4px"><div style="flex:0 0 620px;min-width:0"><div class="codeb lines" style="margin-top:14px;font-size:17px"><span class="ln">def sdft_actor_pre_train(actor, rollout_data):</span><span class="ln">    self_teacher = process_teacher_weights(settings)</span><span class="ln hl">    compute_teacher_rows(<b class="mk">1</b></span><span class="ln hl">        actor, rollout_data, self_teacher, settings)</span></div><div class="capts"><p><i>1</i>once before the job trains: the teacher&rsquo;s distribution at each token of the student&rsquo;s reply</p></div></div><div style="flex:1;min-width:0"><div class="codeb lines" style="margin-top:14px;font-size:17px"><span class="ln">def sdft_loss(args, batch, logits, sum_of_sample_mean):</span><span class="ln">    student_rows = student_response_rows(args, batch, logits)</span><span class="ln hl">    divergences = full_vocabulary_divergences(<b class="mk">2</b></span><span class="ln hl">        args, batch, student_rows, divergence=settings.divergence)</span><span class="ln">    weights, metrics = truncated_importance_weights(...)</span><span class="ln">    loss = sum_of_weighted_sample_means(divergences, weights, ...)</span><span class="ln">    return loss, metrics</span></div><div class="capts"><p><i>2</i>the loss of each step: KL(teacher &#8214; student) at each token of the reply</p></div></div></div></div>
-    <svg class="wire" viewBox="0 0 1664 744"><path d="M330 308V338" style="stroke:#8b2c6f;stroke-width:2.4" marker-end="url(#ahG)"/><path d="M960 308V338" style="stroke:#8b2c6f;stroke-width:2.4" marker-end="url(#ahG)"/></svg>
+    <div class="card rv" style="left:1092px;top:0px;width:572px;height:304px;border-color:#4f7a28;padding:18px 24px" data-at="2+"><p class="lab" style="color:#4f7a28">step 7 &middot; evaluation</p><h3 style="margin-top:6px;font:600 28px/1.2 var(--mono)">AlwaysActivate</h3><div class="codeb lines" style="margin-top:14px;font-size:19px"><span class="ln">evaluation = AlwaysActivate</span></div><p class="cap" style="margin-top:14px;font-size:22px">It reads no scores: every new version serves.</p></div>
+    <div class="card rv" style="left:0px;top:344px;width:1664px;height:400px;border-color:#8b2c6f;padding:18px 24px" data-at="1+"><p class="lab" style="color:#8b2c6f">step 5 &middot; training &middot; on the GPU workers</p><h3 style="margin-top:6px;font:600 28px/1.2 var(--mono)">recipes/sdft/slime/worker.py</h3><div style="display:flex;gap:22px;margin-top:4px"><div style="flex:0 0 620px;min-width:0"><div class="codeb lines" style="margin-top:14px;font-size:17px"><span class="ln">def sdft_actor_pre_train(actor, rollout_data):</span><span class="ln">    self_teacher = process_teacher_weights(settings)</span><span class="ln hl">    compute_teacher_rows(<b class="mk">1</b></span><span class="ln hl">        actor, rollout_data, self_teacher, settings)</span></div><div class="capts"><p><i>1</i>once before the job trains: the teacher&rsquo;s distribution at each token of the student&rsquo;s reply</p></div></div><div style="flex:1;min-width:0"><div class="codeb lines" style="margin-top:14px;font-size:17px"><span class="ln">def sdft_loss(args, batch, logits, sum_of_sample_mean):</span><span class="ln">    student_rows = student_response_rows(args, batch, logits)</span><span class="ln hl">    divergences = full_vocabulary_divergences(<b class="mk">2</b></span><span class="ln hl">        args, batch, student_rows, divergence=settings.divergence)</span><span class="ln">    weights, metrics = truncated_importance_weights(...)</span><span class="ln">    loss = sum_of_weighted_sample_means(divergences, weights, ...)</span><span class="ln">    return loss, metrics</span></div><div class="capts"><p><i>2</i>the loss of each step: KL(teacher &#8214; student) at each token of the reply</p></div></div></div></div>
+    <svg class="wire" viewBox="0 0 1664 744"><path class="fade" d="M330 308V338" style="stroke:#8b2c6f;stroke-width:2.4" marker-end="url(#ahG)" data-at="1+"/><path class="fade" d="M960 308V338" style="stroke:#8b2c6f;stroke-width:2.4" marker-end="url(#ahG)" data-at="1+"/></svg>
   </div>
 </section>
 
-<section class="slide" id="sdft-run" data-part="Recipes">
+<section class="slide" id="sdft-run" data-part="Recipes" data-steps="3">
   <h2>Running the SDFT recipe: the deployment file, the serve command and the client calls</h2>
   <div class="fig">
     <p class="lab" style="left:0;top:0;color:var(--muted)">serve.yaml</p>
@@ -913,9 +915,9 @@ Question: Please check if 42 is an even number.</div>
     job-samples: ${training.config.global_batch_size}
   algorithm:
     divergence: forward</div>
-    <div class="term" style="left:0;top:356px;width:800px;font-size:22px"><span class="c">$</span> reef serve -c recipes/sdft/examples/quickstart/serve.yaml</div>
-    <p class="lab" style="left:864px;top:0;color:var(--muted)">client.py</p>
-    <div class="codeb" style="left:864px;top:40px;width:800px;font-size:21px"><span class="k">from</span> reef_client <span class="k">import</span> ReefClient
+    <div class="term rv" style="left:0;top:356px;width:800px;font-size:22px" data-at="1+"><span class="c">$</span> reef serve -c recipes/sdft/examples/quickstart/serve.yaml</div>
+    <p class="lab rv" style="left:864px;top:0;color:var(--muted)" data-at="2+">client.py</p>
+    <div class="codeb rv" style="left:864px;top:40px;width:800px;font-size:21px" data-at="2+"><span class="k">from</span> reef_client <span class="k">import</span> ReefClient
 client = ReefClient(REEF_URL, token=REEF_TOKEN)
 
 <span class="c"># 1. the served model answers on its own</span>
@@ -928,25 +930,25 @@ body, receipt = client.inference_with_record(
 client.report(SCENARIO,
     {"metadata": {"teacher_context": "Answer: 40"}},
     references=[receipt])</div>
-    <p class="lab" style="left:864px;top:536px;color:var(--muted)">training loss of each step</p>
-    <div class="term" style="left:864px;top:576px;width:800px;font-size:22px">step 1: loss <span class="k">1.219</span>
+    <p class="lab rv" style="left:864px;top:536px;color:var(--muted)" data-at="3+">training loss of each step</p>
+    <div class="term rv" style="left:864px;top:576px;width:800px;font-size:22px" data-at="3+">step 1: loss <span class="k">1.219</span>
 step 2: loss 0.317
 step 3: loss <span class="g">0.135</span></div>
   </div>
 </section>
 
-<section class="slide" id="sdft" data-part="Recipes">
+<section class="slide" id="sdft" data-part="Recipes" data-steps="2">
   <h2>SDFT on Reef: Tool Use accuracy 47.0% vs. 45.4% for SFT, with no forgetting on prior tasks</h2>
   <div class="fig">
     <div class="shot flat" style="left:0;top:0;width:1120px;height:623px;border:0"><img src="assets/sdft-tradeoff.png" alt="New skill against prior tasks. From the base model at 34.3 and 78.9, SFT moves to 45.4 and 70.5, SDFT with the standard teacher block to 42.8 and 78.6, and SDFT with the strict teacher block to 47.0 and 79.0." style="object-fit:contain;object-position:left top"></div>
     <p class="src" style="left:0;top:636px;width:1120px">Setup: Qwen2.5-7B-Instruct with a LoRA adapter, ToolAlpaca, 125 gradient steps, mean of 3 seeds; prior tasks: IFEval and HumanEval</p>
-    <div style="left:1180px;top:20px;width:484px"><table class="rt">
+    <div class="rv" style="left:1180px;top:20px;width:484px" data-at="1+"><table class="rt">
       <tr><th></th><th>Tool Use<br>(new skill)</th><th>Prior tasks<br>(IFEval, HumanEval)</th></tr>
       <tr><td>Base model</td><td>34.3</td><td>78.9</td></tr>
       <tr><td class="t">SFT</td><td>45.4</td><td class="t">70.5</td></tr>
       <tr class="win"><td class="a">SDFT</td><td class="a">47.0</td><td class="a">79.0</td></tr>
     </table></div>
-    <p class="txt" style="left:1180px;top:384px;width:484px;font-size:25px">Accuracy in %. SDFT uses the strict teacher block: in it, the teacher is told to keep the tool calls of the demonstration.</p>
+    <p class="txt rv" style="left:1180px;top:384px;width:484px;font-size:25px" data-at="2+">Accuracy in %. SDFT uses the strict teacher block: in it, the teacher is told to keep the tool calls of the demonstration.</p>
   </div>
 </section>
 <!-- ================= PART 4: RECIPES ON REEF ================= -->
@@ -972,45 +974,45 @@ step 3: loss <span class="g">0.135</span></div>
   </div>
 </section>
 
-<section class="slide" id="gttt-what" data-part="Results">
+<section class="slide" id="gttt-what" data-part="Results" data-steps="2">
   <h2>Guidance-TTT trains a small guidance model at test time and keeps a strong executor frozen</h2>
   <div class="fig">
     <div class="shot flat" style="left:0;top:0;width:1130px;height:560px;padding:14px"><img src="assets/about-guidance-ttt.png" alt="TTT-Discover trains a large model on plan and code. Guidance-TTT trains a small model on the plan only, and a frozen executor writes the code." style="object-fit:contain;object-position:center"></div>
     <p class="src" style="left:0;top:574px;width:1130px">Figure: Jiang, Qu et al., &ldquo;Evolving in Thought Space: Training a Small Model at Test Time Unlocks Better Discoveries&rdquo;, 2026</p>
-    <div style="left:1180px;top:6px;width:484px"><p class="sh" style="font-size:34px">TTT-Discover</p><p class="txt" style="margin-top:8px;font-size:26px">trains the large model that writes the solution</p></div>
-    <div class="rule" style="left:1180px;top:176px;width:484px"></div>
-    <div style="left:1180px;top:206px;width:484px"><p class="sh" style="font-size:34px;color:var(--accent)">Guidance-TTT</p><p class="txt" style="margin-top:8px;font-size:26px">trains only a small model that proposes the change; a frozen model writes the program</p></div>
+    <div class="rv" style="left:1180px;top:6px;width:484px" data-at="1+"><p class="sh" style="font-size:34px">TTT-Discover</p><p class="txt" style="margin-top:8px;font-size:26px">trains the large model that writes the solution</p></div>
+    <div class="rule rv" style="left:1180px;top:176px;width:484px" data-at="2+"></div>
+    <div class="rv" style="left:1180px;top:206px;width:484px" data-at="2+"><p class="sh" style="font-size:34px;color:var(--accent)">Guidance-TTT</p><p class="txt" style="margin-top:8px;font-size:26px">trains only a small model that proposes the change; a frozen model writes the program</p></div>
   </div>
 </section>
 
-<section class="slide" id="gttt-method" data-part="Results">
+<section class="slide" id="gttt-method" data-part="Results" data-steps="5">
   <h2>One Guidance-TTT iteration: the guidance model proposes a change, the frozen executor writes the program</h2>
   <div class="fig">
     <div class="shot flat" style="left:0;top:40px;width:1110px;height:460px;border:0;border-radius:0"><img src="assets/gttt-fig3.png" alt="Figure 3 of the Guidance-TTT paper: the archive selects a parent with PUCT; the guidance policy, Qwen3-8B, proposes a change; the frozen executor, GLM-5.2, writes the child program; the verifier scores it; the reward updates only the guidance policy." style="object-fit:contain"></div>
-    <div class="abs" style="left:0;top:40px;width:1110px;height:460px"><b class="fmk" style="left:397px;top:166px">1</b><b class="fmk" style="left:397px;top:2px">2</b><b class="fmk" style="left:1078px;top:2px">3</b><b class="fmk" style="left:652px;top:337px">4</b><b class="fmk" style="left:88px;top:415px">5</b></div>
+    <div class="abs" style="left:0;top:40px;width:1110px;height:460px"><b class="fmk rv" style="left:397px;top:166px" data-at="1+">1</b><b class="fmk rv" style="left:397px;top:2px" data-at="2+">2</b><b class="fmk rv" style="left:1078px;top:2px" data-at="3+">3</b><b class="fmk rv" style="left:652px;top:337px" data-at="4+">4</b><b class="fmk rv" style="left:88px;top:415px" data-at="5+">5</b></div>
     <p class="src" style="left:0;top:516px;width:1110px">Figure 3 of Jiang, Qu et al., &ldquo;Evolving in Thought Space&rdquo;, 2026</p>
-    <div class="flist" style="left:1154px;top:30px;width:510px"><div class="fitem"><b class="fmk static">1</b><div><p class="ft">Select a parent</p><p class="fd">PUCT search over the archive of solutions found so far</p></div></div><div class="fitem"><b class="fmk static">2</b><div><p class="ft">Propose K changes</p><p class="fd">the guidance model reads the parent&rsquo;s summaries and score</p></div></div><div class="fitem"><b class="fmk static">3</b><div><p class="ft">Write K programs</p><p class="fd">the frozen executor applies each change to the parent</p></div></div><div class="fitem"><b class="fmk static">4</b><div><p class="ft">Score them</p><p class="fd">the task&rsquo;s verifier; good programs join the archive</p></div></div><div class="fitem"><b class="fmk static">5</b><div><p class="ft">Update the guidance model</p><p class="fd">the K rewards of the siblings form one group for RL</p></div></div></div>
+    <div class="flist" style="left:1154px;top:30px;width:510px"><div class="fitem rv" data-at="1+"><b class="fmk static">1</b><div><p class="ft">Select a parent</p><p class="fd">PUCT search over the archive of solutions found so far</p></div></div><div class="fitem rv" data-at="2+"><b class="fmk static">2</b><div><p class="ft">Propose K changes</p><p class="fd">the guidance model reads the parent&rsquo;s summaries and score</p></div></div><div class="fitem rv" data-at="3+"><b class="fmk static">3</b><div><p class="ft">Write K programs</p><p class="fd">the frozen executor applies each change to the parent</p></div></div><div class="fitem rv" data-at="4+"><b class="fmk static">4</b><div><p class="ft">Score them</p><p class="fd">the task&rsquo;s verifier; good programs join the archive</p></div></div><div class="fitem rv" data-at="5+"><b class="fmk static">5</b><div><p class="ft">Update the guidance model</p><p class="fd">the K rewards of the siblings form one group for RL</p></div></div></div>
   </div>
 </section>
 
-<section class="slide" id="gttt-reef" data-part="Results">
+<section class="slide" id="gttt-reef" data-part="Results" data-steps="5">
   <h2>On Reef, the guidance model is served and trained by Reef; the search and the executor stay in the harness</h2>
   <div class="fig">
     <div class="shot flat" style="left:0;top:40px;width:1110px;height:460px;border:0;border-radius:0"><img src="assets/gttt-fig3.png" alt="Figure 3 of the Guidance-TTT paper: the archive selects a parent with PUCT; the guidance policy, Qwen3-8B, proposes a change; the frozen executor, GLM-5.2, writes the child program; the verifier scores it; the reward updates only the guidance policy." style="object-fit:contain"></div>
-    <div class="abs" style="left:0;top:40px;width:1110px;height:460px"><b class="fmk" style="left:397px;top:2px">1</b><b class="fmk" style="left:397px;top:166px">2</b><b class="fmk" style="left:1078px;top:2px">3</b><b class="fmk" style="left:652px;top:337px">4</b><b class="fmk" style="left:88px;top:415px">5</b></div>
+    <div class="abs" style="left:0;top:40px;width:1110px;height:460px"><b class="fmk rv" style="left:397px;top:2px" data-at="1+">1</b><b class="fmk rv" style="left:397px;top:166px" data-at="2+">2</b><b class="fmk rv" style="left:1078px;top:2px" data-at="3+">3</b><b class="fmk rv" style="left:652px;top:337px" data-at="4+">4</b><b class="fmk rv" style="left:88px;top:415px" data-at="5+">5</b></div>
     <p class="src" style="left:0;top:516px;width:1110px">Figure 3 of Jiang, Qu et al., &ldquo;Evolving in Thought Space&rdquo;, 2026</p>
-    <div class="flist" style="left:1154px;top:30px;width:510px"><div class="fitem"><b class="fmk static">1</b><div><p class="ft">Reef inference</p><p class="fd">serves Qwen3-8B with a rank-32 LoRA and records each guidance call</p></div></div><div class="fitem"><b class="fmk static">2</b><div><p class="ft">Search harness</p><p class="fd">keeps the archive and selects the parent</p></div></div><div class="fitem"><b class="fmk static">3</b><div><p class="ft">Frozen executor</p><p class="fd">GLM-5.2, called by the harness, outside Reef</p></div></div><div class="fitem"><b class="fmk static">4</b><div><p class="ft">POST /reef/report</p><p class="fd">the verifier&rsquo;s reward, referencing the guidance call&rsquo;s receipt</p></div></div><div class="fitem"><b class="fmk static">5</b><div><p class="ft">Reef training</p><p class="fd">the TTT-Discover recipe trains each group of K rollouts; inference serves the new version</p></div></div></div>
+    <div class="flist" style="left:1154px;top:30px;width:510px"><div class="fitem rv" data-at="1+"><b class="fmk static">1</b><div><p class="ft">Reef inference</p><p class="fd">serves Qwen3-8B with a rank-32 LoRA and records each guidance call</p></div></div><div class="fitem rv" data-at="2+"><b class="fmk static">2</b><div><p class="ft">Search harness</p><p class="fd">keeps the archive and selects the parent</p></div></div><div class="fitem rv" data-at="3+"><b class="fmk static">3</b><div><p class="ft">Frozen executor</p><p class="fd">GLM-5.2, called by the harness, outside Reef</p></div></div><div class="fitem rv" data-at="4+"><b class="fmk static">4</b><div><p class="ft">POST /reef/report</p><p class="fd">the verifier&rsquo;s reward, referencing the guidance call&rsquo;s receipt</p></div></div><div class="fitem rv" data-at="5+"><b class="fmk static">5</b><div><p class="ft">Reef training</p><p class="fd">the TTT-Discover recipe trains each group of K rollouts; inference serves the new version</p></div></div></div>
   </div>
 </section>
 
-<section class="slide" id="gttt-result" data-part="Results">
+<section class="slide" id="gttt-result" data-part="Results" data-steps="2">
   <h2>Guidance-TTT outperforms the best published methods on four discovery tasks</h2>
   <div class="fig">
     <div class="shot flat" style="left:0;top:0;width:1040px;height:724px;padding:10px"><img src="assets/gttt-trajectories.png" alt="Best solution against guidance updates on Polyomino Packing, TriMul GPU Kernel, Lasso Path and AHC058" style="object-fit:contain;object-position:center"></div>
-    <div style="left:1100px;top:0px;width:564px"><p class="lab" style="color:var(--muted)">Polyomino packing, score &uarr;</p><p style="margin-top:4px;font:600 56px/1.05 var(--serif);letter-spacing:-1px;color:var(--teal)">91.89</p><p class="cap" style="margin-top:4px;font-size:22px">best published: 84.2 (CORAL)</p></div>
-    <div style="left:1100px;top:168px;width:564px"><p class="lab" style="color:var(--muted)">Lasso path, 1/ms &uarr;</p><p style="margin-top:4px;font:600 56px/1.05 var(--serif);letter-spacing:-1px;color:var(--teal)">0.1739</p><p class="cap" style="margin-top:4px;font-size:22px">best published: 0.1402 (OpenEvolve)</p></div>
-    <div style="left:1100px;top:336px;width:564px"><p class="lab" style="color:var(--muted)">AHC058, AtCoder score &uarr;</p><p style="margin-top:4px;font:600 56px/1.05 var(--serif);letter-spacing:-1px;color:var(--teal)">850.08M</p><p class="cap" style="margin-top:4px;font-size:22px">best published: 849.33M (SimpleTES)</p></div>
-    <div style="left:1100px;top:504px;width:564px"><p class="lab" style="color:var(--muted)">TriMul GPU kernel, latency &darr;</p><p style="margin-top:4px;font:600 56px/1.05 var(--serif);letter-spacing:-1px;color:var(--teal)">1,129 &micro;s</p><p class="cap" style="margin-top:4px;font-size:22px">best published: 1,131 &micro;s (K-Search)</p></div>
+    <div class="rv" style="left:1100px;top:0px;width:564px" data-at="1+"><p class="lab" style="color:var(--muted)">Polyomino packing, score &uarr;</p><p style="margin-top:4px;font:600 56px/1.05 var(--serif);letter-spacing:-1px;color:var(--teal)">91.89</p><p class="cap" style="margin-top:4px;font-size:22px">best published: 84.2 (CORAL)</p></div>
+    <div class="rv" style="left:1100px;top:168px;width:564px" data-at="1+"><p class="lab" style="color:var(--muted)">Lasso path, 1/ms &uarr;</p><p style="margin-top:4px;font:600 56px/1.05 var(--serif);letter-spacing:-1px;color:var(--teal)">0.1739</p><p class="cap" style="margin-top:4px;font-size:22px">best published: 0.1402 (OpenEvolve)</p></div>
+    <div class="rv" style="left:1100px;top:336px;width:564px" data-at="2+"><p class="lab" style="color:var(--muted)">AHC058, AtCoder score &uarr;</p><p style="margin-top:4px;font:600 56px/1.05 var(--serif);letter-spacing:-1px;color:var(--teal)">850.08M</p><p class="cap" style="margin-top:4px;font-size:22px">best published: 849.33M (SimpleTES)</p></div>
+    <div class="rv" style="left:1100px;top:504px;width:564px" data-at="2+"><p class="lab" style="color:var(--muted)">TriMul GPU kernel, latency &darr;</p><p style="margin-top:4px;font:600 56px/1.05 var(--serif);letter-spacing:-1px;color:var(--teal)">1,129 &micro;s</p><p class="cap" style="margin-top:4px;font-size:22px">best published: 1,131 &micro;s (K-Search)</p></div>
   </div>
 </section>
 
@@ -1023,33 +1025,33 @@ step 3: loss <span class="g">0.135</span></div>
   </div>
 </section>
 
-<section class="slide" id="cenv-compute" data-part="Results">
+<section class="slide" id="cenv-compute" data-part="Results" data-steps="2">
   <h2>RL now takes more compute than pretraining at frontier labs</h2>
   <div class="fig">
     <div class="shot flat" style="left:0;top:0;width:1100px;height:690px;border:0;border-radius:6px"><img src="assets/compute-share.png" alt="Share of OpenAI and Anthropic compute by workload, 1Q24 to 4Q26 (estimate): post-training and RL grow from about 5% to 55%, pretraining falls from 67% to 7%." style="object-fit:contain;object-position:left top"></div>
-    <div class="stat" style="left:1160px;top:20px;width:504px"><p class="n" style="font-size:72px">5% <span style="font-size:40px;font-weight:400;color:var(--muted)">&rarr;</span> 55%</p><p>share of OpenAI + Anthropic compute spent on post-training and RL, early 2024 to late 2026 (estimate)</p></div>
-    <div class="rule" style="left:1160px;top:290px;width:504px"></div>
-    <div class="stat" style="left:1160px;top:320px;width:504px"><p class="n a" style="font-size:72px">&asymp; 4&times;</p><p>RL GPU-hours over pretraining GPU-hours for Inkling 2 Small (Thinking Machines, Nov 2026)</p></div>
-    <p class="src" style="left:1160px;top:600px;width:504px">SemiAnalysis, share of frontier lab compute by workload, 2026; Inkling 2 Small estimate from N. Lambert, &ldquo;Pushing Frontiers in Open LM Post-Training&rdquo;, 2026</p>
+    <div class="stat rv" style="left:1160px;top:20px;width:504px" data-at="1+"><p class="n" style="font-size:72px">5% <span style="font-size:40px;font-weight:400;color:var(--muted)">&rarr;</span> 55%</p><p>share of OpenAI + Anthropic compute spent on post-training and RL, early 2024 to late 2026 (estimate)</p></div>
+    <div class="rule rv" style="left:1160px;top:290px;width:504px" data-at="2+"></div>
+    <div class="stat rv" style="left:1160px;top:320px;width:504px" data-at="2+"><p class="n a" style="font-size:72px">&asymp; 4&times;</p><p>RL GPU-hours over pretraining GPU-hours for Inkling 2 Small (Thinking Machines, Nov 2026)</p></div>
+    <p class="src rv" style="left:1160px;top:600px;width:504px" data-at="2+">SemiAnalysis, share of frontier lab compute by workload, 2026; Inkling 2 Small estimate from N. Lambert, &ldquo;Pushing Frontiers in Open LM Post-Training&rdquo;, 2026</p>
   </div>
 </section>
 
-<section class="slide" id="cenv-env" data-part="Results">
+<section class="slide" id="cenv-env" data-part="Results" data-steps="2">
   <h2>Recent models gain from more RL environments close to real tasks, not from new algorithms</h2>
   <div class="fig">
     <div class="card" style="left:0px;top:0;width:808px;height:330px;padding:24px 30px"><h3 style="font-size:32px">GLM-5.3</h3><p class="src" style="margin-top:4px;font-size:22px">Z.ai, 2026</p><p style="margin-top:12px;font:italic 400 24px/1.4 var(--sans);color:var(--ink)">&ldquo;It uses the same base model as GLM-5.2, with all improvements driven by post-training.&rdquo;</p><p style="margin-top:12px;font:italic 400 24px/1.4 var(--sans);color:var(--ink)">&ldquo;A useful task environment has to be executable, verifiable, and close to real professional work&rdquo;</p><p class="src" style="position:absolute;left:30px;bottom:20px;font-size:19px">docs.z.ai/guides/llm/glm-5.3</p></div>
-    <div class="card" style="left:856px;top:0;width:808px;height:330px;padding:24px 30px"><h3 style="font-size:32px">DeepSeek-V4.1-Flash</h3><p class="src" style="margin-top:4px;font-size:22px">DeepSeek, September 2026</p><p style="margin-top:12px;font:italic 400 24px/1.4 var(--sans);color:var(--ink)">&ldquo;our post-training introduces no algorithmic innovation&rdquo;</p><p style="margin-top:12px;font:italic 400 24px/1.4 var(--sans);color:var(--ink)">&ldquo;All substantive changes lie instead in the data pipeline.&rdquo;</p><p style="margin-top:12px;font:italic 400 24px/1.4 var(--sans);color:var(--ink)">&ldquo;We develop large-scale automated pipelines for data synthesis and environment construction&rdquo;</p><p class="src" style="position:absolute;left:30px;bottom:20px;font-size:19px">arxiv.org/abs/2609.19969</p></div>
-    <div class="shot" style="left:0;top:362px;width:660px;height:371px"><img src="assets/gemini4-hard-tasks.png" alt="Talk slide: Three types of hard tasks we train on: multi-file repo commits, from-scratch CLI tools, production codebase diffs"></div>
-    <div class="card" style="left:700px;top:362px;width:964px;height:371px;padding:24px 30px"><h3 style="font-size:36px">Gemini 4</h3><p class="src" style="margin-top:4px;font-size:22px">Google DeepMind, November 2026</p><p style="margin-top:14px;font:italic 400 26px/1.4 var(--sans);color:var(--ink)">&ldquo;Three types of hard tasks we train on&rdquo;: multi-file repo commits, from-scratch CLI tools, production codebase diffs</p><p class="src" style="position:absolute;left:30px;right:30px;bottom:20px;font-size:19px">Melvin Johnson, &ldquo;Post-Training Gemini 4 for Real Engineering Work&rdquo;, AI Engineer Code Summit 2026</p></div>
+    <div class="card rv" style="left:856px;top:0;width:808px;height:330px;padding:24px 30px" data-at="1+"><h3 style="font-size:32px">DeepSeek-V4.1-Flash</h3><p class="src" style="margin-top:4px;font-size:22px">DeepSeek, September 2026</p><p style="margin-top:12px;font:italic 400 24px/1.4 var(--sans);color:var(--ink)">&ldquo;our post-training introduces no algorithmic innovation&rdquo;</p><p style="margin-top:12px;font:italic 400 24px/1.4 var(--sans);color:var(--ink)">&ldquo;All substantive changes lie instead in the data pipeline.&rdquo;</p><p style="margin-top:12px;font:italic 400 24px/1.4 var(--sans);color:var(--ink)">&ldquo;We develop large-scale automated pipelines for data synthesis and environment construction&rdquo;</p><p class="src" style="position:absolute;left:30px;bottom:20px;font-size:19px">arxiv.org/abs/2609.19969</p></div>
+    <div class="shot rv" style="left:0;top:362px;width:660px;height:371px" data-at="2+"><img src="assets/gemini4-hard-tasks.png" alt="Talk slide: Three types of hard tasks we train on: multi-file repo commits, from-scratch CLI tools, production codebase diffs"></div>
+    <div class="card rv" style="left:700px;top:362px;width:964px;height:371px;padding:24px 30px" data-at="2+"><h3 style="font-size:36px">Gemini 4</h3><p class="src" style="margin-top:4px;font-size:22px">Google DeepMind, November 2026</p><p style="margin-top:14px;font:italic 400 26px/1.4 var(--sans);color:var(--ink)">&ldquo;Three types of hard tasks we train on&rdquo;: multi-file repo commits, from-scratch CLI tools, production codebase diffs</p><p class="src" style="position:absolute;left:30px;right:30px;bottom:20px;font-size:19px">Melvin Johnson, &ldquo;Post-Training Gemini 4 for Real Engineering Work&rdquo;, AI Engineer Code Summit 2026</p></div>
   </div>
 </section>
 
-<section class="slide" id="cenv-gemini" data-part="Results">
+<section class="slide" id="cenv-gemini" data-part="Results" data-steps="1">
   <h2>Gemini 4 post-training: what breaks in live use becomes the next hard tasks</h2>
   <div class="fig">
     <div class="shot" style="left:292px;top:0;width:1080px;height:608px"><img src="assets/gemini4-posttrain-loop.png" alt="Talk slide: How we post-train Gemini 4 for real engineering: source hard tasks, grade like a reviewer, large-scale RL, live dogfood; what breaks live becomes tomorrow's hard tasks"></div>
     <p class="src" style="left:0;top:620px;width:1664px;text-align:center">Melvin Johnson (Google DeepMind), &ldquo;Post-Training Gemini 4 for Real Engineering Work&rdquo;, AI Engineer Code Summit 2026</p>
-    <p class="txt" style="left:0;top:674px;width:1664px;font-size:32px">Continual environment synthesis builds such environments from the failed sessions of live traffic.</p>
+    <p class="txt rv" style="left:0;top:674px;width:1664px;font-size:32px" data-at="1+">Continual environment synthesis builds such environments from the failed sessions of live traffic.</p>
   </div>
 </section>
 
@@ -1066,24 +1068,24 @@ Write the findings to /app/result.txt.</div></div>
   </div>
 </section>
 
-<section class="slide" id="cenv-steps" data-part="Results">
+<section class="slide" id="cenv-steps" data-part="Results" data-steps="7">
   <h2>The steps of synthesis: agents mine, build, review and revise; reviews leave lessons for later builds</h2>
   <div class="fig">
     <p class="lab" style="left:0;top:0;color:var(--teal)">Environments</p><p class="lab" style="left:341px;top:0;color:var(--muted)">Tasks, on each environment</p>
-    <div class="card te" style="left:0px;top:50px;width:297px;height:236px;padding:16px 18px"><p class="lab" style="color:var(--muted)">1</p><h3 style="margin-top:2px;font-size:30px">Mine</h3><p style="margin-top:8px;font-size:21px;line-height:1.35">An agent names the capability the session lacked and finds real software that needs it</p></div><div class="card " style="left:341px;top:50px;width:297px;height:236px;padding:16px 18px"><p class="lab" style="color:var(--muted)">2</p><h3 style="margin-top:2px;font-size:30px">Build</h3><p style="margin-top:8px;font-size:21px;line-height:1.35">An agent writes a Harbor task: image, instruction, tests, reference solution</p></div><div class="card " style="left:682px;top:50px;width:297px;height:236px;padding:16px 18px"><p class="lab" style="color:var(--muted)">3</p><h3 style="margin-top:2px;font-size:30px">Gate</h3><p style="margin-top:8px;font-size:21px;line-height:1.35">The reference solution scores 1; doing nothing scores below 1</p></div><div class="card " style="left:1023px;top:50px;width:297px;height:236px;padding:16px 18px"><p class="lab" style="color:var(--muted)">4</p><h3 style="margin-top:2px;font-size:30px">Evaluate</h3><p style="margin-top:8px;font-size:21px;line-height:1.35">The policy in training attempts the task</p></div><div class="card ac" style="left:1364px;top:50px;width:297px;height:236px;padding:16px 18px"><p class="lab" style="color:var(--muted)">5</p><h3 style="margin-top:2px;font-size:30px">Review</h3><p style="margin-top:8px;font-size:21px;line-height:1.35">An agent reads how the score was reached: keep, fix or reject</p></div>
-    <div class="card" style="left:1023px;top:320px;width:297px;height:172px;padding:16px 18px"><p class="lab" style="color:var(--muted)">6</p><h3 style="margin-top:2px;font-size:30px">Revise</h3><p style="margin-top:8px;font-size:21px;line-height:1.35">An agent repairs what the review found</p></div>
-    <div class="card" style="left:0;top:562px;width:638px;height:168px;padding:16px 22px"><h3 style="font-size:30px">Standards <span style="font:400 20px var(--mono);color:var(--muted)">STANDARDS.md</span></h3><p style="margin-top:8px;font-size:22px;line-height:1.4">The instructions for building a task, and the points to watch</p></div>
-    <div class="card ac" style="left:682px;top:562px;width:982px;height:168px;padding:16px 22px"><h3 style="font-size:30px">Memory <span style="font:400 20px var(--mono);color:var(--muted)">MEMORY.md</span></h3><p style="margin-top:8px;font-size:22px;line-height:1.4">A review that sends a task back writes a lesson for later builders. Build and revise sessions read the newest lessons, across runs.</p></div>
-    <svg class="wire" viewBox="0 0 1664 744"><path d="M301 168H335" marker-end="url(#ah)"/><path d="M642 168H676" marker-end="url(#ah)"/><path d="M983 168H1017" marker-end="url(#ah)"/><path d="M1324 168H1358" marker-end="url(#ah)"/><path d="M1472 290V406H1326" marker-end="url(#ah)"/><text class="mid" x="1490" y="392" style="font-size:20px">fix</text><path d="M1019 406H830V292" marker-end="url(#ah)"/><path d="M449 558V292" marker-end="url(#ah)"/><path class="sa" d="M1572 290V556" marker-end="url(#ahA)"/><text class="acc" x="1584" y="424" style="font-size:20px;text-anchor:start">lessons</text><path class="sa" d="M1171 558V498" marker-end="url(#ahA)"/><path class="sa" d="M722 558V522H529V292" marker-end="url(#ahA)"/></svg>
+    <div class="card te" style="left:0px;top:50px;width:297px;height:236px;padding:16px 18px"><p class="lab" style="color:var(--muted)">1</p><h3 style="margin-top:2px;font-size:30px">Mine</h3><p style="margin-top:8px;font-size:21px;line-height:1.35">An agent names the capability the session lacked and finds real software that needs it</p></div><div class="card  rv" style="left:341px;top:50px;width:297px;height:236px;padding:16px 18px" data-at="1+"><p class="lab" style="color:var(--muted)">2</p><h3 style="margin-top:2px;font-size:30px">Build</h3><p style="margin-top:8px;font-size:21px;line-height:1.35">An agent writes a Harbor task: image, instruction, tests, reference solution</p></div><div class="card  rv" style="left:682px;top:50px;width:297px;height:236px;padding:16px 18px" data-at="2+"><p class="lab" style="color:var(--muted)">3</p><h3 style="margin-top:2px;font-size:30px">Gate</h3><p style="margin-top:8px;font-size:21px;line-height:1.35">The reference solution scores 1; doing nothing scores below 1</p></div><div class="card  rv" style="left:1023px;top:50px;width:297px;height:236px;padding:16px 18px" data-at="3+"><p class="lab" style="color:var(--muted)">4</p><h3 style="margin-top:2px;font-size:30px">Evaluate</h3><p style="margin-top:8px;font-size:21px;line-height:1.35">The policy in training attempts the task</p></div><div class="card ac rv" style="left:1364px;top:50px;width:297px;height:236px;padding:16px 18px" data-at="4+"><p class="lab" style="color:var(--muted)">5</p><h3 style="margin-top:2px;font-size:30px">Review</h3><p style="margin-top:8px;font-size:21px;line-height:1.35">An agent reads how the score was reached: keep, fix or reject</p></div>
+    <div class="card rv" style="left:1023px;top:320px;width:297px;height:172px;padding:16px 18px" data-at="5+"><p class="lab" style="color:var(--muted)">6</p><h3 style="margin-top:2px;font-size:30px">Revise</h3><p style="margin-top:8px;font-size:21px;line-height:1.35">An agent repairs what the review found</p></div>
+    <div class="card rv" style="left:0;top:562px;width:638px;height:168px;padding:16px 22px" data-at="6+"><h3 style="font-size:30px">Standards <span style="font:400 20px var(--mono);color:var(--muted)">STANDARDS.md</span></h3><p style="margin-top:8px;font-size:22px;line-height:1.4">The instructions for building a task, and the points to watch</p></div>
+    <div class="card ac rv" style="left:682px;top:562px;width:982px;height:168px;padding:16px 22px" data-at="7+"><h3 style="font-size:30px">Memory <span style="font:400 20px var(--mono);color:var(--muted)">MEMORY.md</span></h3><p style="margin-top:8px;font-size:22px;line-height:1.4">A review that sends a task back writes a lesson for later builders. Build and revise sessions read the newest lessons, across runs.</p></div>
+    <svg class="wire" viewBox="0 0 1664 744"><path class="fade" d="M301 168H335" marker-end="url(#ah)" data-at="1+"/><path class="fade" d="M642 168H676" marker-end="url(#ah)" data-at="2+"/><path class="fade" d="M983 168H1017" marker-end="url(#ah)" data-at="3+"/><path class="fade" d="M1324 168H1358" marker-end="url(#ah)" data-at="4+"/><path class="fade" d="M1472 290V406H1326" marker-end="url(#ah)" data-at="5+"/><text class="mid fade" x="1490" y="392" style="font-size:20px" data-at="5+">fix</text><path class="fade" d="M1019 406H830V292" marker-end="url(#ah)" data-at="5+"/><path class="fade" d="M449 558V292" marker-end="url(#ah)" data-at="6+"/><path class="sa fade" d="M1572 290V556" marker-end="url(#ahA)" data-at="7+"/><text class="acc fade" x="1584" y="424" style="font-size:20px;text-anchor:start" data-at="7+">lessons</text><path class="sa fade" d="M1171 558V498" marker-end="url(#ahA)" data-at="7+"/><path class="sa fade" d="M722 558V522H529V292" marker-end="url(#ahA)" data-at="7+"/></svg>
   </div>
 </section>
 
-<section class="slide" id="cenv-result" data-part="Results">
+<section class="slide" id="cenv-result" data-part="Results" data-steps="2">
   <h2>With continual environment synthesis, the held-out score rises over the windows of traffic</h2>
   <div class="fig">
-    <svg class="wire" viewBox="0 0 1664 744"><line class="sl" x1="110" y1="610" x2="970" y2="610"/><line class="sl" x1="110" y1="610.0" x2="970" y2="610.0"/><text class="end" x="98" y="617.0">0.30</text><line class="sl" x1="110" y1="472.5" x2="970" y2="472.5"/><text class="end" x="98" y="479.5">0.35</text><line class="sl" x1="110" y1="335.0" x2="970" y2="335.0"/><text class="end" x="98" y="342.0">0.40</text><line class="sl" x1="110" y1="197.5" x2="970" y2="197.5"/><text class="end" x="98" y="204.5">0.45</text><line class="sl" x1="110" y1="60.0" x2="970" y2="60.0"/><text class="end" x="98" y="67.0">0.50</text><path class="sm dash w2" d="M150 527.5 L228 527.5 L306 527.5 L384 527.5 L462 527.5 L540 527.5 L618 527.5 L696 527.5 L774 527.5 L852 527.5 L930 527.5"/><text class="s end" x="930" y="505.5">frozen model</text><path class="st w3" d="M150 527.5 L228 497.2 L306 450.5 L384 467.0 L462 406.5 L540 337.7 L618 354.2 L696 321.2 L774 236.0 L852 192.0 L930 115.0"/><circle class="ft" cx="150" cy="527.5" r="7"/><circle class="ft" cx="228" cy="497.2" r="7"/><circle class="ft" cx="306" cy="450.5" r="7"/><circle class="ft" cx="384" cy="467.0" r="7"/><circle class="ft" cx="462" cy="406.5" r="7"/><circle class="ft" cx="540" cy="337.7" r="7"/><circle class="ft" cx="618" cy="354.2" r="7"/><circle class="ft" cx="696" cy="321.2" r="7"/><circle class="ft" cx="774" cy="236.0" r="7"/><circle class="ft" cx="852" cy="192.0" r="7"/><circle class="ft" cx="930" cy="115.0" r="7"/><text class="mid" x="150" y="642">0</text><text class="mid" x="306" y="642">2</text><text class="mid" x="462" y="642">4</text><text class="mid" x="618" y="642">6</text><text class="mid" x="774" y="642">8</text><text class="mid" x="930" y="642">10</text><text class="s tea end" x="904" y="89.0">continual environment synthesis</text><text class="s mid" x="540" y="682" style="font-size:22px">window of traffic</text><text class="s" x="110" y="34" style="font-size:22px">held-out score, avg@5</text></svg>
+    <svg class="wire" viewBox="0 0 1664 744"><line class="sl" x1="110" y1="610" x2="970" y2="610"/><line class="sl" x1="110" y1="610.0" x2="970" y2="610.0"/><text class="end" x="98" y="617.0">0.30</text><line class="sl" x1="110" y1="472.5" x2="970" y2="472.5"/><text class="end" x="98" y="479.5">0.35</text><line class="sl" x1="110" y1="335.0" x2="970" y2="335.0"/><text class="end" x="98" y="342.0">0.40</text><line class="sl" x1="110" y1="197.5" x2="970" y2="197.5"/><text class="end" x="98" y="204.5">0.45</text><line class="sl" x1="110" y1="60.0" x2="970" y2="60.0"/><text class="end" x="98" y="67.0">0.50</text><path class="sm dash w2" d="M150 527.5 L228 527.5 L306 527.5 L384 527.5 L462 527.5 L540 527.5 L618 527.5 L696 527.5 L774 527.5 L852 527.5 L930 527.5"/><text class="s end" x="930" y="505.5">frozen model</text><path class="st w3 fade" d="M150 527.5 L228 497.2 L306 450.5 L384 467.0 L462 406.5 L540 337.7 L618 354.2 L696 321.2 L774 236.0 L852 192.0 L930 115.0" data-at="1+"/><circle class="ft fade" cx="150" cy="527.5" r="7" data-at="1+"/><circle class="ft fade" cx="228" cy="497.2" r="7" data-at="1+"/><circle class="ft fade" cx="306" cy="450.5" r="7" data-at="1+"/><circle class="ft fade" cx="384" cy="467.0" r="7" data-at="1+"/><circle class="ft fade" cx="462" cy="406.5" r="7" data-at="1+"/><circle class="ft fade" cx="540" cy="337.7" r="7" data-at="1+"/><circle class="ft fade" cx="618" cy="354.2" r="7" data-at="1+"/><circle class="ft fade" cx="696" cy="321.2" r="7" data-at="1+"/><circle class="ft fade" cx="774" cy="236.0" r="7" data-at="1+"/><circle class="ft fade" cx="852" cy="192.0" r="7" data-at="1+"/><circle class="ft fade" cx="930" cy="115.0" r="7" data-at="1+"/><text class="mid" x="150" y="642">0</text><text class="mid" x="306" y="642">2</text><text class="mid" x="462" y="642">4</text><text class="mid" x="618" y="642">6</text><text class="mid" x="774" y="642">8</text><text class="mid" x="930" y="642">10</text><text class="s tea end fade" x="904" y="89.0" data-at="1+">continual environment synthesis</text><text class="s mid" x="540" y="682" style="font-size:22px">window of traffic</text><text class="s" x="110" y="34" style="font-size:22px">held-out score, avg@5</text></svg>
     <!-- the curve and the two numbers of this slide are target values, to be replaced by measured data -->
-    <div class="stat" style="left:1080px;top:170px;width:584px"><p class="n t">0.33 &rarr; 0.48</p><p>TerminalWorld held-out tasks, Qwen3.5-9B, after ten windows of 64 sessions</p></div>
+    <div class="stat rv" style="left:1080px;top:170px;width:584px" data-at="2+"><p class="n t">0.33 &rarr; 0.48</p><p>TerminalWorld held-out tasks, Qwen3.5-9B, after ten windows of 64 sessions</p></div>
   </div>
 </section>
 
@@ -1189,15 +1191,15 @@ Write the findings to /app/result.txt.</div></div>
   </div>
 </section>
 
-<section class="slide" id="open" data-part="Results">
+<section class="slide" id="open" data-part="Results" data-steps="2">
   <h2>Reef is open source</h2>
   <div class="fig">
     <div class="shot" style="left:0;top:0;width:900px;height:514px"><img src="assets/github.png" alt="The Reef repository on GitHub"></div>
-    <div class="shot" style="left:948px;top:0;width:716px;height:248px"><img src="assets/site-activity.png" alt="Recent activity on the Reef site: commits and merged pull requests over 31 days"></div>
-    <div class="stat" style="left:948px;top:292px;width:220px"><p class="n" style="font-size:72px">7.6k</p><p>GitHub stars</p></div>
-    <div class="stat" style="left:1190px;top:292px;width:220px"><p class="n" style="font-size:72px">45</p><p>contributors</p></div>
-    <div class="stat" style="left:1400px;top:292px;width:264px"><p class="n" style="font-size:72px">1,000+</p><p>pull requests merged</p></div>
-    <div class="shot flat" style="left:0;top:560px;width:1664px;height:150px"><img src="assets/site-contributors.png" alt="Contributors from Google DeepMind, Meta, ByteDance Seed, Berkeley, Amazon, NUS and others"></div>
+    <div class="shot rv" style="left:948px;top:0;width:716px;height:248px" data-at="1+"><img src="assets/site-activity.png" alt="Recent activity on the Reef site: commits and merged pull requests over 31 days"></div>
+    <div class="stat rv" style="left:948px;top:292px;width:220px" data-at="1+"><p class="n" style="font-size:72px">7.6k</p><p>GitHub stars</p></div>
+    <div class="stat rv" style="left:1190px;top:292px;width:220px" data-at="1+"><p class="n" style="font-size:72px">45</p><p>contributors</p></div>
+    <div class="stat rv" style="left:1400px;top:292px;width:264px" data-at="1+"><p class="n" style="font-size:72px">1,000+</p><p>pull requests merged</p></div>
+    <div class="shot flat rv" style="left:0;top:560px;width:1664px;height:150px" data-at="2+"><img src="assets/site-contributors.png" alt="Contributors from Google DeepMind, Meta, ByteDance Seed, Berkeley, Amazon, NUS and others"></div>
   </div>
 </section>
 
