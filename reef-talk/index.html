@@ -96,6 +96,7 @@ b,.b{font-weight:600}
 .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
 .shot.cut::after{content:"";position:absolute;left:0;right:0;bottom:0;height:64px;background:linear-gradient(rgba(255,255,255,0),#fff)}
 .shot.flat{box-shadow:none}
+.shot video{display:block;width:100%;height:100%;object-fit:contain}
 
 /* wires */
 .wire{left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
@@ -286,7 +287,7 @@ h2.ol.on.sub{font-size:48px}
     <h2 class="ol on"><i>1</i>Motivation: continual self-improving agents</h2>
     <p class="ol"><i>2</i>Reef: design and deployment</p>
     <p class="ol"><i>3</i>Recipes: how to write one and how to use it</p>
-    <p class="ol"><i>4</i>Recipes built on Reef: Guidance-TTT and continual environment synthesis</p>
+    <p class="ol"><i>4</i>Recipes built on Reef: Guidance-TTT, continual environment synthesis and harness evolution</p>
   </div>
 </section>
 
@@ -428,7 +429,7 @@ extract  strategy or lesson</div></div>
     <p class="ol"><i>1</i>Motivation: continual self-improving agents</p>
     <h2 class="ol on"><i>2</i>Reef: design and deployment</h2>
     <p class="ol"><i>3</i>Recipes: how to write one and how to use it</p>
-    <p class="ol"><i>4</i>Recipes built on Reef: Guidance-TTT and continual environment synthesis</p>
+    <p class="ol"><i>4</i>Recipes built on Reef: Guidance-TTT, continual environment synthesis and harness evolution</p>
   </div>
 </section>
 
@@ -772,7 +773,7 @@ which takes rules.md, skills/{name}/SKILL.md, &hellip;</span>
     <p class="ol"><i>1</i>Motivation: continual self-improving agents</p>
     <p class="ol"><i>2</i>Reef: design and deployment</p>
     <h2 class="ol on"><i>3</i>Recipes: how to write one and how to use it</h2>
-    <p class="ol"><i>4</i>Recipes built on Reef: Guidance-TTT and continual environment synthesis</p>
+    <p class="ol"><i>4</i>Recipes built on Reef: Guidance-TTT, continual environment synthesis and harness evolution</p>
   </div>
 </section>
 
@@ -931,7 +932,7 @@ step 3: loss <span class="g">0.135</span></div>
     <p class="ol"><i>1</i>Motivation: continual self-improving agents</p>
     <p class="ol"><i>2</i>Reef: design and deployment</p>
     <p class="ol"><i>3</i>Recipes: how to write one and how to use it</p>
-    <h2 class="ol on"><i>4</i>Recipes built on Reef: Guidance-TTT and continual environment synthesis</h2>
+    <h2 class="ol on"><i>4</i>Recipes built on Reef: Guidance-TTT, continual environment synthesis and harness evolution</h2>
   </div>
 </section>
 
@@ -994,6 +995,7 @@ step 3: loss <span class="g">0.135</span></div>
     <p class="ol"><i>4</i>Recipes built on Reef</p>
     <p class="ol sub">Guidance-TTT</p>
     <h2 class="ol on sub">Continual environment synthesis</h2>
+    <p class="ol sub">Harness evolution</p>
   </div>
 </section>
 
@@ -1058,6 +1060,22 @@ Write the findings to /app/result.txt.</div></div>
     <svg class="wire" viewBox="0 0 1664 744"><line class="sl" x1="110" y1="610" x2="970" y2="610"/><line class="sl" x1="110" y1="610.0" x2="970" y2="610.0"/><text class="end" x="98" y="617.0">0.30</text><line class="sl" x1="110" y1="472.5" x2="970" y2="472.5"/><text class="end" x="98" y="479.5">0.35</text><line class="sl" x1="110" y1="335.0" x2="970" y2="335.0"/><text class="end" x="98" y="342.0">0.40</text><line class="sl" x1="110" y1="197.5" x2="970" y2="197.5"/><text class="end" x="98" y="204.5">0.45</text><line class="sl" x1="110" y1="60.0" x2="970" y2="60.0"/><text class="end" x="98" y="67.0">0.50</text><path class="sm dash w2" d="M150 527.5 L228 527.5 L306 527.5 L384 527.5 L462 527.5 L540 527.5 L618 527.5 L696 527.5 L774 527.5 L852 527.5 L930 527.5"/><text class="s end" x="930" y="505.5">frozen model</text><path class="st w3" d="M150 527.5 L228 497.2 L306 450.5 L384 467.0 L462 406.5 L540 337.7 L618 354.2 L696 321.2 L774 236.0 L852 192.0 L930 115.0"/><circle class="ft" cx="150" cy="527.5" r="7"/><circle class="ft" cx="228" cy="497.2" r="7"/><circle class="ft" cx="306" cy="450.5" r="7"/><circle class="ft" cx="384" cy="467.0" r="7"/><circle class="ft" cx="462" cy="406.5" r="7"/><circle class="ft" cx="540" cy="337.7" r="7"/><circle class="ft" cx="618" cy="354.2" r="7"/><circle class="ft" cx="696" cy="321.2" r="7"/><circle class="ft" cx="774" cy="236.0" r="7"/><circle class="ft" cx="852" cy="192.0" r="7"/><circle class="ft" cx="930" cy="115.0" r="7"/><text class="mid" x="150" y="642">0</text><text class="mid" x="306" y="642">2</text><text class="mid" x="462" y="642">4</text><text class="mid" x="618" y="642">6</text><text class="mid" x="774" y="642">8</text><text class="mid" x="930" y="642">10</text><text class="s tea end" x="904" y="89.0">continual environment synthesis</text><text class="s mid" x="540" y="682" style="font-size:22px">window of traffic</text><text class="s" x="110" y="34" style="font-size:22px">held-out score, avg@5</text></svg>
     <!-- the curve and the two numbers of this slide are target values, to be replaced by measured data -->
     <div class="stat" style="left:1080px;top:170px;width:584px"><p class="n t">0.33 &rarr; 0.48</p><p>TerminalWorld held-out tasks, Qwen3.5-9B, after ten windows of 64 sessions</p></div>
+  </div>
+</section>
+
+<section class="slide" id="harness-reefine" data-part="Results">
+  <h2>Harness evolution with /reefine: ask for a change in plain words, and Reef proposes, tests and installs a new agent version</h2>
+  <div class="fig">
+    <div class="shot flat" style="left:0;top:0;width:1227px;height:690px;background:#000"><video class="clip" src="assets/reefine.mp4" poster="assets/reefine-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="/reefine demo: three requests in plain words become a chat mode, a spoken notice when a task is done, and a jev_decide tool for fast yes/no calls"></video></div>
+    <p class="src" style="left:0;top:712px;width:1227px">github.com/Human-Agent-Society/reef</p>
+  </div>
+</section>
+
+<section class="slide" id="harness-acu" data-part="Results">
+  <h2>Agent-Native Computer Use: the agent rewires FreeCAD into its own MCP server, then cuts the lid vents in 44 s instead of 40 min</h2>
+  <div class="fig">
+    <div class="shot flat" style="left:0;top:0;width:1227px;height:690px"><video class="clip" src="assets/acu-lid-vent.mp4" poster="assets/acu-lid-vent-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="Lid vents in FreeCAD: computer use passes 7 of 13 checks in 40 minutes; the agent's own MCP server passes 13 of 13 in 44 seconds"></video></div>
+    <p class="src" style="left:0;top:712px;width:1227px">mit-mi.github.io/Agent-Native-Computer-Use</p>
   </div>
 </section>
 
@@ -1163,8 +1181,10 @@ Write the findings to /app/result.txt.</div></div>
   <div class="fig">
     <img src="assets/qr-github.png" alt="QR code: github.com/Human-Agent-Society/reef" style="left:0;top:60px;width:300px;height:300px;image-rendering:pixelated">
     <div style="left:0;top:384px;width:520px"><p class="sh">Code</p><p class="mono" style="font-size:21px;color:var(--muted);margin-top:8px">github.com/Human-Agent-Society/reef</p></div>
-    <img src="assets/qr-post.png" alt="QR code: the Reef launch post" style="left:640px;top:60px;width:300px;height:300px;image-rendering:pixelated">
-    <div style="left:640px;top:384px;width:700px"><p class="sh">Launch post</p><p class="cap" style="margin-top:8px">Your Inference Server is Secretly a Learner</p></div>
+    <img src="assets/qr-post.png" alt="QR code: the Reef launch post" style="left:600px;top:60px;width:300px;height:300px;image-rendering:pixelated">
+    <div style="left:600px;top:384px;width:560px"><p class="sh">Launch post</p><p class="cap" style="margin-top:8px">Your Inference Server is Secretly a Learner</p></div>
+    <img src="assets/qr-wechat.png" alt="QR code: add Ao Qu on WeChat" style="left:1200px;top:60px;width:300px;height:300px">
+    <div style="left:1200px;top:384px;width:464px"><p class="sh">WeChat</p><p class="cap" style="margin-top:8px">瞿骜 · scan to add me</p></div>
     <div class="rule" style="left:0;top:540px;width:1664px"></div>
     <div class="codeb" style="left:0;top:580px;background:none;padding:0;font-size:26px">$ uv pip install reef-infra
 $ reef serve --inference.model-path Qwen/Qwen2.5-1.5B-Instruct</div>
@@ -1212,11 +1232,20 @@ $ reef serve --inference.model-path Qwen/Qwen2.5-1.5B-Instruct</div>
     document.getElementById('prog').style.width=(100*done/total)+'%';
     try{history.replaceState(null,'','#'+s.id);}catch(e){}
   }
+  function clips(s,on){
+    [].forEach.call(s.querySelectorAll('video.clip'),function(v){
+      if(!on){v.pause();return;}
+      try{v.currentTime=0;}catch(e){}
+      var p=v.play();if(p&&p.catch)p.catch(function(){});
+    });
+  }
   function show(i,st){
     i=Math.max(0,Math.min(slides.length-1,i));
+    clips(slides[cur],false);
     slides[cur].classList.remove('active');
     cur=i;step=st==='end'?max(slides[cur]):Math.max(0,Math.min(max(slides[cur]),st||0));
     slides[cur].classList.add('active');
+    clips(slides[cur],true);
     apply();
   }
   function next(){if(step<max(slides[cur])){step++;apply();}else if(cur<slides.length-1)show(cur+1,0);}
