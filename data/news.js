@@ -2,13 +2,13 @@
 const NEWS_DATA = [
     {
         date: "2026-12-03",
-        content: "Gave a talk on <em><a href='https://github.com/Human-Agent-Society/reef' target='_blank'>Reef</a></em> at <strong>Shanghai Jiao Tong University</strong> in Prof. Shuai Li's group (<a href='https://quao627.github.io/reef-talk/#cover' target='_blank'>slides</a>). Thanks to Ruofeng Yang for the invitation!",
+        content: "Gave a talk on <em><a href='https://github.com/Human-Agent-Society/reef' target='_blank'>Reef</a></em> at <strong>Shanghai Jiao Tong University</strong> in Prof. Shuai Li's group (<a href='https://quao627.github.io/reef-talk' target='_blank'>slides</a>). Thanks to Ruofeng Yang for the invitation!",
         kind: "talk",
         highlight: false
     },
     {
         date: "2026-12-02",
-        content: "Gave a talk on <em><a href='https://github.com/Human-Agent-Society/reef' target='_blank'>Reef</a></em> at <strong>Fudan University</strong> in Prof. Xi Chen's group (<a href='https://quao627.github.io/reef-talk/#cover' target='_blank'>slides</a>). Thanks to Zhiming Guo for the invitation!",
+        content: "Gave a talk on <em><a href='https://github.com/Human-Agent-Society/reef' target='_blank'>Reef</a></em> at <strong>Fudan University</strong> in Prof. Xi Chen's group (<a href='https://quao627.github.io/reef-talk' target='_blank'>slides</a>). Thanks to Zhiming Guo for the invitation!",
         kind: "talk",
         highlight: false
     },
@@ -26,7 +26,7 @@ const NEWS_DATA = [
     },
     {
         date: "2026-11-10",
-        content: "Gave a talk on <em><a href='https://github.com/Human-Agent-Society/reef' target='_blank'>Reef</a></em> at the <strong>MIT Center for Bits and Atoms</strong> (<a href='https://quao627.github.io/reef-slides/' target='_blank'>slides</a>).",
+        content: "Gave a talk on <em><a href='https://github.com/Human-Agent-Society/reef' target='_blank'>Reef</a></em> at the <strong>MIT Center for Bits and Atoms</strong> (<a href='https://quao627.github.io/reef-talk' target='_blank'>slides</a>).",
         kind: "talk",
         highlight: false
     },
