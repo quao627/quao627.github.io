@@ -1,6 +1,18 @@
 // News and Updates Data
 const NEWS_DATA = [
     {
+        date: "2026-12-03",
+        content: "Gave a talk on <em><a href='https://github.com/Human-Agent-Society/reef' target='_blank'>Reef</a></em> at <strong>Shanghai Jiao Tong University</strong> in Prof. Shuai Li's group (<a href='https://quao627.github.io/reef-talk/#cover' target='_blank'>slides</a>). Thanks to Ruofeng Yang for the invitation!",
+        kind: "talk",
+        highlight: false
+    },
+    {
+        date: "2026-12-02",
+        content: "Gave a talk on <em><a href='https://github.com/Human-Agent-Society/reef' target='_blank'>Reef</a></em> at <strong>Fudan University</strong> in Prof. Xi Chen's group (<a href='https://quao627.github.io/reef-talk/#cover' target='_blank'>slides</a>). Thanks to Zhiming Guo for the invitation!",
+        kind: "talk",
+        highlight: false
+    },
+    {
         date: "2026-11-24",
         content: "Gave a guest lecture on <em>Reinforcement Learning for LLM Agents</em> in MIT MAS.S60, <a href='https://cognitive-agents.media.mit.edu/' target='_blank'>AI Agents for Cognitive Augmentation</a> (<a href='https://quao627.github.io/rl-for-llm-agents/' target='_blank'>slides</a>). Thanks to Valdemar Danry and Pattie Maes for the invitation!",
         kind: "talk",
