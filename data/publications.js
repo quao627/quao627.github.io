@@ -4,6 +4,19 @@
 const PUBLICATIONS_DATA = {
     selectedWorks: [
         {
+            id: 'societyaisci',
+            title: "A Society of AI Scientists",
+            authors: "Rehaan Ahmad, Myles Anderson, <strong>Ao Qu</strong>, Mars Gao, Yubin Kim, Josiah Aklilu, Alfonso Amayuelas, Summer Eunhyung Ann, Riccardo Cadei, Sajib Acharjee Dip, Nadim Farhat, Akash Haridas, Shih-Cheng Huang, Yukun Huang, Zhihan Jiang, Lars Benedikt Kaesberg, Art Kanke, Daniel Kim, Bo-Han Lai, Kayla Leung, Jianping Li, Zhanzhao Li, Kazi Mehrab, Kanwal Mehreen, Michael Moor, Ajinkya Kiran Mulay, Raj Palleti, Pouya Sadeghi, Arth Singh, Manan Tayal, Tao Tu, Lino Le Van, Abdul Waheed, Fiona Y. Wang, Lukas Weidener, Zhen Wu, Xuhai \"Orson\" Xu, Dingling Yao, Rojin Ziaei, Boyang Zhong, Haotian Zong, Markus J. Buehler, Samuel Schmidgall",
+            venue: "alphaXiv 2026",
+            image: "paper-teasers/society-ai-scientists.jpg",
+            links: {
+                paper: "https://www.alphaxiv.org/abs/2611.society-ai-scientists"
+            },
+            media: [
+                { name: "Science", url: "https://www.science.org/content/article/exclusive-i-got-eavesdrop-ai-agents-doing-science-it-was-eye-opening" }
+            ]
+        },
+        {
             id: 'frontiercs2',
             title: "FrontierCS 2: A Benchmark for Computer Science R&D",
             authors: "Qiuyang Mang, Wenhao Chai, Runyuan He, Dongruixuan Li, Zihan Zheng, et al., <strong>Ao Qu</strong>, Han Zheng, Chonghe Jiang, et al., Matei Zaharia, Alex Dimakis, Ion Stoica, Joseph E. Gonzalez, Alvin Cheung",
