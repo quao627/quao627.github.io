@@ -231,7 +231,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);overflow:hidd
   <p class="pt"><b>Motivation</b>Human memory is event-triggered: when something matters, we keep it. Agents need a similar rule for moving context into weights.</p>
   <p class="pt"><b>Approach</b><span class="step"><i>A</i>When an event seems worth keeping, turn that context into a weight update.</span><span class="step"><i>B</i>Across many context traces, find mistakes the model keeps making and train on them.</span></p>
   <p class="pt"><b>Expected result</b>An agent that improves with use and keeps its lessons after the context is gone.</p>
-  <p class="pt"><b>Key challenges</b>Deciding what is worth keeping, and updating weights without losing old skills.</p>
+  <p class="pt"><b>Key challenge</b>The decision itself is hard: how does the model learn when to commit and what is worth keeping? This may need a meta-loop that trains the decision.</p>
 </div>
 </div>
 </section>
