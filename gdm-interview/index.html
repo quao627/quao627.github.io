@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>GDM Interview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* One 1920x1080 stage scaled to the window; each slide is a heading, a figure on the left and four short notes on the right. */
+:root{
+  --bg:#FBFBF9; --ink:#15171C; --body:#4B5058; --muted:#6B7079; --line:#DEDED7; --panel:#F2F2EC; --card:#FFFFFD;
+  --blue:#2D5BD7; --blue-soft:#EAF0FC; --blue-line:#C9D6F6; --orange:#B8541F; --orange-soft:#FBEEE5;
+  --sans:'Inter',Arial,sans-serif; --serif:'Instrument Serif',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);overflow:hidden}
+#deck{height:100%;display:flex;flex-direction:column}
+#frame{position:relative;flex:1;min-height:0;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;background:var(--bg)}
+#bar{flex:none;height:40px;display:flex;align-items:center;gap:8px;padding:0 16px;font:400 13px/1 var(--sans);color:var(--muted);border-top:1px solid var(--line)}
+#bar button{font:inherit;color:inherit;background:none;border:0;padding:8px 10px;cursor:pointer;border-radius:6px}
+#bar button:hover{color:var(--ink)}
+#where{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.slide{position:absolute;inset:0;padding:128px;display:none}
+.slide.active{display:block}
+
+.eyebrow{font-size:24px;line-height:1.3;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--blue)}
+.title{font-family:var(--serif);font-weight:400;font-size:64px;line-height:1.05;margin-top:8px}
+.body{display:flex;gap:64px;margin-top:40px}
+.fig{position:relative;width:960px;height:676px;flex:none}
+.fig > *{position:absolute}
+.lines{left:0;top:0;width:960px;height:676px;overflow:visible}
+.text{width:640px;height:676px;display:flex;flex-direction:column;justify-content:space-between}
+.pt{font-size:25px;line-height:1.5;color:#353A42;padding-top:18px;border-top:1px solid var(--line)}
+.pt b{display:block;font-size:19px;line-height:1.3;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--blue);margin-bottom:8px}
+.step{display:block;padding-left:40px;text-indent:-40px;margin-top:6px}
+.step:first-of-type{margin-top:0}
+.step i{display:inline-block;width:40px;text-indent:0;font-style:normal;font-weight:600;color:var(--ink)}
+
+.cap{font-size:24px;line-height:1.3;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--muted);white-space:nowrap}
+.elab{font-size:24px;line-height:1.3;color:var(--muted);white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card-t{font-size:24px;line-height:1.3;font-weight:600;color:var(--ink)}
+.small{font-size:24px;line-height:1.3;color:var(--body)}
+.center{display:flex;align-items:center;justify-content:center;text-align:center}
+.center .small{color:var(--ink)}
+
+/* slide 1 */
+.hyp-card,.sb-card{display:flex;flex-direction:column}
+.hyp-card{gap:14px}.sb-card{gap:12px}
+.hyp{display:flex;flex-direction:column;gap:4px}
+.hyp b{color:var(--ink)}
+.bar-row{display:flex;align-items:center;gap:16px}
+.track{width:238px;height:10px;border-radius:5px;background:#E8E8E2;flex:none}
+.fill{height:10px;border-radius:5px;background:var(--blue)}
+.fill.rej{background:var(--orange)}
+.val{width:110px;font-size:24px;line-height:1.3;text-align:right;font-variant-numeric:tabular-nums}
+.val.rej{color:var(--orange);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(9,32px);gap:9px}
+.c{width:32px;height:32px;border-radius:7px;border:1px solid var(--line)}
+.c.d{background:#CFCFC8;border-color:#CFCFC8}
+.c.n{background:var(--blue);border-color:var(--blue);box-shadow:0 0 0 5px #D5E0F8}
+.legend{display:flex;align-items:center;gap:10px}
+.sw{width:22px;height:22px;border-radius:5px;flex:none}
+.sw.d{background:#CFCFC8}.sw.n{background:var(--blue);margin-left:18px}
+.page{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.stack{display:flex;flex-direction:column;gap:4px;padding:20px}
+.stack .card-t{margin-bottom:4px}
+.sec{color:var(--blue);font-weight:600}
+.unseen{border:2px dashed #9AA0A8;background:var(--bg)}
+.win{background:var(--blue-soft);border-color:var(--blue-line)}
+.win .card-t{color:var(--blue)}.win .small{color:var(--ink)}
+
+/* slide 2 */
+.tile{top:44px;width:54px;height:64px;border-radius:10px;background:#E7E7E0}
+.tile.alt{background:#DDDDD5}
+.tile.ev{background:var(--orange-soft);border:2px solid var(--orange)}
+.ev-lab{color:var(--orange);font-weight:600;text-align:center}
+.badge{width:44px;height:44px;border-radius:22px;background:var(--ink);color:var(--bg);font-size:24px;font-weight:600;text-align:center;line-height:44px}
+.diamond-t{font-size:24px;line-height:1.25;text-align:center;font-weight:600}
+.weights{background:var(--ink);border-radius:16px;display:flex;align-items:center;justify-content:center}
+.weights-t{font-family:var(--serif);font-size:44px;line-height:1.1;color:var(--panel)}
+
+/* slide 3 */
+.chip{padding:10px 8px}
+.chip.goal{background:var(--blue-soft);border-color:var(--blue-line)}
+.world{background:var(--panel);border-radius:20px;padding:20px 24px}
+.team{display:flex;flex-direction:column;align-items:center;gap:18px;padding:24px 16px}
+.avs{display:grid;grid-template-columns:56px 56px;gap:20px}
+.av{width:56px;height:56px;border-radius:28px;background:#DCDCD4;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:500}
+.av.t2{background:#CDD3DA}.av.t3{background:#E4DCD0}
+.row{display:flex;align-items:center}
+.pill{font-size:24px;line-height:1.3;padding:8px 14px;border-radius:24px;background:var(--orange-soft);color:#9A4419;white-space:nowrap}
+.tool{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.tool svg{width:24px;height:24px;flex:none}
+.agent{background:var(--blue-soft);border-color:var(--blue-line);display:flex;flex-direction:column;gap:10px}
+.agent .small{color:var(--ink)}
+
+/* arrive in order */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.active .rise{animation:rise .52s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 90ms)}
+.active .fade{animation:fade .42s ease-out both;animation-delay:calc(var(--i) * 90ms)}
+.active .tile{animation:rise .42s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 30ms)}
+@media (prefers-reduced-motion:reduce){.active .rise,.active .fade,.active .tile{animation:none}}
+</style>
+</head>
+<body>
+<div id="deck">
+<div id="frame"><div id="stage">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3A3F47"/></marker>
+  </defs>
+</svg>
+
+<!-- ===================== 1 · AutoDiscovery ===================== -->
+<section class="slide" id="autodiscovery">
+<p class="eyebrow">01 · Test case: self-distillation</p>
+<h2 class="title">From AutoResearch to AutoDiscovery</h2>
+<div class="body">
+<div class="fig">
+<!-- board 0,52,412,340 · sandbox 548,52,412,340 · wiki 0,488,280,188 · unseen 340,488 · result 680,488 -->
+<svg class="lines fade" style="--i:2" viewBox="0 0 960 676" aria-hidden="true" fill="none" stroke="#3A3F47" stroke-width="2">
+  <path d="M412 140 H548" marker-end="url(#ah)"/>
+  <path d="M548 300 H412" marker-end="url(#ah)"/>
+  <path d="M200 392 V476" marker-end="url(#ah)"/>
+  <path d="M292 582 H340" marker-end="url(#ah)"/>
+  <path d="M620 582 H680" marker-end="url(#ah)"/>
+</svg>
+<p class="cap" style="left:0;top:0">Stage 1 · Discover</p>
+<div class="card hyp-card rise" style="left:0;top:52px;width:412px;height:340px;--i:0">
+  <h3 class="card-t">Hypotheses</h3>
+  <div class="hyp"><p class="small"><b>H1</b> · reasoning tasks differ</p><div class="bar-row"><div class="track"><div class="fill" style="width:186px"></div></div><p class="val">0.78</p></div></div>
+  <div class="hyp"><p class="small"><b>H2</b> · privileged info helps</p><div class="bar-row"><div class="track"><div class="fill" style="width:107px"></div></div><p class="val">0.45</p></div></div>
+  <div class="hyp"><p class="small"><b>H3</b> · one loss fits all</p><div class="bar-row"><div class="track"><div class="fill rej" style="width:19px"></div></div><p class="val rej">rejected</p></div></div>
+</div>
+<div class="card sb-card rise" style="left:548px;top:52px;width:412px;height:340px;--i:1">
+  <h3 class="card-t">Sandbox</h3>
+  <p class="small">datasets × tasks × models</p>
+  <div class="grid">
+    <div class="c d"></div><div class="c d"></div><div class="c d"></div><div class="c d"></div><div class="c"></div><div class="c d"></div><div class="c"></div><div class="c"></div><div class="c"></div>
+    <div class="c d"></div><div class="c d"></div><div class="c d"></div><div class="c"></div><div class="c"></div><div class="c d"></div><div class="c"></div><div class="c"></div><div class="c"></div>
+    <div class="c d"></div><div class="c d"></div><div class="c"></div><div class="c"></div><div class="c n"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div>
+    <div class="c d"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div>
+  </div>
+  <div class="legend"><div class="sw d"></div><p class="small">done</p><div class="sw n"></div><p class="small">next to run</p></div>
+</div>
+<p class="elab fade" style="left:424px;top:96px;width:112px;text-align:center;--i:2">test</p>
+<p class="elab fade" style="left:424px;top:312px;width:112px;text-align:center;--i:3">update</p>
+<p class="cap" style="left:232px;top:418px">Stage 2 · Transfer</p>
+<div class="page rise" style="left:12px;top:476px;width:280px;height:188px;--i:4"></div>
+<div class="page rise" style="left:6px;top:482px;width:280px;height:188px;--i:4"></div>
+<div class="card stack rise" style="left:0;top:488px;width:280px;height:188px;--i:4">
+  <h3 class="card-t">Wiki</h3>
+  <p class="small"><span class="sec">§</span> When SD works</p>
+  <p class="small"><span class="sec">§</span> Losses &amp; signals</p>
+  <p class="small"><span class="sec">§</span> Open questions</p>
+</div>
+<div class="card stack unseen rise" style="left:340px;top:488px;width:280px;height:188px;--i:5">
+  <h3 class="card-t">Unseen setting</h3>
+  <p class="small">new dataset</p>
+  <p class="small">new task</p>
+  <p class="small">new model</p>
+</div>
+<div class="card stack win rise" style="left:680px;top:488px;width:280px;height:188px;--i:6">
+  <h3 class="card-t">Distills well</h3>
+  <p class="small">on new settings,<br>using the wiki</p>
+</div>
+</div>
+<div class="text">
+  <p class="pt"><b>Motivation</b>Autoresearch tunes an agent for one task. The score goes up, but little carries over. In self-distillation, no one yet knows which method and loss work when.</p>
+  <p class="pt"><b>Approach</b><span class="step"><i>1</i>Run experiments and keep hypotheses, each with a confidence.</span><span class="step"><i>2</i>Write what holds into a wiki, then use it on new problems.</span></p>
+  <p class="pt"><b>Expected result</b>With the wiki, the agent self-distills well on datasets, tasks and models it has never seen.</p>
+  <p class="pt"><b>Key challenges</b>Picking the most informative next experiment, and organizing the wiki. The setup also fits grokking.</p>
+</div>
+</div>
+</section>
+
+<!-- ===================== 2 · Weight updates ===================== -->
+<section class="slide" id="weight-updates">
+<p class="eyebrow">02 · Event-triggered memory</p>
+<h2 class="title">When should an agent update its weights?</h2>
+<div class="body">
+<div class="fig">
+<!-- tiles i*64,44,54,64 (event = tile 3, centre 219) · diamond 89,170,260,150 · box1 561,180,340,100 · box2 561,316 · weights 0,560,960,116 -->
+<svg class="lines fade" style="--i:3" viewBox="0 0 960 676" aria-hidden="true" fill="none" stroke="#3A3F47" stroke-width="2">
+  <polygon points="219,170 349,245 219,320 89,245" fill="#FFFFFD" stroke="#15171C"/>
+  <path d="M219 108 V170" marker-end="url(#ah)"/>
+  <path d="M219 320 V560" marker-end="url(#ah)"/>
+  <path d="M512 116 V128 H950 V116" stroke="#9AA0A8"/>
+  <path d="M731 128 V180" marker-end="url(#ah)"/>
+  <path d="M731 280 V316" marker-end="url(#ah)"/>
+  <path d="M731 416 V560" marker-end="url(#ah)"/>
+</svg>
+<p class="elab ev-lab" style="left:169px;top:0;width:100px">event</p>
+<p class="cap" style="left:500px;top:0;width:460px;text-align:right">Context · working memory</p>
+<div class="tile" style="left:0;--i:0"></div>
+<div class="tile alt" style="left:64px;--i:1"></div>
+<div class="tile" style="left:128px;--i:2"></div>
+<div class="tile ev" style="left:192px;--i:3"></div>
+<div class="tile alt" style="left:256px;--i:4"></div>
+<div class="tile" style="left:320px;--i:5"></div>
+<div class="tile" style="left:384px;--i:6"></div>
+<div class="tile alt" style="left:448px;--i:7"></div>
+<div class="tile" style="left:512px;--i:8"></div>
+<div class="tile" style="left:576px;--i:9"></div>
+<div class="tile alt" style="left:640px;--i:10"></div>
+<div class="tile" style="left:704px;--i:11"></div>
+<div class="tile alt" style="left:768px;--i:12"></div>
+<div class="tile" style="left:832px;--i:13"></div>
+<div class="tile" style="left:896px;--i:14"></div>
+<p class="diamond-t fade" style="left:89px;top:214px;width:260px;--i:3">worth<br>keeping?</p>
+<p class="badge rise" style="left:20px;top:223px;--i:3">A</p>
+<div class="card center rise" style="left:561px;top:180px;width:340px;height:100px;padding:16px;--i:5"><p class="small">Find repeated<br>mistakes</p></div>
+<div class="card center rise" style="left:561px;top:316px;width:340px;height:100px;padding:16px;--i:6"><p class="small">Generate<br>training data</p></div>
+<p class="badge rise" style="left:497px;top:208px;--i:5">B</p>
+<div class="weights rise" style="left:0;top:560px;width:960px;height:116px;--i:7"><p class="weights-t">Long-term memory · weights θ</p></div>
+<p class="elab fade" style="left:365px;top:229px;--i:4">no: wait</p>
+<p class="elab fade" style="left:235px;top:424px;--i:7">yes: update</p>
+<p class="elab fade" style="left:747px;top:138px;--i:5">many episodes</p>
+<p class="elab fade" style="left:747px;top:472px;--i:7">train on it</p>
+</div>
+<div class="text">
+  <p class="pt"><b>Motivation</b>Human memory is event-triggered: when something matters, we keep it. Agents need a similar rule for moving context into weights.</p>
+  <p class="pt"><b>Approach</b><span class="step"><i>A</i>When an event seems worth keeping, turn that context into a weight update.</span><span class="step"><i>B</i>Across many context traces, find mistakes the model keeps making and train on them.</span></p>
+  <p class="pt"><b>Expected result</b>An agent that improves with use and keeps its lessons after the context is gone.</p>
+  <p class="pt"><b>Key challenges</b>Deciding what is worth keeping, and updating weights without losing old skills.</p>
+</div>
+</div>
+</section>
+
+<!-- ===================== 3 · User simulation ===================== -->
+<section class="slide" id="user-sim">
+<p class="eyebrow">03 · Simulated companies for proactive agents</p>
+<h2 class="title">Scaling up user simulation</h2>
+<div class="body">
+<div class="fig">
+<!-- chips 0/250/500/750,0,210,90 · world 0,150,600,526 · teams 24/214/404,210,172,250 · agent 700,290,260,280 -->
+<svg class="lines fade" style="--i:3" viewBox="0 0 960 676" aria-hidden="true" fill="none" stroke="#3A3F47" stroke-width="2">
+  <path d="M210 45 H250" marker-end="url(#ah)"/>
+  <path d="M460 45 H500" marker-end="url(#ah)"/>
+  <path d="M710 45 H750" marker-end="url(#ah)"/>
+  <path d="M560 90 V150" marker-end="url(#ah)"/>
+  <path d="M855 90 V290" marker-end="url(#ah)"/>
+  <path d="M600 380 H700" marker-end="url(#ah)"/>
+  <path d="M700 480 H600" marker-end="url(#ah)"/>
+</svg>
+<div class="card chip center rise" style="left:0;top:0;width:210px;height:90px;--i:0"><p class="small">Company<br>blueprint</p></div>
+<div class="card chip center rise" style="left:250px;top:0;width:210px;height:90px;--i:1"><p class="small">People: roles,<br>goals, habits</p></div>
+<div class="card chip center rise" style="left:500px;top:0;width:210px;height:90px;--i:2"><p class="small">Work lives<br>over weeks</p></div>
+<div class="card chip goal center rise" style="left:750px;top:0;width:210px;height:90px;--i:3"><p class="small">Agent tasks<br>&amp; rewards</p></div>
+<div class="world rise" style="left:0;top:150px;width:600px;height:526px;--i:2"><p class="cap">Simulated company</p></div>
+<div class="card team rise" style="left:24px;top:210px;width:172px;height:250px;--i:3">
+  <h3 class="card-t">Product</h3>
+  <div class="avs"><div class="av">AK</div><div class="av t2">JL</div><div class="av t3">MR</div><div class="av">SO</div></div>
+</div>
+<div class="card team rise" style="left:214px;top:210px;width:172px;height:250px;--i:4">
+  <h3 class="card-t">Sales</h3>
+  <div class="avs"><div class="av t3">DP</div><div class="av">EW</div><div class="av t2">TN</div><div class="av t3">YC</div></div>
+</div>
+<div class="card team rise" style="left:404px;top:210px;width:172px;height:250px;--i:5">
+  <h3 class="card-t">Ops</h3>
+  <div class="avs"><div class="av t2">HB</div><div class="av t3">LS</div><div class="av">RV</div><div class="av t2">GM</div></div>
+</div>
+<div class="row rise" style="left:24px;top:492px;width:552px;gap:12px;--i:5"><p class="pill">Deadline moved</p><p class="pill">Bug filed</p><p class="pill">Escalation</p></div>
+<div class="row rise" style="left:24px;top:572px;width:552px;gap:8px;--i:6">
+  <div class="tool"><svg viewBox="0 0 24 24" fill="none" stroke="#6B7079" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><p class="small">Chat</p></div>
+  <div class="tool"><svg viewBox="0 0 24 24" fill="none" stroke="#6B7079" stroke-width="2" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg><p class="small">Docs</p></div>
+  <div class="tool"><svg viewBox="0 0 24 24" fill="none" stroke="#6B7079" stroke-width="2" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><p class="small">Calendar</p></div>
+  <div class="tool"><svg viewBox="0 0 24 24" fill="none" stroke="#6B7079" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><p class="small">Email</p></div>
+</div>
+<div class="card agent rise" style="left:700px;top:290px;width:260px;height:280px;--i:7">
+  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2D5BD7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>
+  <h3 class="card-t">Proactive agent</h3>
+  <p class="small">sees what each person needs and helps before being asked</p>
+</div>
+<p class="elab fade" style="left:608px;top:336px;width:84px;text-align:center;--i:7">sees</p>
+<p class="elab fade" style="left:608px;top:492px;width:84px;text-align:center;--i:8">acts</p>
+</div>
+<div class="text">
+  <p class="pt"><b>Motivation</b>Proactive agents need to act before they are asked. That takes data about people’s work lives, which is scarce and private.</p>
+  <p class="pt"><b>Approach</b><span class="step"><i>1</i>Simulate a whole company: each person has a role, goals, habits and tools.</span><span class="step"><i>2</i>Play out weeks of work life, then turn it into tasks for proactive agents.</span></p>
+  <p class="pt"><b>Expected result</b>Many realistic, personalized tasks, and agents trained on them that anticipate what people need.</p>
+  <p class="pt"><b>Key challenge</b>Making simulated people realistic enough that what agents learn transfers to real users.</p>
+</div>
+</div>
+</section>
+
+</div></div>
+<div id="bar">
+  <button id="bPrev" type="button" aria-label="Previous slide">←</button>
+  <span id="count"></span>
+  <button id="bNext" type="button" aria-label="Next slide">→</button>
+  <span id="where"></span>
+  <button id="bFull" type="button">Full screen (f)</button>
+</div>
+</div>
+<script>
+(function(){
+  var stage=document.getElementById('stage'),frame=document.getElementById('frame');
+  var slides=[].slice.call(stage.querySelectorAll('.slide')),cur=0;
+  function show(i){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    slides[cur].classList.remove('active');cur=i;slides[cur].classList.add('active');
+    document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+    document.getElementById('where').textContent=slides[cur].querySelector('h2').textContent;
+    try{history.replaceState(null,'','#'+slides[cur].id);}catch(e){}
+  }
+  function fit(){
+    var k=Math.min(frame.clientWidth/1920,frame.clientHeight/1080);
+    stage.style.transform='translate('+(-960*k)+'px,'+(-540*k)+'px) scale('+k+')';
+  }
+  function full(){
+    try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(function(){});}catch(e){}
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    var k=e.key;
+    if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();show(cur+1);}
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'||k==='Backspace'){e.preventDefault();show(cur-1);}
+    else if(k==='Home')show(0);else if(k==='End')show(slides.length-1);
+    else if(k==='f')full();
+  });
+  var x0=null;
+  frame.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  frame.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(dx<-40)show(cur+1);else if(dx>40)show(cur-1);});
+  document.getElementById('bPrev').addEventListener('click',function(){show(cur-1);});
+  document.getElementById('bNext').addEventListener('click',function(){show(cur+1);});
+  document.getElementById('bFull').addEventListener('click',full);
+  window.addEventListener('resize',fit);
+  var start=slides.findIndex(function(s){return s.id===location.hash.slice(1);});
+  fit();show(start>=0?start:0);
+})();
+</script>
+</body>
+</html>
