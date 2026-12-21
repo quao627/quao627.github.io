@@ -13,6 +13,12 @@ const NEWS_DATA = [
         highlight: false
     },
     {
+        date: "2026-11-25",
+        content: "Our blog post <em><a href='https://mit-mi.github.io/Agent-Native-Computer-Use/' target='_blank'>Agent-Native Computer Use</a></em> is out (<a href='https://github.com/MIT-MI/Agent-Native-Computer-Use-Code' target='_blank'>code</a>)! Given only a program's binaries and a reverse-engineering toolkit, an agent builds its own MCP server for the program and uses it far faster and more cheaply than screenshot-based computer use. Great work with Yinzhen Huang, Yann, and the REA team!",
+        kind: "release",
+        highlight: true
+    },
+    {
         date: "2026-11-24",
         content: "Gave a guest lecture on <em>Reinforcement Learning for LLM Agents</em> in MIT MAS.S60, <a href='https://cognitive-agents.media.mit.edu/' target='_blank'>AI Agents for Cognitive Augmentation</a> (<a href='https://quao627.github.io/rl-for-llm-agents/' target='_blank'>slides</a>). Thanks to Valdemar Danry and Pattie Maes for the invitation!",
         kind: "talk",
